@@ -61,17 +61,30 @@ body.has-wall #wall { display: block; }
   display: flex; flex-direction: column; gap: 48px;
 }
 
-#search {
+.topbar { display: flex; gap: 12px; }
+body.no-search.no-weather .topbar { display: none; }
+.pill, #search {
   height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
   background: var(--glass); border-radius: 26px;
   box-shadow: 0 0 0 1px var(--glass-ring), 0 2px 8px rgba(0, 0, 0, .04);
   backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
   color: var(--muted);
 }
+#search { flex: 1; min-width: 0; }
+.pill { flex: 0 0 auto; min-width: 18%; max-width: 40%; justify-content: center; gap: 10px; padding: 0 18px; color: var(--text); text-decoration: none; transition: background .2s; }
+.pill:hover { background: var(--card); }
+.pill[hidden] { display: none; }
+.w-icon { width: 28px; height: 28px; flex: none; display: flex; }
+.w-icon svg { width: 28px; height: 28px; }
+.w-temp { font-size: 18px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w-city { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body.no-city .w-city { display: none; }
+@media (max-width: 720px) { .w-city { display: none; } .pill { min-width: 0; flex-basis: auto; } }
 #search:focus-within { box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgba(0, 0, 0, .06); }
 #q { flex: 1; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: var(--text); }
 #q::-webkit-search-cancel-button { filter: grayscale(1); }
 body.no-search #search { display: none; }
+body.no-weather .pill { display: none; }
 
 /* ---------- Сітка ---------- */
 #grid {
@@ -274,3 +287,19 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 }
 #toast[hidden] { display: none; }
 #toast button { border: 0; background: rgba(255, 255, 255, .14); color: #fff; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+
+/* ---------- Погода в налаштуваннях ---------- */
+.city-row { position: relative; }
+.city-box { position: relative; width: 260px; }
+#s-city { width: 100%; border: 0; outline: none; background: var(--fill); border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 14px; color: var(--text); }
+#s-city:focus { box-shadow: 0 0 0 2px var(--accent); }
+.city-list {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; width: 320px; margin: 0; padding: 6px; list-style: none;
+  background: var(--card); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0, 0, 0, .18);
+}
+.city-list[hidden] { display: none; }
+.city-list li { padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.city-list li small { display: block; color: var(--muted); font-size: 12px; }
+.city-list li:hover, .city-list li.active { background: var(--fill); }
+.credit { margin: 0 4px; font-size: 12px; color: var(--muted); }
+.credit a { color: var(--accent); }
