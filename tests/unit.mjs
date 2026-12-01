@@ -94,3 +94,34 @@ test('site-only зберігається, невідомий режим знач
   const back = await run(c, 'TabixStore.loadBookmarks()');
   assert.equal(back.map((b) => b.icon).join(','), 'site-only,site');
 });
+
+test('переклади: однаковий набір ключів у всіх мовах, змінні збігаються', () => {
+  const c = vm.createContext({ navigator: { languages: ['en-US'] } });
+  vm.runInContext(fs.readFileSync(ROOT + 'i18n.js', 'utf8') + ';this.I = TabixI18n;', c);
+  const D = c.I._dict, langs = Object.keys(D);
+  assert.ok(langs.includes('uk') && langs.includes('en'));
+  const vars = (s) => (s.match(/\{\w+\}/g) || []).sort().join(',');
+  for (const l of langs) {
+    assert.deepEqual(Object.keys(D[l]).sort().join(','), Object.keys(D.uk).sort().join(','), 'ключі в ' + l);
+    for (const k of Object.keys(D.uk)) assert.equal(vars(D[l][k]), vars(D.uk[k]), `змінні ${l}:${k}`);
+  }
+  assert.equal(c.I.lang, 'en', 'англійський браузер → en');
+  c.I.setLang('uk');
+  assert.equal(c.I.t('tile.moved', { name: 'X', pos: 2, total: 5 }), '«X»: позиція 2 з 5');
+});
+
+test('ключі перекладів, які використовує код, існують', () => {
+  const c = vm.createContext({ navigator: { languages: ['uk'] } });
+  vm.runInContext(fs.readFileSync(ROOT + 'i18n.js', 'utf8') + ';this.I = TabixI18n;', c);
+  const keys = new Set(Object.keys(c.I._dict.uk));
+  const src = ['newtab.html', 'newtab.js', 'weather.js', 'cloud.js', 'background.js'].map((f) => fs.readFileSync(ROOT + f, 'utf8')).join('\n');
+  const used = new Set([
+    ...[...src.matchAll(/\btr\('([\w.]+)'/g)].map((m) => m[1]),
+    ...[...src.matchAll(/TabixI18n\.t\('([\w.]+)'/g)].map((m) => m[1]),
+    ...[...src.matchAll(/data-i18n="([\w.]+)"/g)].map((m) => m[1]),
+    ...[...src.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(';').map((x) => x.split(':')[1].trim())),
+    ...[...src.matchAll(/'(opt\.\w+|wall\.\w+)'/g)].map((m) => m[1])
+  ]);
+  const missing = [...used].filter((k) => !k.endsWith('.') && !keys.has(k)); // 'corner.' + v — динамічні префікси
+  assert.deepEqual(missing, []);
+});

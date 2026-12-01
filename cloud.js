@@ -42,7 +42,7 @@ const TabixCloud = (() => {
       auth = FB.getAuth(app);
       db = FB.getFirestore(app);
       FB.onAuthStateChanged(auth, onAuth);
-    }).catch((e) => { loading = null; setStatus({ state: 'error', error: 'Не вдалося завантажити модуль синхронізації' }); throw e; });
+    }).catch((e) => { loading = null; setStatus({ state: 'error', error: TabixI18n.t('cloud.loadFailed') }); throw e; });
     return loading;
   }
 
@@ -192,7 +192,7 @@ const TabixCloud = (() => {
       const cred = FB.GoogleAuthProvider.credential(pendingCred.idToken || null, pendingCred.accessToken || null);
       await FB.signInWithCredential(auth, cred);
     } catch (e) {
-      setStatus({ state: 'error', error: 'Не вдалося увійти: ' + (e.code || e.message) });
+      setStatus({ state: 'error', error: TabixI18n.t('cloud.signInFailed', { code: e.code || e.message }) });
     }
   }
 
@@ -212,14 +212,14 @@ const TabixCloud = (() => {
     signIn() {
       if (window.TABIX_WEB) {
         if (!FB) { // ще не завантажено — вантажимо й просимо натиснути ще раз (popup потребує кліку)
-          setStatus({ state: 'signed-out', error: 'Секунду… натисніть «Увійти» ще раз' });
+          setStatus({ state: 'signed-out', error: TabixI18n.t('cloud.retry') });
           ensureFirebase().then(() => setStatus({ error: null })).catch(() => {});
           return;
         }
         const p = new FB.GoogleAuthProvider();
         p.setCustomParameters({ prompt: 'select_account' });
         FB.signInWithPopup(auth, p).catch((e) => {
-          if (e.code !== 'auth/popup-closed-by-user') setStatus({ state: 'error', error: 'Не вдалося увійти: ' + (e.code || e.message) });
+          if (e.code !== 'auth/popup-closed-by-user') setStatus({ state: 'error', error: TabixI18n.t('cloud.signInFailed', { code: e.code || e.message }) });
         });
         return;
       }

@@ -7,44 +7,52 @@
 
 const HAS_CHROME = HAS_CHROME_STORAGE; // див. storage.js
 
+const tr = TabixI18n.t; // переклад рядка: tr('ключ', { змінні })
+
 /* ---------- Значення за замовчуванням ---------- */
 const DEFAULT_SETTINGS = {
   wallpaper: 'none', blur: 0, dim: 25,
   columns: 4, labels: true, width: 60, gap: 'normal',
-  weather: true, showCity: true, weatherLink: 'yr',
-  city: { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 },
-  theme: 'auto', search: true, corner: 'br', addAt: 'grid', signature: false
+  weather: true, showCity: true,
+  city: TabixI18n.lang === 'uk'
+    ? { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 }
+    : { name: 'Kyiv', region: 'Kyiv', lat: 50.4501, lon: 30.5234 },
+  theme: 'auto', search: true, corner: 'br', addAt: 'grid', signature: false, lang: 'auto'
 };
-const DEFAULT_BOOKMARKS = [
-  ['Gmail', 'https://mail.google.com'],
-  ['Google Диск', 'https://drive.google.com'],
-  ['Календар', 'https://calendar.google.com'],
-  ['GitHub', 'https://github.com'],
-  ['YouTube', 'https://www.youtube.com'],
-  ['Законодавство', 'https://zakon.rada.gov.ua'],
-  ['Claude', 'https://claude.ai'],
-  ['Cloudflare', 'https://dash.cloudflare.com']
-].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
+// Стартовий набір плиток для нового користувача — під мову інтерфейсу.
+function defaultBookmarks() {
+  const uk = TabixI18n.lang === 'uk';
+  return [
+    ['Gmail', 'https://mail.google.com'],
+    [uk ? 'Google Диск' : 'Google Drive', 'https://drive.google.com'],
+    [uk ? 'Календар' : 'Calendar', 'https://calendar.google.com'],
+    ['GitHub', 'https://github.com'],
+    ['YouTube', 'https://www.youtube.com'],
+    uk ? ['Дія', 'https://diia.gov.ua'] : ['Wikipedia', 'https://www.wikipedia.org'],
+    ['Claude', 'https://claude.ai'],
+    ['Cloudflare', 'https://dash.cloudflare.com']
+  ].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
+}
 
 const WALLPAPERS = {
-  none:   { name: 'Без шпалер', css: '' },
-  aurora: { name: 'Аврора', css: 'radial-gradient(60% 70% at 15% 20%, #5b8cff 0%, transparent 60%), radial-gradient(55% 60% at 85% 30%, #c06cff 0%, transparent 60%), radial-gradient(70% 70% at 60% 100%, #ff8a65 0%, transparent 60%), #1b1f3a' },
-  ocean:  { name: 'Океан', css: 'radial-gradient(80% 80% at 20% 10%, #2a9d8f 0%, transparent 60%), radial-gradient(70% 70% at 90% 90%, #3a6fd8 0%, transparent 60%), #0b2239' },
-  sand:   { name: 'Пісок', css: 'linear-gradient(160deg, #e2c9a4, #a9825a)' },
-  forest: { name: 'Ліс', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
-  custom: { name: 'Своє фото', css: '' }
+  none:   { name: 'wall.none', css: '' },
+  aurora: { name: 'wall.aurora', css: 'radial-gradient(60% 70% at 15% 20%, #5b8cff 0%, transparent 60%), radial-gradient(55% 60% at 85% 30%, #c06cff 0%, transparent 60%), radial-gradient(70% 70% at 60% 100%, #ff8a65 0%, transparent 60%), #1b1f3a' },
+  ocean:  { name: 'wall.ocean', css: 'radial-gradient(80% 80% at 20% 10%, #2a9d8f 0%, transparent 60%), radial-gradient(70% 70% at 90% 90%, #3a6fd8 0%, transparent 60%), #0b2239' },
+  sand:   { name: 'wall.sand', css: 'linear-gradient(160deg, #e2c9a4, #a9825a)' },
+  forest: { name: 'wall.forest', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
+  custom: { name: 'wall.custom', css: '' }
 };
 /* Правило трьох (docs/adr/0006): кожне налаштування має три вивірені варіанти.
    Значення лишаються числами, щоб старі збереження й хмара залишались сумісними. */
 const CHOICES = {
   columns: [[3, '3'], [4, '4'], [5, '5']],
-  width:   [[45, 'Вузька'], [60, 'Звичайна'], [80, 'Широка']],
-  blur:    [[0, 'Немає'], [8, 'Легке'], [24, 'Сильне']],
-  dim:     [[0, 'Немає'], [25, 'Легке'], [50, 'Сильне']],
-  gap:     [['compact', 'Щільно'], ['normal', 'Звичайно'], ['wide', 'Просторо']],
-  theme:   [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']],
-  weatherLink: [['yr', 'Yr'], ['openmeteo', 'Open-Meteo'], ['google', 'Google']],
-  addAt:   [['grid', 'В кінці сітки'], ['menu', 'У меню Tabix']] // дві природні позиції — виняток з правила трьох
+  width:   [[45, 'opt.narrow'], [60, 'opt.normal'], [80, 'opt.wideF']],
+  blur:    [[0, 'opt.none'], [8, 'opt.light'], [24, 'opt.strong']],
+  dim:     [[0, 'opt.none'], [25, 'opt.light'], [50, 'opt.strong']],
+  gap:     [['compact', 'opt.compact'], ['normal', 'opt.normalN'], ['wide', 'opt.wide']],
+  theme:   [['auto', 'opt.auto'], ['light', 'opt.themeLight'], ['dark', 'opt.themeDark']],
+  lang:    TabixI18n.LANGS, // Авто · Українська · English
+  addAt:   [['grid', 'opt.addGrid'], ['menu', 'opt.addMenu']] // дві природні позиції — виняток з правила трьох
 };
 // Підтягує будь-яке старе значення до найближчого з трьох варіантів.
 function normalizeSettings(s) {
@@ -60,7 +68,6 @@ function normalizeSettings(s) {
   return out;
 }
 const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d'];
-const CORNER_NAMES = { tl: 'верхній лівий кут', tr: 'верхній правий кут', bl: 'нижній лівий кут', br: 'нижній правий кут' };
 
 /* ---------- Стан ---------- */
 let settings = { ...DEFAULT_SETTINGS };
@@ -71,10 +78,16 @@ let editing = false;
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid');
 
-function syncError() { toast('Не вдалося синхронізувати — забагато даних або часто зберігаєте'); }
+function syncError() { toast(tr('toast.syncError')); }
 const saveBookmarks = () => TabixStore.saveBookmarks(bookmarks).catch(syncError);
 let settingsTimer = null;
-const saveSettings = () => { clearTimeout(settingsTimer); settingsTimer = setTimeout(() => TabixStore.saveSettings(settings).catch(syncError), 400); };
+// Поки зміна налаштувань чекає на запис, не перечитуємо сховище —
+// інакше відповідь на попередній запис відкотить щойно зроблений вибір.
+let settingsPending = false;
+const saveSettings = () => {
+  clearTimeout(settingsTimer); settingsPending = true;
+  settingsTimer = setTimeout(() => TabixStore.saveSettings(settings).catch(syncError).finally(() => { settingsPending = false; }), 400);
+};
 
 /* =========================================================
    Сітка
@@ -110,7 +123,7 @@ function render() {
 
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'del';
-    del.setAttribute('aria-label', `Видалити «${b.name || hostOf(b.url)}»`);
+    del.setAttribute('aria-label', tr('tile.delete', { name: b.name || hostOf(b.url) }));
     del.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
     del.addEventListener('click', () => removeBookmark(b.id));
 
@@ -123,7 +136,7 @@ function render() {
 
   const add = document.createElement('button');
   add.type = 'button'; add.className = 'add';
-  add.setAttribute('aria-label', 'Додати плитку');
+  add.setAttribute('aria-label', tr('menu.add'));
   add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   add.addEventListener('click', () => openEditor(null));
   if (settings.addAt === 'grid' || !bookmarks.length) grid.append(add); // порожня сітка завжди має «+»
@@ -192,7 +205,7 @@ function moveByKeyboard(e, b) {
   saveBookmarks();
   render();
   grid.querySelector(`.cell[data-id="${CSS.escape(b.id)}"] .tile`)?.focus();
-  $('#sr-live').textContent = `«${b.name || hostOf(b.url)}»: позиція ${to + 1} з ${bookmarks.length}`;
+  $('#sr-live').textContent = tr('tile.moved', { name: b.name || hostOf(b.url), pos: to + 1, total: bookmarks.length });
 }
 
 function setEditing(on) {
@@ -221,7 +234,7 @@ function removeBookmark(id) {
   if (i < 0) return;
   const [b] = bookmarks.splice(i, 1);
   saveBookmarks(); render();
-  toast(`«${b.name || hostOf(b.url)}» видалено`, () => { bookmarks.splice(i, 0, b); saveBookmarks(); render(); });
+  toast(tr('tile.deleted', { name: b.name || hostOf(b.url) }), () => { bookmarks.splice(i, 0, b); saveBookmarks(); render(); });
 }
 
 /* =========================================================
@@ -235,7 +248,7 @@ function openEditor(id, prefill) {
   const src = id ? bookmarks.find((x) => x.id === id) : null;
   draftIsNew = !src;
   draft = src ? { ...src, origUrl: src.url } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null, touch: null, ...(prefill || {}) };
-  $('#editor-title').textContent = draftIsNew ? 'Нова плитка' : 'Редагувати плитку';
+  $('#editor-title').textContent = tr(draftIsNew ? 'editor.new' : 'editor.edit');
   $('#e-name').value = draft.name;
   $('#e-url').value = draft.url;
   $('#e-delete').hidden = draftIsNew;
@@ -250,9 +263,9 @@ function openEditor(id, prefill) {
 $('#e-paste').addEventListener('click', async () => {
   try {
     const url = firstUrl(await navigator.clipboard.readText());
-    if (!url) { toast('У буфері обміну немає посилання'); return; }
+    if (!url) { toast(tr('toast.noLink')); return; }
     $('#e-url').value = url; $('#e-url').dispatchEvent(new Event('input')); $('#e-paste').hidden = true;
-  } catch { toast('Немає доступу до буфера обміну'); }
+  } catch { toast(tr('toast.noClipboard')); }
 });
 function firstUrl(text) {
   const m = String(text || '').match(/https?:\/\/[^\s<>"']+/i);
@@ -268,11 +281,10 @@ function syncEditor() {
   $('#e-gallery').hidden = !draftIsNew;
   $('#e-site').hidden = custom;
   $('#e-custom').hidden = !custom;
-  $('#e-preview-name').textContent = draft.name || hostOf(draft.url) || 'Назва';
+  $('#e-preview-name').textContent = draft.name || hostOf(draft.url) || tr('editor.previewName');
   $('#e-site-note').textContent = mode === 'preset'
-    ? `Заготовка Tabix для «${preset.name}». Колір плитки можна змінити.`
-    : draft.url ? 'Іконка береться з сайту, колір плитки підбирається під неї.'
-    : 'Вкажіть адресу або виберіть сайт зі списку популярних вище.';
+    ? tr('editor.notePreset', { name: TabixI18n.presetName(preset) })
+    : tr(draft.url ? 'editor.noteSite' : 'editor.noteEmpty');
   const sw = $('#e-swatches');
   sw.textContent = '';
   for (const c of SWATCHES) {
@@ -280,8 +292,8 @@ function syncEditor() {
     btn.type = 'button';
     btn.className = (c === 'auto' ? 'auto' : '') + ((draft.bg || 'auto') === c ? ' on' : '');
     if (c !== 'auto') btn.style.background = c;
-    btn.setAttribute('aria-label', c === 'auto' ? 'Автоматично (за кольором іконки)' : c);
-    btn.title = c === 'auto' ? 'Автоматично' : c;
+    btn.setAttribute('aria-label', c === 'auto' ? tr('editor.colorAuto') : c);
+    btn.title = c === 'auto' ? tr('editor.colorAutoShort') : c;
     btn.addEventListener('click', () => { draft.bg = c; syncEditor(); });
     sw.append(btn);
   }
@@ -295,7 +307,7 @@ function syncEditor() {
 }
 
 let urlTimer = null;
-$('#e-name').addEventListener('input', (e) => { draft.name = e.target.value; $('#e-preview-name').textContent = draft.name || hostOf(normalizeUrl(draft.url)) || 'Назва'; });
+$('#e-name').addEventListener('input', (e) => { draft.name = e.target.value; $('#e-preview-name').textContent = draft.name || hostOf(normalizeUrl(draft.url)) || tr('editor.previewName'); });
 $('#e-url').addEventListener('input', (e) => {
   draft.url = e.target.value; draft.auto = null; draft._auto = null;
   if (hostOf(normalizeUrl(draft.url)) !== hostOf(draft.origUrl || '')) draft.touch = null;
@@ -313,22 +325,25 @@ function renderGallery() {
   const q = $('#e-gsearch').value.trim().toLowerCase();
   const grid = $('#e-ggrid');
   grid.textContent = '';
-  const list = TabixIcons.presets.filter((p) => !q || p.name.toLowerCase().includes(q) || p.domains.some((d) => d.includes(q)) || p.cat.toLowerCase().includes(q));
+  const name = TabixI18n.presetName;
+  const list = TabixIcons.presets.filter((p) => !q || name(p).toLowerCase().includes(q) || p.name.toLowerCase().includes(q)
+    || p.domains.some((d) => d.includes(q)) || TabixI18n.catName(p.cat).toLowerCase().includes(q));
   for (const p of list.slice(0, 80)) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'gitem'; b.title = p.name;
+    b.type = 'button'; b.className = 'gitem'; b.title = name(p);
     const ic = document.createElement('span'); ic.className = 'icon mini';
     TabixIcons.drawPreset(ic, p);
-    const n = document.createElement('span'); n.className = 'gname'; n.textContent = p.name;
+    const n = document.createElement('span'); n.className = 'gname'; n.textContent = name(p);
     b.append(ic, n);
     b.addEventListener('click', () => {
       draft.url = 'https://' + p.domains[0]; draft.name = p.name; draft.icon = 'site';
+      draft.name = name(p);
       $('#e-url').value = draft.url; $('#e-name').value = draft.name;
       syncEditor();
     });
     grid.append(b);
   }
-  if (!list.length) grid.innerHTML = '<p class="gempty">Нічого не знайдено — введіть адресу нижче</p>';
+  if (!list.length) { const e = document.createElement('p'); e.className = 'gempty'; e.textContent = tr('editor.galleryEmpty'); grid.append(e); }
 }
 $('#e-gsearch').addEventListener('input', renderGallery);
 
@@ -363,7 +378,7 @@ drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove
 $('#editor-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const url = normalizeUrl($('#e-url').value);
-  if (!url) { $('#e-url').focus(); $('#e-url').setCustomValidity('Вкажіть правильну адресу'); $('#e-url').reportValidity(); return; }
+  if (!url) { $('#e-url').focus(); $('#e-url').setCustomValidity(tr('editor.badUrl')); $('#e-url').reportValidity(); return; }
   $('#e-url').setCustomValidity('');
   const out = {
     id: draft.id,
@@ -390,7 +405,16 @@ editor.addEventListener('click', (e) => { if (e.target === editor) editor.close(
    ========================================================= */
 const settingsDlg = $('#settings');
 
+let appliedLang = null;
 function applySettings() {
+  // мова: перекладаємо розмітку лише коли мова справді змінилась
+  TabixI18n.setLang(settings.lang);
+  if (appliedLang !== TabixI18n.lang) {
+    const first = appliedLang === null;
+    appliedLang = TabixI18n.lang;
+    if (!(first && appliedLang === 'uk')) TabixI18n.apply(document); // українська вже в розмітці
+    if (!first) { render(); TabixWeather.update(settings); if (lastStatus) renderAccount(lastStatus); }
+  }
   // тема
   const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -423,12 +447,12 @@ function buildSeg(el, options, key) {
   el.textContent = '';
   for (const [v, label] of options) {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = label; b.dataset.v = v;
+    b.type = 'button'; b.textContent = tr(label); b.dataset.v = v;
     b.classList.toggle('on', String(settings[key]) === String(v));
     b.addEventListener('click', () => {
       settings[key] = typeof DEFAULT_SETTINGS[key] === 'number' ? Number(v) : v;
       saveSettings(); applySettings(); syncSettingsUi();
-      if (key === 'addAt') render();
+      if (key === 'addAt' || key === 'lang') render();
     });
     el.append(b);
   }
@@ -450,7 +474,7 @@ function syncSettingsUi() {
       else t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
     } else t.style.background = w.css;
     const n = document.createElement('span');
-    n.textContent = k === 'custom' && customWallpaper ? 'Своє фото · змінити' : w.name;
+    n.textContent = tr(k === 'custom' && customWallpaper ? 'wall.customChange' : w.name);
     b.append(t, n);
     b.addEventListener('click', () => {
       if (k === 'custom' && (!customWallpaper || settings.wallpaper === 'custom')) { $('#wall-file').click(); return; }
@@ -462,10 +486,10 @@ function syncSettingsUi() {
   buildSeg($('#s-dim'), CHOICES.dim, 'dim');
   buildSeg($('#s-cols'), CHOICES.columns, 'columns');
   buildSeg($('#s-theme'), CHOICES.theme, 'theme');
+  buildSeg($('#s-lang'), CHOICES.lang, 'lang');
   $('#s-weather').checked = settings.weather;
   $('#s-city-name').checked = settings.showCity;
   if (document.activeElement !== $('#s-city')) $('#s-city').value = settings.city ? settings.city.name : '';
-  buildSeg($('#s-wlink'), CHOICES.weatherLink, 'weatherLink');
   buildSeg($('#s-width'), CHOICES.width, 'width');
   buildSeg($('#s-gap'), CHOICES.gap, 'gap');
   buildSeg($('#s-addat'), CHOICES.addAt, 'addAt');
@@ -478,12 +502,12 @@ function syncSettingsUi() {
   for (const v of ['tl', 'tr', 'bl', 'br']) {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.v = v;
-    b.setAttribute('aria-label', CORNER_NAMES[v]); b.title = CORNER_NAMES[v];
+    b.setAttribute('aria-label', tr('corner.' + v)); b.title = tr('corner.' + v);
     b.classList.toggle('on', settings.corner === v);
     b.addEventListener('click', () => { settings.corner = v; saveSettings(); applySettings(); syncSettingsUi(); });
     cs.append(b);
   }
-  $('#corner-name').textContent = 'Іконка меню — ' + CORNER_NAMES[settings.corner];
+  $('#corner-name').textContent = tr('settings.menuCorner', { corner: tr('corner.' + settings.corner) });
 }
 
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
@@ -505,11 +529,11 @@ const VERSION = (HAS_CHROME && chrome.runtime && chrome.runtime.getManifest && c
   || ((document.querySelector('script[src*="newtab.js?v="]') || {}).src || '').split('v=')[1] || '';
 $('#about-ver').textContent = VERSION;
 $('#b-share').addEventListener('click', async () => {
-  const data = { title: 'Tabix', text: 'Зручна стартова сторінка з плитками сайтів. Безкоштовно.', url: 'https://tabix.web.app/' };
+  const data = { title: 'Tabix', text: tr('share.text'), url: 'https://tabix.web.app/' };
   try {
     if (navigator.share) { await navigator.share(data); return; }
     await navigator.clipboard.writeText(data.url);
-    toast('Посилання на Tabix скопійовано');
+    toast(tr('toast.linkCopied'));
   } catch { /* людина закрила вікно «Поділитися» */ }
 });
 
@@ -587,9 +611,15 @@ document.addEventListener('keydown', (e) => {
 function timeAgo(t) {
   if (!t) return '';
   const s = Math.round((Date.now() - t) / 1000);
-  if (s < 60) return 'щойно';
-  if (s < 3600) return Math.round(s / 60) + ' хв тому';
-  return new Date(t).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+  if (s < 60) return tr('time.now');
+  if (s < 3600) return tr('time.min', { n: Math.round(s / 60) });
+  return new Date(t).toLocaleTimeString(TabixI18n.lang, { hour: '2-digit', minute: '2-digit' });
+}
+function twoLines(main, note) {
+  const w = document.createElement('span'); w.className = 'two';
+  const a = document.createElement('span'); a.textContent = main;
+  const b = document.createElement('small'); b.textContent = note;
+  w.append(a, b); return w;
 }
 let lastStatus = null;
 function renderAccount(st) {
@@ -600,13 +630,13 @@ function renderAccount(st) {
   const row = document.createElement('div');
   row.className = 'row tall';
   if (!TabixCloud.available) {
-    row.innerHTML = '<span class="two"><span>Хмарна синхронізація недоступна</span><small>Відкрийте Tabix як розширення Chrome</small></span>';
+    row.append(twoLines(tr('account.unavailable'), tr('account.unavailableNote')));
     box.append(row); return;
   }
   if (!st.user) {
-    row.innerHTML = '<span class="two"><span>Синхронізуйте плитки, картинки й шпалери між пристроями</span><small>Вхід через Google · дані зберігаються в хмарі Tabix і доступні лише вам</small></span>';
+    row.append(twoLines(tr('account.pitch'), tr('account.pitchNote')));
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'primary small'; b.textContent = 'Увійти через Google';
+    b.type = 'button'; b.className = 'primary small'; b.textContent = tr('account.signIn');
     b.addEventListener('click', () => TabixCloud.signIn());
     row.append(b);
     if (st.error) { const e = document.createElement('small'); e.className = 'err'; e.textContent = st.error; row.querySelector('.two').append(e); }
@@ -618,11 +648,11 @@ function renderAccount(st) {
   const t = document.createElement('span'); t.className = 'two';
   const n = document.createElement('span'); n.textContent = st.user.name || st.user.email;
   const sm = document.createElement('small');
-  sm.textContent = st.state === 'syncing' ? 'Синхронізація…' : st.state === 'error' ? 'Помилка: ' + st.error : 'Синхронізовано · ' + timeAgo(st.at);
+  sm.textContent = st.state === 'syncing' ? tr('account.syncing') : st.state === 'error' ? tr('account.error', { error: st.error }) : tr('account.synced', { when: timeAgo(st.at) });
   if (st.state === 'error') sm.className = 'err';
   t.append(n, sm); who.append(t);
   const out = document.createElement('button');
-  out.type = 'button'; out.className = 'soft gray small'; out.textContent = 'Вийти';
+  out.type = 'button'; out.className = 'soft gray small'; out.textContent = tr('account.signOut');
   out.addEventListener('click', () => TabixCloud.signOut());
   row.append(who, out);
   box.append(row);
@@ -633,9 +663,10 @@ setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus
 async function loadAll() {
   const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixStore.loadSettings(), TabixStore.loadWallpaper()]);
   settings = normalizeSettings(st);
+  TabixI18n.setLang(settings.lang);
   customWallpaper = wall;
   if (bm) bookmarks = bm;
-  else { bookmarks = DEFAULT_BOOKMARKS; saveBookmarks(); }
+  else { bookmarks = defaultBookmarks(); saveBookmarks(); }
 }
 
 (async function init() {
@@ -666,7 +697,7 @@ async function loadAll() {
       if (area !== 'sync') return;
       clearTimeout(t);
       t = setTimeout(async () => {
-        if (editor.open || drag) return;
+        if (editor.open || drag || settingsPending) return;
         await loadAll();
         applySettings();
         render();

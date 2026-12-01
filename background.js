@@ -2,14 +2,23 @@
 /* Tabix — фоновий скрипт: додавання сторінок у Tabix
    (кнопка на панелі, контекстне меню, гаряча клавіша Alt+Shift+D, на Mac ⌥⇧D) */
 
-importScripts('util.js', 'storage.js');
+importScripts('i18n.js', 'util.js', 'storage.js');
+const tr = TabixI18n.t;
 
-chrome.runtime.onInstalled.addListener(() => {
+// мова фонових підписів — та сама, що вибрана в налаштуваннях Tabix
+async function syncLang() {
+  const s = await TabixStore.loadSettings();
+  TabixI18n.setLang(s && s.lang);
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: 'tabix-add-page', title: 'Додати цю сторінку в Tabix', contexts: ['page'] });
-    chrome.contextMenus.create({ id: 'tabix-add-link', title: 'Додати посилання в Tabix', contexts: ['link'] });
+    chrome.contextMenus.create({ id: 'tabix-add-page', title: tr('bg.addPage'), contexts: ['page'] });
+    chrome.contextMenus.create({ id: 'tabix-add-link', title: tr('bg.addLink'), contexts: ['link'] });
   });
-});
+  chrome.action.setTitle({ title: tr('bg.addPage') });
+}
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'sync' && ch.settings) syncLang(); });
+chrome.runtime.onStartup.addListener(syncLang);
+
+chrome.runtime.onInstalled.addListener(syncLang);
 
 /* Сторінка входу на tabix.web.app передає облікові дані Google */
 chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
@@ -54,7 +63,7 @@ function readPageInfo() {
 }
 
 async function addFromTab(tab) {
-  if (!tab || !isWeb(tab.url)) { flash(tab && tab.id, '✕', '#8e8e93', 'Цю сторінку не можна додати'); return; }
+  if (!tab || !isWeb(tab.url)) { flash(tab && tab.id, '✕', '#8e8e93', tr('bg.cantAddPage')); return; }
   let info = { icon: null, name: '' };
   try {
     const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readPageInfo });
@@ -67,16 +76,16 @@ async function addFromTab(tab) {
 
 async function addBookmark({ url, name, touch }, tabId) {
   url = normalizeUrl(url);
-  if (!url) { flash(tabId, '✕', '#8e8e93', 'Таку адресу не можна додати'); return; }
+  if (!url) { flash(tabId, '✕', '#8e8e93', tr('bg.cantAddUrl')); return; }
   if (touch && !/^https?:\/\//i.test(touch)) touch = null;
   const list = (await TabixStore.loadBookmarks()) || [];
-  if (list.some((b) => sameUrl(b.url, url))) { flash(tabId, '•', '#ff9f0a', 'Вже є в Tabix'); return; }
+  if (list.some((b) => sameUrl(b.url, url))) { flash(tabId, '•', '#ff9f0a', tr('bg.exists')); return; }
   list.push({ id: TabixStore.newId(), name: name || hostOf(url), url, icon: 'site', bg: 'auto', image: null, auto: null, touch: touch || null });
   try {
     await TabixStore.saveBookmarks(list);
-    flash(tabId, '✓', '#34c759', 'Додано в Tabix');
+    flash(tabId, '✓', '#34c759', tr('bg.added'));
   } catch {
-    flash(tabId, '!', '#ff3b30', 'Не вдалося зберегти');
+    flash(tabId, '!', '#ff3b30', tr('bg.saveFailed'));
   }
 }
 
@@ -87,6 +96,6 @@ function flash(tabId, text, color, title) {
   chrome.action.setTitle({ tabId, title });
   setTimeout(() => {
     chrome.action.setBadgeText({ tabId, text: '' });
-    chrome.action.setTitle({ tabId, title: 'Додати цю сторінку в Tabix' });
+    chrome.action.setTitle({ tabId, title: tr('bg.addPage') });
   }, 2500);
 }

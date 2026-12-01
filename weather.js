@@ -8,23 +8,20 @@
      bindCitySearch(input, list, getCity, onPick)
                        — пошук міста з підказками; onPick({ name, region, lat, lon })
 
-   Залежності: storage.js (HAS_CHROME_STORAGE).
+   Залежності: i18n.js (TabixI18n), storage.js (HAS_CHROME_STORAGE).
    ========================================================= */
 const TabixWeather = (() => {
 const HAS_CHROME = HAS_CHROME_STORAGE;
 const $ = (s) => document.querySelector(s);
+// Код погоди WMO → вид значка; підпис береться з перекладів (i18n.js, ключі wmo.<код>).
 const WMO = {
-  0: ['clear', 'Ясно'], 1: ['partly', 'Переважно ясно'], 2: ['partly', 'Мінлива хмарність'], 3: ['cloudy', 'Хмарно'],
-  45: ['fog', 'Туман'], 48: ['fog', 'Туман з інеєм'],
-  51: ['drizzle', 'Слабка мряка'], 53: ['drizzle', 'Мряка'], 55: ['drizzle', 'Сильна мряка'],
-  56: ['sleet', 'Крижана мряка'], 57: ['sleet', 'Крижана мряка'],
-  61: ['rain', 'Слабкий дощ'], 63: ['rain', 'Дощ'], 65: ['rain', 'Сильний дощ'],
-  66: ['sleet', 'Крижаний дощ'], 67: ['sleet', 'Сильний крижаний дощ'],
-  71: ['snow', 'Слабкий сніг'], 73: ['snow', 'Сніг'], 75: ['snow', 'Сильний сніг'], 77: ['snow', 'Снігова крупа'],
-  80: ['rain', 'Злива'], 81: ['rain', 'Сильна злива'], 82: ['rain', 'Дуже сильна злива'],
-  85: ['snow', 'Снігопад'], 86: ['snow', 'Сильний снігопад'],
-  95: ['thunder', 'Гроза'], 96: ['thunder', 'Гроза з градом'], 99: ['thunder', 'Гроза з сильним градом']
+  0: 'clear', 1: 'partly', 2: 'partly', 3: 'cloudy', 45: 'fog', 48: 'fog',
+  51: 'drizzle', 53: 'drizzle', 55: 'drizzle', 56: 'sleet', 57: 'sleet',
+  61: 'rain', 63: 'rain', 65: 'rain', 66: 'sleet', 67: 'sleet',
+  71: 'snow', 73: 'snow', 75: 'snow', 77: 'snow', 80: 'rain', 81: 'rain', 82: 'rain',
+  85: 'snow', 86: 'snow', 95: 'thunder', 96: 'thunder', 99: 'thunder'
 };
+const tr = TabixI18n.t;
 const SUN = '<circle cx="12" cy="12" r="5" fill="#ffb224"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="#ffb224" stroke-width="1.8" stroke-linecap="round"/>';
 const SMALL_SUN = '<circle cx="11" cy="11" r="4.5" fill="#ffb224"/><path d="M11 3.5v1.6M3.5 11h1.6M5.7 5.7l1.1 1.1M16.3 5.7l-1.1 1.1" stroke="#ffb224" stroke-width="1.7" stroke-linecap="round"/>';
 const MOON = '<path d="M19 15.5A8 8 0 0 1 10.5 5a8 8 0 1 0 8.5 10.5z" fill="#ffd66b"/>';
@@ -46,11 +43,9 @@ function weatherSvg(kind, isDay) {
   }[kind] || CLOUD(0);
   return `<svg viewBox="0 0 32 32" fill="none">${body}</svg>`;
 }
-function weatherUrl(c, link) {
-  const lat = c.lat.toFixed(3), lon = c.lon.toFixed(3);
-  if (link === 'google') return 'https://www.google.com/search?q=' + encodeURIComponent('погода ' + c.name);
-  if (link === 'openmeteo') return `https://open-meteo.com/en/docs?latitude=${lat}&longitude=${lon}&timezone=auto`;
-  return `https://www.yr.no/en/forecast/daily-table/${lat},${lon}`;
+// Клік по погоді — прогноз Google для цього міста (одне джерело для всіх; ADR 0010).
+function weatherUrl(c) {
+  return 'https://www.google.com/search?hl=' + TabixI18n.lang + '&q=' + encodeURIComponent(tr('weather.query') + ' ' + c.name);
 }
 const WEATHER_TTL = 20 * 60 * 1000;
 let weatherTimer = null;
@@ -72,20 +67,21 @@ async function update(settings) {
   if (!settings.weather || !settings.city) { el.hidden = true; return; }
   const c = settings.city;
   el.hidden = false;
-  el.href = weatherUrl(c, settings.weatherLink);
+  el.href = weatherUrl(c);
   $('#w-city').textContent = c.name;
   try {
     const w = await fetchWeather(c);
-    const [kind, label] = WMO[w.weather_code] || ['cloudy', 'Хмарно'];
+    const kind = WMO[w.weather_code] || 'cloudy';
+    const label = tr('wmo.' + (w.weather_code in WMO ? w.weather_code : 3));
     const t = Math.round(w.temperature_2m), f = Math.round(w.apparent_temperature);
     const fmt = (n) => (n < 0 ? '−' + Math.abs(n) : String(n)) + '°';
     $('#w-icon').innerHTML = weatherSvg(kind, w.is_day === 1);
     $('#w-temp').textContent = fmt(t);
-    el.title = `${c.name} · ${label} · відчувається як ${fmt(f)}`;
-    el.setAttribute('aria-label', `Погода: ${c.name}, ${fmt(t)}, ${label}`);
+    el.title = `${c.name} · ${label} · ${tr('weather.feels', { t: fmt(f) })}`;
+    el.setAttribute('aria-label', tr('weather.aria', { city: c.name, t: fmt(t), label }));
   } catch {
     $('#w-temp').textContent = '—';
-    el.title = `${c.name} · немає даних про погоду`;
+    el.title = `${c.name} · ${tr('weather.noData')}`;
   }
   weatherTimer = setTimeout(() => update(settings), WEATHER_TTL);
 }
@@ -120,7 +116,7 @@ cityInput.addEventListener('input', () => {
   if (q.length < 2) { cityResults = []; renderCityList(); return; }
   cityTimer = setTimeout(async () => {
     try {
-      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=uk&format=json`);
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${TabixI18n.lang}&format=json`);
       const d = await r.json();
       cityResults = (d.results || []).map((x) => ({ name: x.name, region: x.admin1, country: x.country, lat: x.latitude, lon: x.longitude }));
       cityActive = cityResults.length ? 0 : -1;

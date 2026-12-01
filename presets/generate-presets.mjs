@@ -22,6 +22,8 @@ const lum = (h) => {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
 const cat = JSON.parse(fs.readFileSync(root + 'presets/catalog.json', 'utf8'));
+// Назви іншими мовами (поки англійська): presets/names-en.json { id: назва }
+const NAMES_EN = JSON.parse(fs.readFileSync(root + 'presets/names-en.json', 'utf8'));
 const out = [];
 const svgDir = root + 'presets/svg/';
 fs.rmSync(svgDir, { recursive: true, force: true });
@@ -33,6 +35,7 @@ const toFile = (id, svg) => {
 for (const p of cat) {
   const [kind, val] = [p.src.slice(0, p.src.indexOf(':')), p.src.slice(p.src.indexOf(':') + 1)];
   const o = { id: p.id, name: p.name, cat: p.cat, domains: p.domains };
+  if (NAMES_EN[p.id]) o.names = { en: NAMES_EN[p.id] };
   if (kind === 'si') {
     const ic = by[val];
     if (!ic) { console.warn('нема в Simple Icons:', val); continue; }

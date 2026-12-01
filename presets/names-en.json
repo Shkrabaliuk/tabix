@@ -1,0 +1,13 @@
+{
+  "gdrive": "Google Drive", "gdocs": "Google Docs", "gsheets": "Google Sheets", "gslides": "Google Slides",
+  "gcal": "Calendar", "gmaps": "Google Maps", "gphotos": "Google Photos", "gtranslate": "Translate",
+  "gnews": "Google News", "kyivstartv": "Kyivstar TV", "epicentr": "Epicentr", "foxtrot": "Foxtrot",
+  "allo": "ALLO", "silpo": "Silpo", "atb": "ATB", "novaposhta": "Nova Poshta", "ukrposhta": "Ukrposhta",
+  "uz": "Ukrzaliznytsia", "lun": "LUN", "privat24": "Privat24", "oschad": "Oschadbank", "pumb": "PUMB",
+  "raiffeisen": "Raiffeisen", "minfin": "Minfin", "diia": "Diia", "tax": "Tax e-cabinet", "pfu": "Pension Fund",
+  "zakon": "Ukrainian legislation", "court": "Court decisions", "erdr": "ERDR", "npu": "National Police",
+  "alerts": "Air raid alert map", "dtek": "Power outage schedules", "kyivdigital": "Kyiv Digital",
+  "pravda": "Ukrainska Pravda", "epravda": "Ekonomichna Pravda", "unian": "UNIAN", "tsn": "TSN",
+  "rbc": "RBC-Ukraine", "nv": "NV", "suspilne": "Suspilne", "hromadske": "Hromadske", "censor": "Censor.net",
+  "bbcua": "BBC News Ukrainian", "meteo": "Weather (Yr)", "wikipedia": "Wikipedia"
+}
