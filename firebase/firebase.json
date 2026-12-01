@@ -1,0 +1,11 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "site": "tabix",
+    "public": "../site",
+    "ignore": ["firebase.json", "**/.*"],
+    "cleanUrls": true
+  }
+}
