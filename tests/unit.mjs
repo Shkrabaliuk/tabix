@@ -1,0 +1,84 @@
+// Модульні тести Tabix (без браузера): node tests/unit.mjs
+// Класичні скрипти завантажуються у vm-контекст через той самий шов,
+// що й веб-версія: web/chrome-shim.js поверх localStorage.
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+function context() {
+  const store = new Map();
+  const localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+    get length() { return store.size; }
+  };
+  // Object.keys(localStorage) у шимі
+  const ls = new Proxy(localStorage, { ownKeys: () => [...store.keys()], getOwnPropertyDescriptor: (t, k) => store.has(k) ? { enumerable: true, configurable: true, value: store.get(k) } : Reflect.getOwnPropertyDescriptor(t, k) });
+  const ctx = { console, URL, localStorage: ls, addEventListener() {}, document: { querySelector: () => null } };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['web/chrome-shim.js', 'util.js', 'presets.js', 'storage.js']) {
+    vm.runInContext(fs.readFileSync(ROOT + f, 'utf8'), ctx, { filename: f });
+  }
+  return ctx;
+}
+const run = (ctx, code) => vm.runInContext(code, ctx);
+
+test('hostOf і normalizeUrl', () => {
+  const c = context();
+  assert.equal(run(c, "hostOf('https://www.olx.ua/uk/')"), 'olx.ua');
+  assert.equal(run(c, "hostOf('не адреса')"), '');
+  assert.equal(run(c, "normalizeUrl('olx.ua')"), 'https://olx.ua/');
+  assert.equal(run(c, "normalizeUrl('  ')"), '');
+  assert.equal(run(c, "normalizeUrl('http://localhost:3000')"), 'http://localhost:3000/');
+});
+
+test('каталог заготовок: унікальні id і домени, валідні кольори', () => {
+  const c = context();
+  const presets = run(c, 'TABIX_PRESETS');
+  assert.ok(presets.length > 200);
+  assert.equal(new Set(presets.map((p) => p.id)).size, presets.length, 'дублікати id');
+  const seen = new Map();
+  for (const p of presets) {
+    assert.match(p.color, /^[0-9A-F]{6}$/i, p.id + ': колір');
+    assert.ok(p.svg || p.text, p.id + ': немає знака');
+    for (const d of p.domains) {
+      assert.ok(!seen.has(d), `домен ${d} у ${seen.get(d)} і ${p.id}`);
+      seen.set(d, p.id);
+    }
+  }
+});
+
+test('збереження закладок: шматки по 8 КБ, картинки окремо, rev', async () => {
+  const c = context();
+  const big = Array.from({ length: 120 }, (_, i) => ({ id: 'b' + i, name: 'Сайт ' + i, url: 'https://example' + i + '.com/' + 'x'.repeat(60), icon: 'site', bg: 'auto' }));
+  big[3].icon = 'custom'; big[3].image = 'data:image/webp;base64,AAAA';
+  c.big = big;
+  await run(c, 'TabixStore.saveBookmarks(big, 42)');
+  const sync = await run(c, "chrome.storage.sync.get(null)");
+  assert.ok(sync.bmCount > 1, 'має бути кілька шматків');
+  for (let i = 0; i < sync.bmCount; i++) assert.ok(sync['bm' + i].length <= 7000);
+  assert.equal(sync.rev, 42);
+  assert.ok(!JSON.stringify(sync).includes('data:image'), 'картинки не мають іти в sync');
+  const back = await run(c, 'TabixStore.loadBookmarks()');
+  assert.equal(back.length, 120);
+  assert.equal(back[3].image, 'data:image/webp;base64,AAAA');
+  // менше закладок — зайві шматки видаляються
+  c.small = big.slice(0, 2);
+  await run(c, 'TabixStore.saveBookmarks(small)');
+  const sync2 = await run(c, "chrome.storage.sync.get(null)");
+  assert.equal(sync2.bmCount, 1);
+  assert.equal(sync2.bm1, undefined);
+  assert.equal(Object.keys(await run(c, "chrome.storage.local.get(null)")).filter((k) => k.startsWith('img:')).length, 0);
+});
+
+test('site-only зберігається, невідомий режим значка стає site', async () => {
+  const c = context();
+  c.list = [{ id: 'a', url: 'https://x.com', icon: 'site-only' }, { id: 'b', url: 'https://y.com', icon: 'щось' }];
+  await run(c, 'TabixStore.saveBookmarks(list)');
+  const back = await run(c, 'TabixStore.loadBookmarks()');
+  assert.equal(back.map((b) => b.icon).join(','), 'site-only,site');
+});
