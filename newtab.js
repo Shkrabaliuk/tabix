@@ -54,7 +54,6 @@ const saveSettings = () => { clearTimeout(settingsTimer); settingsTimer = setTim
 /* =========================================================
    Сітка
    ========================================================= */
-let dragId = null;
 
 function render() {
   grid.textContent = '';
@@ -62,7 +61,6 @@ function render() {
     const cell = document.createElement('div');
     cell.className = 'cell';
     cell.dataset.id = b.id;
-    cell.draggable = editing;
 
     const a = document.createElement('a');
     a.className = 'tile';
@@ -79,7 +77,11 @@ function render() {
     label.textContent = b.name || hostOf(b.url);
 
     a.append(icon, label);
-    a.addEventListener('click', (e) => { if (editing) { e.preventDefault(); openEditor(b.id); } });
+    a.addEventListener('click', (e) => {
+      if (!editing) return;
+      e.preventDefault();
+      if (Date.now() - lastDragEnd > 250) openEditor(b.id);
+    });
 
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'del';
@@ -87,32 +89,8 @@ function render() {
     del.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
     del.addEventListener('click', () => removeBookmark(b.id));
 
-    cell.addEventListener('dragstart', (e) => {
-      if (!editing) { e.preventDefault(); return; }
-      dragId = b.id; cell.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', b.id);
-    });
-    cell.addEventListener('dragend', () => {
-      dragId = null;
-      grid.querySelectorAll('.dragging, .drop-before').forEach((n) => n.classList.remove('dragging', 'drop-before'));
-    });
-    cell.addEventListener('dragover', (e) => {
-      if (!dragId || dragId === b.id) return;
-      e.preventDefault();
-      grid.querySelectorAll('.drop-before').forEach((n) => n !== cell && n.classList.remove('drop-before'));
-      cell.classList.add('drop-before');
-    });
-    cell.addEventListener('dragleave', () => cell.classList.remove('drop-before'));
-    cell.addEventListener('drop', (e) => {
-      e.preventDefault();
-      if (!dragId || dragId === b.id) return;
-      const from = bookmarks.findIndex((x) => x.id === dragId);
-      const [moved] = bookmarks.splice(from, 1);
-      const to = bookmarks.findIndex((x) => x.id === b.id);
-      bookmarks.splice(to, 0, moved);
-      saveBookmarks(); render();
-    });
+    cell.addEventListener('pointerdown', (e) => startDrag(e, cell, b));
+    a.addEventListener('keydown', (e) => moveByKeyboard(e, b));
 
     cell.append(a, del);
     grid.append(cell);
@@ -124,6 +102,71 @@ function render() {
   add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   add.addEventListener('click', () => openEditor(null));
   grid.append(add);
+}
+
+/* ---------- Перетягування плиток: мишка, палець, клавіатура ---------- */
+let drag = null;
+let lastDragEnd = 0;
+function startDrag(e, cell, b) {
+  if (!editing || drag || e.button > 0 || e.target.closest('.del')) return;
+  const r = cell.getBoundingClientRect();
+  drag = { id: b.id, cell, pointerId: e.pointerId, x0: e.clientX, y0: e.clientY, offX: e.clientX - r.left, offY: e.clientY - r.top, w: r.width, moved: false };
+  cell.setPointerCapture(e.pointerId);
+}
+document.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  if (!drag.moved) {
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+    drag.moved = true;
+    drag.ghost = drag.cell.cloneNode(true);
+    drag.ghost.className = 'cell drag-ghost';
+    drag.ghost.style.width = drag.w + 'px';
+    drag.ghost.setAttribute('aria-hidden', 'true');
+    document.body.append(drag.ghost);
+    drag.cell.classList.add('placeholder');
+  }
+  drag.ghost.style.left = e.clientX - drag.offX + 'px';
+  drag.ghost.style.top = e.clientY - drag.offY + 'px';
+  const under = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cell');
+  if (under && under !== drag.cell && under.parentNode === grid) {
+    const cells = [...grid.querySelectorAll('.cell')];
+    grid.insertBefore(drag.cell, cells.indexOf(drag.cell) < cells.indexOf(under) ? under.nextSibling : under);
+  }
+});
+function endDrag(commit) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  if (d.ghost) d.ghost.remove();
+  d.cell.classList.remove('placeholder');
+  if (!d.moved) return;
+  lastDragEnd = Date.now();
+  if (commit) {
+    const order = [...grid.querySelectorAll('.cell')].map((c) => c.dataset.id);
+    bookmarks.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    saveBookmarks();
+  }
+  render();
+}
+document.addEventListener('pointerup', (e) => { if (drag && e.pointerId === drag.pointerId) endDrag(true); });
+document.addEventListener('pointercancel', () => endDrag(false));
+window.addEventListener('blur', () => endDrag(false));
+
+/* Клавіатура: у режимі редагування стрілки переносять плитку, на якій фокус */
+function moveByKeyboard(e, b) {
+  if (!editing || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  e.preventDefault();
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const from = bookmarks.findIndex((x) => x.id === b.id);
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+  const to = Math.max(0, Math.min(bookmarks.length - 1, from + step));
+  if (to === from) return;
+  const [moved] = bookmarks.splice(from, 1);
+  bookmarks.splice(to, 0, moved);
+  saveBookmarks();
+  render();
+  grid.querySelector(`.cell[data-id="${CSS.escape(b.id)}"] .tile`)?.focus();
+  $('#sr-live').textContent = `«${b.name || hostOf(b.url)}»: позиція ${to + 1} з ${bookmarks.length}`;
 }
 
 function setEditing(on) {
@@ -497,16 +540,31 @@ function setMenu(open) {
 appMenu.addEventListener('mouseenter', () => setMenu(true));
 appMenu.addEventListener('mouseleave', () => { menuCloseTimer = setTimeout(() => setMenu(false), 180); });
 // клік одразу після наведення не має закривати щойно відкрите меню
-appBtn.addEventListener('click', () => setMenu(!appMenu.classList.contains('open') || Date.now() - menuOpenedAt < 600));
+appBtn.addEventListener('click', (e) => {
+  setMenu(!appMenu.classList.contains('open') || Date.now() - menuOpenedAt < 600);
+  if (e.detail === 0 && appMenu.classList.contains('open')) menuItems()[0].focus(); // відкрито з клавіатури
+});
+const menuItems = () => [...appMenu.querySelectorAll('[role="menuitem"]')];
+appBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setMenu(true); const it = menuItems(); (e.key === 'ArrowUp' ? it[it.length - 1] : it[0]).focus(); }
+});
+appMenu.querySelector('.menu').addEventListener('keydown', (e) => {
+  const it = menuItems(), i = it.indexOf(document.activeElement);
+  const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: it.length - 1 }[e.key];
+  if (go === undefined) return;
+  e.preventDefault();
+  it[(go + it.length) % it.length].focus();
+});
 appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
 const menuAction = (fn) => () => { setMenu(false); fn(); };
 $('#m-edit').addEventListener('click', menuAction(() => setEditing(true)));
-$('#m-settings').addEventListener('click', menuAction(() => { syncSettingsUi(); settingsDlg.showModal(); }));
+$('#m-settings').addEventListener('click', menuAction(() => { TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); }));
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
   if (e.key === 'Escape' && appMenu.classList.contains('open')) { setMenu(false); appBtn.focus(); }
+  if (e.key === 'Escape' && drag) { endDrag(false); return; }
   if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open) setEditing(false);
   if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
 });
@@ -583,7 +641,7 @@ async function loadAll() {
       if (area !== 'sync') return;
       clearTimeout(t);
       t = setTimeout(async () => {
-        if (editor.open || dragId) return;
+        if (editor.open || drag) return;
         await loadAll();
         applySettings();
         render();

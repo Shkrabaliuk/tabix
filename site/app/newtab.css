@@ -12,6 +12,7 @@
   --fill: rgba(0, 0, 0, .06);
   --seg-on: #ffffff;
   --accent: #0071e3;
+  --accent-text: #0058b8;
   --danger: #d70015;
   --dash: #c7c7cc;
   --cols: 4;
@@ -30,6 +31,7 @@
   --fill: rgba(255, 255, 255, .1);
   --seg-on: #636366;
   --accent: #0a84ff;
+  --accent-text: #5eb0ff;
   --danger: #ff453a;
   --dash: #48484a;
   color-scheme: dark;
@@ -144,9 +146,8 @@ body.has-wall .add { border-color: rgba(255, 255, 255, .5); color: rgba(255, 255
 /* ---------- Режим редагування ---------- */
 @keyframes jig { 0% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } 100% { transform: rotate(-1deg); } }
 body.editing .cell { animation: jig .3s ease-in-out infinite; cursor: grab; }
+.cell.placeholder, .drag-ghost { animation: none !important; }
 body.editing .cell:nth-child(2n) { animation-delay: -.15s; }
-body.editing .cell.dragging { opacity: .35; animation: none; }
-body.editing .cell.drop-before .icon { box-shadow: -6px 0 0 var(--accent), 0 6px 18px rgba(0, 0, 0, .12); }
 .del {
   position: absolute; top: -9px; left: -9px; z-index: 2;
   width: 28px; height: 28px; border-radius: 14px; border: 0; padding: 0;
@@ -253,7 +254,11 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 .range { display: flex; align-items: center; gap: 10px; }
 .range output { width: 40px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .field > span { width: 70px; flex: none; color: var(--muted); }
-.field input { flex: 1; border: 0; outline: none; background: transparent; font: inherit; color: var(--text); min-width: 0; }
+.field { transition: background .15s; }
+.field:focus-within { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.group > .field:first-child:focus-within { border-radius: 14px 14px 0 0; }
+.group > .field:last-child:focus-within { border-radius: 0 0 14px 14px; }
+.field input { flex: 1; caret-color: var(--accent); border: 0; outline: none; background: transparent; font: inherit; color: var(--text); min-width: 0; }
 
 .seg { display: flex; padding: 2px; border-radius: 9px; background: var(--fill); }
 .seg button { border: 0; background: transparent; font-size: 13px; font-weight: 500; padding: 5px 14px; border-radius: 7px; cursor: pointer; color: var(--text-2); }
@@ -303,7 +308,7 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 .corners button.on::after { background: var(--accent); }
 
 .btns { display: flex; gap: 8px; }
-.soft { border: 0; background: rgba(0, 113, 227, .12); color: var(--accent); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
+.soft { border: 0; background: rgba(0, 113, 227, .12); color: var(--accent-text); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
 .soft.gray { background: var(--fill); color: var(--text); font-size: 15px; padding: 11px 20px; border-radius: 12px; }
 .primary { border: 0; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; padding: 11px 22px; border-radius: 12px; cursor: pointer; }
 .danger { border: 0; background: transparent; color: var(--danger); font-size: 15px; font-weight: 500; padding: 10px 4px; cursor: pointer; }
@@ -350,7 +355,7 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 .city-list li small { display: block; color: var(--muted); font-size: 12px; }
 .city-list li:hover, .city-list li.active { background: var(--fill); }
 .credit { margin: 0 4px; font-size: 12px; color: var(--muted); }
-.credit a { color: var(--accent); }
+.credit a { color: var(--accent-text); }
 
 /* ---------- Акаунт ---------- */
 .who { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -358,3 +363,27 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 .primary.small { font-size: 14px; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
 .soft.gray.small { font-size: 14px; padding: 8px 16px; border-radius: 10px; }
 .err { color: var(--danger) !important; }
+
+/* ---------- Браузерні дрібниці ---------- */
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+button:focus-visible, a:focus-visible, input:focus-visible, .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#q:focus-visible, #e-gsearch:focus-visible, #s-city:focus-visible, .field input:focus-visible { outline: none; }
+
+/* ---------- Перетягування (мишка, палець, клавіатура) ---------- */
+body.editing .cell { touch-action: none; user-select: none; -webkit-user-select: none; }
+.cell.placeholder { opacity: .25; }
+.drag-ghost { position: fixed; z-index: 30; pointer-events: none; margin: 0; transform-origin: center; }
+.drag-ghost .icon { transform: scale(1.06); box-shadow: 0 24px 48px rgba(0, 0, 0, .3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Менше руху для тих, кому він заважає ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.editing .cell, body.editing .cell:nth-child(2n) { animation: none; }
+  body.editing .cell .icon { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; }
+  .icon, .menu, .switch, .switch::after, .field { transition: none; }
+  body:not(.editing) .tile:hover .icon, .tile:focus-visible .icon { transform: none; }
+  .gitem:hover .icon.mini, .drag-ghost .icon { transform: none; }
+  .menu { transform: none !important; }
+  dialog[open] { animation: fade .12s linear; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

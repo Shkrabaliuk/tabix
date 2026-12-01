@@ -7,7 +7,7 @@
   <link rel="icon" href="icons/icon32.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#f5f5f7">
-  <link rel="stylesheet" href="newtab.css?v=0.5.2">
+  <link rel="stylesheet" href="newtab.css?v=0.6.0">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -27,7 +27,7 @@
 
     <main id="grid" aria-label="Закладки"></main>
 
-    <p id="edit-hint" hidden>Перетягуйте плитки, щоб змінити порядок · натисніть на плитку, щоб змінити назву, адресу чи значок</p>
+    <p id="edit-hint" hidden>Перетягуйте плитки або переставляйте стрілками, щоб змінити порядок · натисніть на плитку, щоб змінити назву, адресу чи значок</p>
   </div>
 
   <footer class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine</footer>
@@ -179,16 +179,16 @@
     </form>
   </dialog>
 
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Повернути</button></div>
 
-  <script src="chrome-shim.js?v=0.5.2"></script>
-  <script src="firebase.js?v=0.5.2"></script>
-  <script src="util.js?v=0.5.2"></script>
-  <script src="presets.js?v=0.5.2"></script>
-  <script src="storage.js?v=0.5.2"></script>
-  <script src="icons.js?v=0.5.2"></script>
-  <script src="weather.js?v=0.5.2"></script>
-  <script src="cloud.js?v=0.5.2"></script>
-  <script src="newtab.js?v=0.5.2"></script>
+  <script src="chrome-shim.js?v=0.6.0"></script>
+  <script src="util.js?v=0.6.0"></script>
+  <script src="presets.js?v=0.6.0"></script>
+  <script src="storage.js?v=0.6.0"></script>
+  <script src="icons.js?v=0.6.0"></script>
+  <script src="weather.js?v=0.6.0"></script>
+  <script src="cloud.js?v=0.6.0" data-firebase="firebase.js?v=0.6.0"></script>
+  <script src="newtab.js?v=0.6.0"></script>
 </body>
 </html>

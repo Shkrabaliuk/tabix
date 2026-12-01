@@ -20,14 +20,31 @@ const FIREBASE_CONFIG = {
 const TABIX_SITE = 'https://tabix.web.app';
 
 const TabixCloud = (() => {
-  const FB = window.TabixFirebase;
-  if (!FB || typeof chrome === 'undefined' || !chrome.storage) {
-    return { available: false, init() {}, onStatus() {}, signIn() {}, signOut() {}, localChanged() {} };
+  if (typeof chrome === 'undefined' || !chrome.storage) {
+    return { available: false, init() {}, onStatus() {}, signIn() {}, signOut() {}, localChanged() {}, warmup() {} };
   }
 
-  const app = FB.initializeApp(FIREBASE_CONFIG);
-  const auth = FB.getAuth(app);
-  const db = FB.getFirestore(app);
+  /* Firebase (~560 КБ) вантажиться лише тоді, коли він справді потрібен:
+     є сесія на цьому пристрої, прийшли облікові дані зі сторінки входу
+     або відкрито налаштування (щоб кнопка «Увійти» спрацювала миттєво). */
+  const FIREBASE_SRC = (document.currentScript && document.currentScript.dataset.firebase) || 'vendor/firebase.js';
+  let FB = null, auth = null, db = null, loading = null;
+  function ensureFirebase() {
+    if (loading) return loading;
+    loading = new Promise((resolve, reject) => {
+      if (window.TabixFirebase) { resolve(); return; }
+      const el = document.createElement('script');
+      el.src = FIREBASE_SRC; el.onload = resolve; el.onerror = reject;
+      document.head.append(el);
+    }).then(() => {
+      FB = window.TabixFirebase;
+      const app = FB.initializeApp(FIREBASE_CONFIG);
+      auth = FB.getAuth(app);
+      db = FB.getFirestore(app);
+      FB.onAuthStateChanged(auth, onAuth);
+    }).catch((e) => { loading = null; setStatus({ state: 'error', error: 'Не вдалося завантажити модуль синхронізації' }); throw e; });
+    return loading;
+  }
 
   let user = null;
   let unsub = null;
@@ -155,6 +172,14 @@ const TabixCloud = (() => {
     }, (e) => setStatus({ state: 'error', error: String(e.message || e) }));
   }
 
+  async function onAuth(u) {
+    if (unsub) { unsub(); unsub = null; }
+    user = u;
+    if (!u) { setStatus({ state: 'signed-out', user: null }); return; }
+    setStatus({ state: 'syncing', user: { email: u.email, name: u.displayName, photo: u.photoURL } });
+    try { await startSync(); } catch (e) { setStatus({ state: 'error', error: String(e.message || e) }); }
+  }
+
   /* Облікові дані, які сторінка входу на tabix.web.app передала через фоновий скрипт */
   async function consumePendingCredential() {
     const { pendingCred } = await chrome.storage.local.get('pendingCred');
@@ -162,6 +187,7 @@ const TabixCloud = (() => {
     await chrome.storage.local.remove('pendingCred');
     if (Date.now() - pendingCred.t > 5 * 60 * 1000) return;
     try {
+      await ensureFirebase();
       setStatus({ state: 'syncing' });
       const cred = FB.GoogleAuthProvider.credential(pendingCred.idToken || null, pendingCred.accessToken || null);
       await FB.signInWithCredential(auth, cred);
@@ -172,23 +198,24 @@ const TabixCloud = (() => {
 
   return {
     available: true,
-    init({ onApplied } = {}) {
+    async init({ onApplied } = {}) {
       if (onApplied) onRemoteApplied = onApplied;
-      FB.onAuthStateChanged(auth, async (u) => {
-        if (unsub) { unsub(); unsub = null; }
-        user = u;
-        if (!u) { setStatus({ state: 'signed-out', user: null }); return; }
-        setStatus({ state: 'syncing', user: { email: u.email, name: u.displayName, photo: u.photoURL } });
-        try { await startSync(); } catch (e) { setStatus({ state: 'error', error: String(e.message || e) }); }
-      });
-      consumePendingCredential();
       chrome.storage.onChanged.addListener((ch, area) => {
         if (area === 'local' && ch.pendingCred && ch.pendingCred.newValue) consumePendingCredential();
       });
+      const { cloudUid, pendingCred } = await chrome.storage.local.get(['cloudUid', 'pendingCred']);
+      if (pendingCred) consumePendingCredential();
+      else if (cloudUid) ensureFirebase().catch(() => {});
     },
+    warmup() { ensureFirebase().catch(() => {}); },
     onStatus(fn) { listeners.add(fn); fn(status); },
     signIn() {
       if (window.TABIX_WEB) {
+        if (!FB) { // ще не завантажено — вантажимо й просимо натиснути ще раз (popup потребує кліку)
+          setStatus({ state: 'signed-out', error: 'Секунду… натисніть «Увійти» ще раз' });
+          ensureFirebase().then(() => setStatus({ error: null })).catch(() => {});
+          return;
+        }
         const p = new FB.GoogleAuthProvider();
         p.setCustomParameters({ prompt: 'select_account' });
         FB.signInWithPopup(auth, p).catch((e) => {
@@ -199,7 +226,7 @@ const TabixCloud = (() => {
       chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}` });
     },
     async signOut() {
-      await FB.signOut(auth);
+      if (FB) await FB.signOut(auth);
       await chrome.storage.local.remove('cloudUid');
     },
     /* Викликати після будь-якої локальної зміни */
