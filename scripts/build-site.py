@@ -16,6 +16,9 @@ html = html.replace('<title>Нова вкладка</title>',
     '<title>Tabix</title>\n  <link rel="icon" href="icons/icon32.png">\n  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#f5f5f7">')
 html = html.replace('<script src="vendor/firebase.js"></script>',
     '<script src="chrome-shim.js"></script>\n  <script src="firebase.js"></script>')
+import json as _json
+ver = _json.loads((root / 'manifest.json').read_text())['version']
+html = re.sub(r'(src|href)="((?:[a-z-]+/)?[a-z-]+\.(?:js|css))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
 (app / 'index.html').write_text(html)
 (app / 'manifest.webmanifest').write_text('''{
   "name": "Tabix",
