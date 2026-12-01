@@ -151,11 +151,53 @@ function hslToHex(h, s, l) {
   return '#' + f(0) + f(8) + f(4);
 }
 
+/* ---------- Заготовки плиток (presets.js) ---------- */
+const PRESETS = window.TABIX_PRESETS || [];
+const presetIndex = new Map();
+for (const p of PRESETS) for (const d of p.domains) if (!presetIndex.has(d.toLowerCase())) presetIndex.set(d.toLowerCase(), p);
+function presetFor(url) {
+  let u; try { u = new URL(url); } catch { return null; }
+  const host = u.hostname.replace(/^www\./, '').toLowerCase();
+  const seg = u.pathname.split('/').filter(Boolean)[0];
+  if (seg && presetIndex.has(host + '/' + seg.toLowerCase())) return presetIndex.get(host + '/' + seg.toLowerCase());
+  for (let h = host; h.includes('.'); h = h.slice(h.indexOf('.') + 1)) if (presetIndex.has(h)) return presetIndex.get(h);
+  return null;
+}
+function shade(hex, k) {
+  const n = parseInt(hex.replace('#', ''), 16), t = k > 0 ? 255 : 0, a = Math.abs(k);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (t - v) * a));
+  return `rgb(${c.join(',')})`;
+}
+function isLight(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
+}
+function drawPreset(el, p, bg) {
+  const hex = bg && bg !== 'auto' ? bg.replace('#', '') : p.color;
+  el.classList.add('preset');
+  el.style.background = `linear-gradient(180deg, ${shade(hex, 0.15)}, ${shade(hex, -0.12)})`;
+  el.style.color = bg && bg !== 'auto' ? (isLight(hex) ? '#1d1d1f' : '#fff') : p.fg;
+  if (p.svg) el.innerHTML = p.svg; // статичний вміст із presets.js
+  else {
+    const t = document.createElement('span');
+    t.className = 'ptext'; t.textContent = p.text;
+    t.style.fontSize = Math.min(24, 118 / [...p.text].length) + 'cqw';
+    el.append(t);
+  }
+}
+
 /* Малює значок у елемент .icon.
    onColor(c) — викликається, коли знайдено колір фону за іконкою. */
 const colorMisses = new Set();
 function renderIcon(el, b, onColor) {
   el.textContent = '';
+  el.classList.remove('preset');
+  el.style.color = '';
+  if (b.icon !== 'custom' && b.icon !== 'site-only') {
+    const p = presetFor(b.url);
+    if (p) { drawPreset(el, p, b.bg); return; }
+  }
   if (b.icon === 'custom' && b.image) {
     el.style.background = '#000';
     const img = document.createElement('img');
@@ -323,19 +365,26 @@ function openEditor(id) {
   $('#e-name').value = draft.name;
   $('#e-url').value = draft.url;
   $('#e-delete').hidden = draftIsNew;
+  if (draftIsNew) { $('#e-gsearch').value = ''; renderGallery(); }
   syncEditor();
   editor.showModal();
   (draftIsNew ? $('#e-url') : $('#e-name')).focus();
 }
 function syncEditor() {
-  const custom = draft.icon === 'custom';
-  $('#e-src').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === draft.icon));
+  const preset = presetFor(normalizeUrl(draft.url));
+  const mode = draft.icon === 'custom' ? 'custom' : draft.icon === 'site-only' || !preset ? 'site' : 'preset';
+  const custom = mode === 'custom';
+  $('#e-src').classList.toggle('three', !!preset);
+  $('#e-src').querySelector('[data-v="preset"]').hidden = !preset;
+  $('#e-src').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === mode));
+  $('#e-gallery').hidden = !draftIsNew;
   $('#e-site').hidden = custom;
   $('#e-custom').hidden = !custom;
   $('#e-preview-name').textContent = draft.name || hostOf(draft.url) || 'Назва';
-  $('#e-site-note').textContent = draft.url
-    ? 'Іконка береться з сайту, фон підбирається за її кольором.'
-    : 'Вкажіть адресу — іконка підтягнеться автоматично.';
+  $('#e-site-note').textContent = mode === 'preset'
+    ? `Заготовка Tabix для «${preset.name}». Колір фону можна змінити.`
+    : draft.url ? 'Іконка береться з сайту, фон підбирається за її кольором.'
+    : 'Вкажіть адресу або виберіть сайт зі списку популярних вище.';
   const sw = $('#e-swatches');
   sw.textContent = '';
   for (const c of SWATCHES) {
@@ -366,8 +415,34 @@ $('#e-url').addEventListener('input', (e) => {
 });
 $('#e-src').addEventListener('click', (e) => {
   const v = e.target.closest('button')?.dataset.v;
-  if (v) { draft.icon = v; syncEditor(); }
+  if (!v) return;
+  draft.icon = v === 'preset' ? 'site' : v === 'site' ? (presetFor(normalizeUrl(draft.url)) ? 'site-only' : 'site') : 'custom';
+  syncEditor();
 });
+
+/* Галерея популярних сайтів (для нової плитки) */
+function renderGallery() {
+  const q = $('#e-gsearch').value.trim().toLowerCase();
+  const grid = $('#e-ggrid');
+  grid.textContent = '';
+  const list = PRESETS.filter((p) => !q || p.name.toLowerCase().includes(q) || p.domains.some((d) => d.includes(q)) || p.cat.toLowerCase().includes(q));
+  for (const p of list.slice(0, 80)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'gitem'; b.title = p.name;
+    const ic = document.createElement('span'); ic.className = 'icon mini';
+    drawPreset(ic, p);
+    const n = document.createElement('span'); n.className = 'gname'; n.textContent = p.name;
+    b.append(ic, n);
+    b.addEventListener('click', () => {
+      draft.url = 'https://' + p.domains[0]; draft.name = p.name; draft.icon = 'site';
+      $('#e-url').value = draft.url; $('#e-name').value = draft.name;
+      syncEditor();
+    });
+    grid.append(b);
+  }
+  if (!list.length) grid.innerHTML = '<p class="gempty">Нічого не знайдено — введіть адресу нижче</p>';
+}
+$('#e-gsearch').addEventListener('input', renderGallery);
 
 /* Власне зображення: обрізаємо до 5:3 і стискаємо */
 async function fileToCover(file, W, H, type) {
@@ -406,7 +481,7 @@ $('#editor-form').addEventListener('submit', (e) => {
     id: draft.id,
     name: $('#e-name').value.trim() || hostOf(url),
     url,
-    icon: draft.icon === 'custom' && draft.image ? 'custom' : 'site',
+    icon: draft.icon === 'custom' && draft.image ? 'custom' : draft.icon === 'site-only' ? 'site-only' : 'site',
     bg: draft.bg || 'auto',
     image: draft.icon === 'custom' ? draft.image : (draft.image || null),
     auto: draft.auto || draft._auto || null,
@@ -560,7 +635,7 @@ $('#import-file').addEventListener('change', async (e) => {
       .filter((b) => b && typeof b.url === 'string')
       .map((b) => ({
         id: String(b.id || uid()), name: String(b.name || ''), url: normalizeUrl(b.url),
-        icon: b.icon === 'custom' ? 'custom' : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
+        icon: ['custom', 'site-only'].includes(b.icon) ? b.icon : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
         image: typeof b.image === 'string' && b.image.startsWith('data:image/') ? b.image : null,
         auto: typeof b.auto === 'string' ? b.auto : null,
         touch: typeof b.touch === 'string' && /^https?:/.test(b.touch) ? b.touch : null

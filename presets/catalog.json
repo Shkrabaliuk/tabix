@@ -1,0 +1,2670 @@
+[
+ {
+  "id": "google",
+  "name": "Google",
+  "domains": [
+   "google.com",
+   "google.com.ua"
+  ],
+  "src": "si:google",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gmail",
+  "name": "Gmail",
+  "domains": [
+   "mail.google.com",
+   "gmail.com"
+  ],
+  "src": "si:gmail",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gdrive",
+  "name": "Google Диск",
+  "domains": [
+   "drive.google.com"
+  ],
+  "src": "si:googledrive",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gdocs",
+  "name": "Google Документи",
+  "domains": [
+   "docs.google.com"
+  ],
+  "src": "si:googledocs",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gsheets",
+  "name": "Google Таблиці",
+  "domains": [
+   "sheets.google.com"
+  ],
+  "src": "si:googlesheets",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gslides",
+  "name": "Google Презентації",
+  "domains": [
+   "slides.google.com"
+  ],
+  "src": "si:googleslides",
+  "color": "F4A400",
+  "cat": "Google"
+ },
+ {
+  "id": "gcal",
+  "name": "Календар",
+  "domains": [
+   "calendar.google.com"
+  ],
+  "src": "si:googlecalendar",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gmaps",
+  "name": "Google Карти",
+  "domains": [
+   "maps.google.com",
+   "google.com/maps"
+  ],
+  "src": "si:googlemaps",
+  "color": "34A853",
+  "cat": "Google"
+ },
+ {
+  "id": "gphotos",
+  "name": "Google Фото",
+  "domains": [
+   "photos.google.com"
+  ],
+  "src": "si:googlephotos",
+  "color": "EA4335",
+  "cat": "Google"
+ },
+ {
+  "id": "gtranslate",
+  "name": "Перекладач",
+  "domains": [
+   "translate.google.com"
+  ],
+  "src": "si:googletranslate",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gmeet",
+  "name": "Google Meet",
+  "domains": [
+   "meet.google.com"
+  ],
+  "src": "si:googlemeet",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gkeep",
+  "name": "Google Keep",
+  "domains": [
+   "keep.google.com"
+  ],
+  "src": "si:googlekeep",
+  "color": "F5B400",
+  "cat": "Google"
+ },
+ {
+  "id": "gemini",
+  "name": "Gemini",
+  "domains": [
+   "gemini.google.com"
+  ],
+  "src": "si:googlegemini",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gnews",
+  "name": "Google Новини",
+  "domains": [
+   "news.google.com"
+  ],
+  "src": "si:googlenews",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gclassroom",
+  "name": "Classroom",
+  "domains": [
+   "classroom.google.com"
+  ],
+  "src": "si:googleclassroom",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "gplay",
+  "name": "Google Play",
+  "domains": [
+   "play.google.com"
+  ],
+  "src": "si:googleplay",
+  "color": "01875F",
+  "cat": "Google"
+ },
+ {
+  "id": "youtube",
+  "name": "YouTube",
+  "domains": [
+   "youtube.com",
+   "youtu.be",
+   "m.youtube.com"
+  ],
+  "src": "si:youtube",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "ytmusic",
+  "name": "YouTube Music",
+  "domains": [
+   "music.youtube.com"
+  ],
+  "src": "si:youtubemusic",
+  "color": null,
+  "cat": "Google"
+ },
+ {
+  "id": "ytstudio",
+  "name": "YouTube Studio",
+  "domains": [
+   "studio.youtube.com"
+  ],
+  "src": "si:youtubestudio",
+  "color": "282828",
+  "cat": "Google"
+ },
+ {
+  "id": "telegram",
+  "name": "Telegram",
+  "domains": [
+   "telegram.org",
+   "web.telegram.org",
+   "t.me"
+  ],
+  "src": "si:telegram",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "domains": [
+   "whatsapp.com",
+   "web.whatsapp.com"
+  ],
+  "src": "si:whatsapp",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "viber",
+  "name": "Viber",
+  "domains": [
+   "viber.com"
+  ],
+  "src": "si:viber",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "signal",
+  "name": "Signal",
+  "domains": [
+   "signal.org"
+  ],
+  "src": "si:signal",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "discord",
+  "name": "Discord",
+  "domains": [
+   "discord.com",
+   "discord.gg"
+  ],
+  "src": "si:discord",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "messenger",
+  "name": "Messenger",
+  "domains": [
+   "messenger.com"
+  ],
+  "src": "si:messenger",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "instagram",
+  "name": "Instagram",
+  "domains": [
+   "instagram.com"
+  ],
+  "src": "si:instagram",
+  "color": "E4405F",
+  "cat": "Спілкування"
+ },
+ {
+  "id": "facebook",
+  "name": "Facebook",
+  "domains": [
+   "facebook.com",
+   "fb.com"
+  ],
+  "src": "si:facebook",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "x",
+  "name": "X",
+  "domains": [
+   "x.com",
+   "twitter.com"
+  ],
+  "src": "si:x",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "threads",
+  "name": "Threads",
+  "domains": [
+   "threads.net",
+   "threads.com"
+  ],
+  "src": "si:threads",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "tiktok",
+  "name": "TikTok",
+  "domains": [
+   "tiktok.com"
+  ],
+  "src": "si:tiktok",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "reddit",
+  "name": "Reddit",
+  "domains": [
+   "reddit.com"
+  ],
+  "src": "si:reddit",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "linkedin",
+  "name": "LinkedIn",
+  "domains": [
+   "linkedin.com"
+  ],
+  "src": "text:in",
+  "color": "0A66C2",
+  "cat": "Спілкування"
+ },
+ {
+  "id": "pinterest",
+  "name": "Pinterest",
+  "domains": [
+   "pinterest.com"
+  ],
+  "src": "si:pinterest",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "snapchat",
+  "name": "Snapchat",
+  "domains": [
+   "snapchat.com"
+  ],
+  "src": "si:snapchat",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "bluesky",
+  "name": "Bluesky",
+  "domains": [
+   "bsky.app"
+  ],
+  "src": "si:bluesky",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "mastodon",
+  "name": "Mastodon",
+  "domains": [
+   "mastodon.social"
+  ],
+  "src": "si:mastodon",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "quora",
+  "name": "Quora",
+  "domains": [
+   "quora.com"
+  ],
+  "src": "si:quora",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "zoom",
+  "name": "Zoom",
+  "domains": [
+   "zoom.us"
+  ],
+  "src": "si:zoom",
+  "color": null,
+  "cat": "Спілкування"
+ },
+ {
+  "id": "teams",
+  "name": "Microsoft Teams",
+  "domains": [
+   "teams.microsoft.com",
+   "teams.live.com"
+  ],
+  "src": "text:Teams",
+  "color": "4B53BC",
+  "cat": "Спілкування"
+ },
+ {
+  "id": "slack",
+  "name": "Slack",
+  "domains": [
+   "slack.com",
+   "app.slack.com"
+  ],
+  "src": "text:slack",
+  "color": "4A154B",
+  "cat": "Спілкування"
+ },
+ {
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "domains": [
+   "chatgpt.com",
+   "chat.openai.com"
+  ],
+  "src": "text:ChatGPT",
+  "color": "10A37F",
+  "cat": "ШІ"
+ },
+ {
+  "id": "claude",
+  "name": "Claude",
+  "domains": [
+   "claude.ai"
+  ],
+  "src": "si:claude",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "perplexity",
+  "name": "Perplexity",
+  "domains": [
+   "perplexity.ai"
+  ],
+  "src": "si:perplexity",
+  "color": "1A7F8C",
+  "cat": "ШІ"
+ },
+ {
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "domains": [
+   "chat.deepseek.com",
+   "deepseek.com"
+  ],
+  "src": "si:deepseek",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "mistral",
+  "name": "Le Chat",
+  "domains": [
+   "chat.mistral.ai",
+   "mistral.ai"
+  ],
+  "src": "si:mistralai",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "copilot",
+  "name": "Copilot",
+  "domains": [
+   "copilot.microsoft.com"
+  ],
+  "src": "text:Copilot",
+  "color": "1B6EF3",
+  "cat": "ШІ"
+ },
+ {
+  "id": "grok",
+  "name": "Grok",
+  "domains": [
+   "grok.com"
+  ],
+  "src": "text:Grok",
+  "color": "1D1D1F",
+  "cat": "ШІ"
+ },
+ {
+  "id": "midjourney",
+  "name": "Midjourney",
+  "domains": [
+   "midjourney.com"
+  ],
+  "src": "text:Midjourney",
+  "color": "1D1D1F",
+  "cat": "ШІ"
+ },
+ {
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "domains": [
+   "huggingface.co"
+  ],
+  "src": "si:huggingface",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "turboscribe",
+  "name": "TurboScribe",
+  "domains": [
+   "turboscribe.ai"
+  ],
+  "src": "glyph:transcribe",
+  "color": "7C3AED",
+  "cat": "ШІ"
+ },
+ {
+  "id": "deepl",
+  "name": "DeepL",
+  "domains": [
+   "deepl.com"
+  ],
+  "src": "si:deepl",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "grammarly",
+  "name": "Grammarly",
+  "domains": [
+   "grammarly.com",
+   "app.grammarly.com"
+  ],
+  "src": "si:grammarly",
+  "color": null,
+  "cat": "ШІ"
+ },
+ {
+  "id": "netflix",
+  "name": "Netflix",
+  "domains": [
+   "netflix.com"
+  ],
+  "src": "si:netflix",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "megogo",
+  "name": "MEGOGO",
+  "domains": [
+   "megogo.net"
+  ],
+  "src": "text:MEGOGO",
+  "color": "1D1D1F",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "sweettv",
+  "name": "SWEET.TV",
+  "domains": [
+   "sweet.tv"
+  ],
+  "src": "text:SWEET.TV",
+  "color": "E6007E",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "kyivstartv",
+  "name": "Київстар ТБ",
+  "domains": [
+   "tv.kyivstar.ua"
+  ],
+  "src": "text:Київстар ТБ",
+  "color": "0083CA",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "primevideo",
+  "name": "Prime Video",
+  "domains": [
+   "primevideo.com"
+  ],
+  "src": "text:prime video",
+  "color": "00A8E1",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "disneyplus",
+  "name": "Disney+",
+  "domains": [
+   "disneyplus.com"
+  ],
+  "src": "text:Disney+",
+  "color": "0E2A5C",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "hbomax",
+  "name": "HBO Max",
+  "domains": [
+   "max.com",
+   "hbomax.com"
+  ],
+  "src": "si:hbomax",
+  "color": "5822B4",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "twitch",
+  "name": "Twitch",
+  "domains": [
+   "twitch.tv"
+  ],
+  "src": "si:twitch",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "kick",
+  "name": "Kick",
+  "domains": [
+   "kick.com"
+  ],
+  "src": "si:kick",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "vimeo",
+  "name": "Vimeo",
+  "domains": [
+   "vimeo.com"
+  ],
+  "src": "si:vimeo",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "imdb",
+  "name": "IMDb",
+  "domains": [
+   "imdb.com"
+  ],
+  "src": "si:imdb",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "letterboxd",
+  "name": "Letterboxd",
+  "domains": [
+   "letterboxd.com"
+  ],
+  "src": "si:letterboxd",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "crunchyroll",
+  "name": "Crunchyroll",
+  "domains": [
+   "crunchyroll.com"
+  ],
+  "src": "si:crunchyroll",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "spotify",
+  "name": "Spotify",
+  "domains": [
+   "spotify.com",
+   "open.spotify.com"
+  ],
+  "src": "si:spotify",
+  "color": "1DB954",
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "applemusic",
+  "name": "Apple Music",
+  "domains": [
+   "music.apple.com"
+  ],
+  "src": "si:applemusic",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "soundcloud",
+  "name": "SoundCloud",
+  "domains": [
+   "soundcloud.com"
+  ],
+  "src": "si:soundcloud",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "deezer",
+  "name": "Deezer",
+  "domains": [
+   "deezer.com"
+  ],
+  "src": "si:deezer",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "shazam",
+  "name": "Shazam",
+  "domains": [
+   "shazam.com"
+  ],
+  "src": "si:shazam",
+  "color": null,
+  "cat": "Відео й музика"
+ },
+ {
+  "id": "rozetka",
+  "name": "Rozetka",
+  "domains": [
+   "rozetka.com.ua"
+  ],
+  "src": "text:ROZETKA",
+  "color": "00A046",
+  "cat": "Покупки"
+ },
+ {
+  "id": "olx",
+  "name": "OLX",
+  "domains": [
+   "olx.ua"
+  ],
+  "src": "text:OLX",
+  "color": "002F34",
+  "cat": "Покупки"
+ },
+ {
+  "id": "prom",
+  "name": "Prom.ua",
+  "domains": [
+   "prom.ua"
+  ],
+  "src": "text:prom.ua",
+  "color": "7A3EF0",
+  "cat": "Покупки"
+ },
+ {
+  "id": "epicentr",
+  "name": "Епіцентр",
+  "domains": [
+   "epicentrk.ua"
+  ],
+  "src": "text:Епіцентр",
+  "color": "009A44",
+  "cat": "Покупки"
+ },
+ {
+  "id": "comfy",
+  "name": "Comfy",
+  "domains": [
+   "comfy.ua"
+  ],
+  "src": "text:COMFY",
+  "color": "EE3424",
+  "cat": "Покупки"
+ },
+ {
+  "id": "foxtrot",
+  "name": "Фокстрот",
+  "domains": [
+   "foxtrot.com.ua"
+  ],
+  "src": "text:Фокстрот",
+  "color": "FF5A00",
+  "cat": "Покупки"
+ },
+ {
+  "id": "allo",
+  "name": "АЛЛО",
+  "domains": [
+   "allo.ua"
+  ],
+  "src": "text:АЛЛО",
+  "color": "E5232A",
+  "cat": "Покупки"
+ },
+ {
+  "id": "eva",
+  "name": "EVA",
+  "domains": [
+   "eva.ua"
+  ],
+  "src": "text:EVA",
+  "color": "E6007E",
+  "cat": "Покупки"
+ },
+ {
+  "id": "makeup",
+  "name": "MAKEUP",
+  "domains": [
+   "makeup.com.ua"
+  ],
+  "src": "text:MAKEUP",
+  "color": "1D1D1F",
+  "cat": "Покупки"
+ },
+ {
+  "id": "kasta",
+  "name": "Kasta",
+  "domains": [
+   "kasta.ua"
+  ],
+  "src": "text:kasta",
+  "color": "1D1D1F",
+  "cat": "Покупки"
+ },
+ {
+  "id": "hotline",
+  "name": "Hotline",
+  "domains": [
+   "hotline.ua"
+  ],
+  "src": "text:hotline",
+  "color": "F26B1D",
+  "cat": "Покупки"
+ },
+ {
+  "id": "silpo",
+  "name": "Сільпо",
+  "domains": [
+   "silpo.ua"
+  ],
+  "src": "text:Сільпо",
+  "color": "FF7900",
+  "cat": "Покупки"
+ },
+ {
+  "id": "atb",
+  "name": "АТБ",
+  "domains": [
+   "atbmarket.com"
+  ],
+  "src": "text:АТБ",
+  "color": "E30613",
+  "cat": "Покупки"
+ },
+ {
+  "id": "zakaz",
+  "name": "Zakaz.ua",
+  "domains": [
+   "zakaz.ua"
+  ],
+  "src": "text:zakaz.ua",
+  "color": "6FBB43",
+  "cat": "Покупки"
+ },
+ {
+  "id": "glovo",
+  "name": "Glovo",
+  "domains": [
+   "glovoapp.com"
+  ],
+  "src": "si:glovo",
+  "color": "FFC244",
+  "cat": "Покупки"
+ },
+ {
+  "id": "wolt",
+  "name": "Wolt",
+  "domains": [
+   "wolt.com"
+  ],
+  "src": "text:Wolt",
+  "color": "009DE0",
+  "cat": "Покупки"
+ },
+ {
+  "id": "boltfood",
+  "name": "Bolt Food",
+  "domains": [
+   "food.bolt.eu"
+  ],
+  "src": "text:Bolt Food",
+  "color": "34D186",
+  "cat": "Покупки"
+ },
+ {
+  "id": "aliexpress",
+  "name": "AliExpress",
+  "domains": [
+   "aliexpress.com",
+   "aliexpress.ru"
+  ],
+  "src": "si:aliexpress",
+  "color": null,
+  "cat": "Покупки"
+ },
+ {
+  "id": "temu",
+  "name": "Temu",
+  "domains": [
+   "temu.com"
+  ],
+  "src": "text:Temu",
+  "color": "FB7701",
+  "cat": "Покупки"
+ },
+ {
+  "id": "shein",
+  "name": "SHEIN",
+  "domains": [
+   "shein.com"
+  ],
+  "src": "text:SHEIN",
+  "color": "1D1D1F",
+  "cat": "Покупки"
+ },
+ {
+  "id": "amazon",
+  "name": "Amazon",
+  "domains": [
+   "amazon.com",
+   "amazon.de",
+   "amazon.pl"
+  ],
+  "src": "text:amazon",
+  "color": "232F3E",
+  "cat": "Покупки"
+ },
+ {
+  "id": "ebay",
+  "name": "eBay",
+  "domains": [
+   "ebay.com"
+  ],
+  "src": "si:ebay",
+  "color": "E53238",
+  "cat": "Покупки"
+ },
+ {
+  "id": "etsy",
+  "name": "Etsy",
+  "domains": [
+   "etsy.com"
+  ],
+  "src": "si:etsy",
+  "color": null,
+  "cat": "Покупки"
+ },
+ {
+  "id": "ikea",
+  "name": "IKEA",
+  "domains": [
+   "ikea.com"
+  ],
+  "src": "si:ikea",
+  "color": null,
+  "cat": "Покупки"
+ },
+ {
+  "id": "zara",
+  "name": "Zara",
+  "domains": [
+   "zara.com"
+  ],
+  "src": "si:zara",
+  "color": "1D1D1F",
+  "cat": "Покупки"
+ },
+ {
+  "id": "nike",
+  "name": "Nike",
+  "domains": [
+   "nike.com"
+  ],
+  "src": "si:nike",
+  "color": null,
+  "cat": "Покупки"
+ },
+ {
+  "id": "adidas",
+  "name": "adidas",
+  "domains": [
+   "adidas.com",
+   "adidas.ua"
+  ],
+  "src": "si:adidas",
+  "color": null,
+  "cat": "Покупки"
+ },
+ {
+  "id": "decathlon",
+  "name": "Decathlon",
+  "domains": [
+   "decathlon.ua",
+   "decathlon.com"
+  ],
+  "src": "text:DECATHLON",
+  "color": "0082C3",
+  "cat": "Покупки"
+ },
+ {
+  "id": "novaposhta",
+  "name": "Нова пошта",
+  "domains": [
+   "novaposhta.ua",
+   "nova.global"
+  ],
+  "src": "text:Нова пошта",
+  "color": "DA291C",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "ukrposhta",
+  "name": "Укрпошта",
+  "domains": [
+   "ukrposhta.ua"
+  ],
+  "src": "text:Укрпошта",
+  "color": "FFC20E",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "meest",
+  "name": "Meest",
+  "domains": [
+   "meest.com",
+   "meest.us"
+  ],
+  "src": "text:Meest",
+  "color": "E30613",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "uz",
+  "name": "Укрзалізниця",
+  "domains": [
+   "booking.uz.gov.ua",
+   "uz.gov.ua"
+  ],
+  "src": "text:Укрзалізниця",
+  "color": "1E3E8F",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "uklon",
+  "name": "Uklon",
+  "domains": [
+   "uklon.com.ua"
+  ],
+  "src": "text:Uklon",
+  "color": "1D1D1F",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "bolt",
+  "name": "Bolt",
+  "domains": [
+   "bolt.eu"
+  ],
+  "src": "text:Bolt",
+  "color": "34D186",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "uber",
+  "name": "Uber",
+  "domains": [
+   "uber.com"
+  ],
+  "src": "si:uber",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "blablacar",
+  "name": "BlaBlaCar",
+  "domains": [
+   "blablacar.com.ua",
+   "blablacar.com"
+  ],
+  "src": "text:BlaBlaCar",
+  "color": "00AFF5",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "flixbus",
+  "name": "FlixBus",
+  "domains": [
+   "flixbus.com.ua",
+   "flixbus.com"
+  ],
+  "src": "text:FlixBus",
+  "color": "73D700",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "booking",
+  "name": "Booking.com",
+  "domains": [
+   "booking.com"
+  ],
+  "src": "si:bookingdotcom",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "airbnb",
+  "name": "Airbnb",
+  "domains": [
+   "airbnb.com"
+  ],
+  "src": "si:airbnb",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "skyscanner",
+  "name": "Skyscanner",
+  "domains": [
+   "skyscanner.com.ua",
+   "skyscanner.net"
+  ],
+  "src": "text:Skyscanner",
+  "color": "0770E3",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "ryanair",
+  "name": "Ryanair",
+  "domains": [
+   "ryanair.com"
+  ],
+  "src": "si:ryanair",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "wizzair",
+  "name": "Wizz Air",
+  "domains": [
+   "wizzair.com"
+  ],
+  "src": "si:wizzair",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "tripadvisor",
+  "name": "Tripadvisor",
+  "domains": [
+   "tripadvisor.com"
+  ],
+  "src": "si:tripadvisor",
+  "color": "00AF87",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "autoria",
+  "name": "AUTO.RIA",
+  "domains": [
+   "auto.ria.com"
+  ],
+  "src": "text:AUTO.RIA",
+  "color": "256799",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "domria",
+  "name": "DIM.RIA",
+  "domains": [
+   "dom.ria.com"
+  ],
+  "src": "text:DIM.RIA",
+  "color": "2B9348",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "lun",
+  "name": "ЛУН",
+  "domains": [
+   "lun.ua"
+  ],
+  "src": "text:ЛУН",
+  "color": "1D1D1F",
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "waze",
+  "name": "Waze",
+  "domains": [
+   "waze.com"
+  ],
+  "src": "si:waze",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "osm",
+  "name": "OpenStreetMap",
+  "domains": [
+   "openstreetmap.org"
+  ],
+  "src": "si:openstreetmap",
+  "color": null,
+  "cat": "Доставка й транспорт"
+ },
+ {
+  "id": "monobank",
+  "name": "monobank",
+  "domains": [
+   "monobank.ua"
+  ],
+  "src": "text:monobank",
+  "color": "1D1D1F",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "privat24",
+  "name": "Приват24",
+  "domains": [
+   "privat24.ua",
+   "privatbank.ua",
+   "next.privat24.ua"
+  ],
+  "src": "text:Приват24",
+  "color": "6CB33F",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "oschad",
+  "name": "Ощадбанк",
+  "domains": [
+   "oschadbank.ua",
+   "online.oschadbank.ua"
+  ],
+  "src": "text:Ощад",
+  "color": "009A44",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "pumb",
+  "name": "ПУМБ",
+  "domains": [
+   "pumb.ua"
+  ],
+  "src": "text:ПУМБ",
+  "color": "E30613",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "raiffeisen",
+  "name": "Райффайзен",
+  "domains": [
+   "raiffeisen.ua"
+  ],
+  "src": "text:Raiffeisen",
+  "color": "FFE600",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "sense",
+  "name": "Sense Bank",
+  "domains": [
+   "sensebank.ua"
+  ],
+  "src": "text:sense",
+  "color": "00B28A",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "abank",
+  "name": "A-Bank",
+  "domains": [
+   "a-bank.com.ua"
+  ],
+  "src": "text:А-Банк",
+  "color": "E5007D",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "ukrsib",
+  "name": "UKRSIBBANK",
+  "domains": [
+   "my.ukrsibbank.com",
+   "ukrsibbank.com"
+  ],
+  "src": "text:UKRSIB",
+  "color": "00A650",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "izibank",
+  "name": "izibank",
+  "domains": [
+   "izibank.com.ua"
+  ],
+  "src": "text:izibank",
+  "color": "1D1D1F",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "paypal",
+  "name": "PayPal",
+  "domains": [
+   "paypal.com"
+  ],
+  "src": "si:paypal",
+  "color": "003087",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "wise",
+  "name": "Wise",
+  "domains": [
+   "wise.com"
+  ],
+  "src": "si:wise",
+  "color": "163300",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "revolut",
+  "name": "Revolut",
+  "domains": [
+   "revolut.com"
+  ],
+  "src": "si:revolut",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "payoneer",
+  "name": "Payoneer",
+  "domains": [
+   "payoneer.com"
+  ],
+  "src": "si:payoneer",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "binance",
+  "name": "Binance",
+  "domains": [
+   "binance.com"
+  ],
+  "src": "si:binance",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "whitebit",
+  "name": "WhiteBIT",
+  "domains": [
+   "whitebit.com"
+  ],
+  "src": "text:WhiteBIT",
+  "color": "1D1D1F",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "coinbase",
+  "name": "Coinbase",
+  "domains": [
+   "coinbase.com"
+  ],
+  "src": "si:coinbase",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "okx",
+  "name": "OKX",
+  "domains": [
+   "okx.com"
+  ],
+  "src": "si:okx",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "tradingview",
+  "name": "TradingView",
+  "domains": [
+   "tradingview.com"
+  ],
+  "src": "si:tradingview",
+  "color": null,
+  "cat": "Фінанси"
+ },
+ {
+  "id": "minfin",
+  "name": "Мінфін",
+  "domains": [
+   "minfin.com.ua"
+  ],
+  "src": "text:Мінфін",
+  "color": "2B6CB0",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "financeua",
+  "name": "Finance.ua",
+  "domains": [
+   "finance.ua"
+  ],
+  "src": "text:Finance.ua",
+  "color": "0057B8",
+  "cat": "Фінанси"
+ },
+ {
+  "id": "diia",
+  "name": "Дія",
+  "domains": [
+   "diia.gov.ua",
+   "id.gov.ua"
+  ],
+  "src": "text:Дія",
+  "color": "1D1D1F",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "tax",
+  "name": "Електронний кабінет",
+  "domains": [
+   "cabinet.tax.gov.ua",
+   "tax.gov.ua"
+  ],
+  "src": "text:Е-кабінет",
+  "color": "1E3A8A",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "pfu",
+  "name": "Пенсійний фонд",
+  "domains": [
+   "portal.pfu.gov.ua",
+   "pfu.gov.ua"
+  ],
+  "src": "text:ПФУ",
+  "color": "005BBB",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "zakon",
+  "name": "Законодавство",
+  "domains": [
+   "zakon.rada.gov.ua",
+   "rada.gov.ua"
+  ],
+  "src": "glyph:book",
+  "color": "1E3A8A",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "court",
+  "name": "Судові рішення",
+  "domains": [
+   "reyestr.court.gov.ua",
+   "court.gov.ua"
+  ],
+  "src": "glyph:scales",
+  "color": "7A4E24",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "erdr",
+  "name": "ЄРДР",
+  "domains": [
+   "erdr.gp.gov.ua"
+  ],
+  "src": "glyph:erdr",
+  "color": "1D3F8F",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "npu",
+  "name": "Нацполіція",
+  "domains": [
+   "npu.gov.ua"
+  ],
+  "src": "glyph:police",
+  "color": "0B3A82",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "prozorro",
+  "name": "Prozorro",
+  "domains": [
+   "prozorro.gov.ua"
+  ],
+  "src": "text:Prozorro",
+  "color": "6CB33F",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "opendatabot",
+  "name": "Opendatabot",
+  "domains": [
+   "opendatabot.ua"
+  ],
+  "src": "text:Opendatabot",
+  "color": "1D1D1F",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "youcontrol",
+  "name": "YouControl",
+  "domains": [
+   "youcontrol.com.ua"
+  ],
+  "src": "text:YouControl",
+  "color": "0050A0",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "alerts",
+  "name": "Мапа тривог",
+  "domains": [
+   "alerts.in.ua"
+  ],
+  "src": "glyph:siren",
+  "color": "C62828",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "dtek",
+  "name": "Графіки відключень",
+  "domains": [
+   "dtek-krem.com.ua",
+   "dtek-kem.com.ua",
+   "voe.com.ua",
+   "energy-ua.info"
+  ],
+  "src": "glyph:power",
+  "color": "F5B301",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "helsi",
+  "name": "Helsi",
+  "domains": [
+   "helsi.me"
+  ],
+  "src": "text:Helsi",
+  "color": "00B48A",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "tabletki",
+  "name": "Tabletki.ua",
+  "domains": [
+   "tabletki.ua"
+  ],
+  "src": "text:Tabletki",
+  "color": "00A651",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "kyivdigital",
+  "name": "Київ Цифровий",
+  "domains": [
+   "kyivdigital.com",
+   "kyiv.digital"
+  ],
+  "src": "text:Київ Цифровий",
+  "color": "1D1D1F",
+  "cat": "Держпослуги"
+ },
+ {
+  "id": "ukrnet",
+  "name": "ukr.net",
+  "domains": [
+   "ukr.net",
+   "mail.ukr.net"
+  ],
+  "src": "text:ukr.net",
+  "color": "1565C0",
+  "cat": "Новини"
+ },
+ {
+  "id": "pravda",
+  "name": "Українська правда",
+  "domains": [
+   "pravda.com.ua"
+  ],
+  "src": "text:УП",
+  "color": "1D1D1F",
+  "cat": "Новини"
+ },
+ {
+  "id": "epravda",
+  "name": "Економічна правда",
+  "domains": [
+   "epravda.com.ua"
+  ],
+  "src": "text:ЕП",
+  "color": "1D1D1F",
+  "cat": "Новини"
+ },
+ {
+  "id": "unian",
+  "name": "УНІАН",
+  "domains": [
+   "unian.ua",
+   "unian.net"
+  ],
+  "src": "text:УНІАН",
+  "color": "00488C",
+  "cat": "Новини"
+ },
+ {
+  "id": "tsn",
+  "name": "ТСН",
+  "domains": [
+   "tsn.ua"
+  ],
+  "src": "text:ТСН",
+  "color": "E2001A",
+  "cat": "Новини"
+ },
+ {
+  "id": "rbc",
+  "name": "РБК-Україна",
+  "domains": [
+   "rbc.ua"
+  ],
+  "src": "text:РБК",
+  "color": "1D1D1F",
+  "cat": "Новини"
+ },
+ {
+  "id": "nv",
+  "name": "НВ",
+  "domains": [
+   "nv.ua"
+  ],
+  "src": "text:НВ",
+  "color": "E30613",
+  "cat": "Новини"
+ },
+ {
+  "id": "suspilne",
+  "name": "Суспільне",
+  "domains": [
+   "suspilne.media"
+  ],
+  "src": "text:Суспільне",
+  "color": "1D1D1F",
+  "cat": "Новини"
+ },
+ {
+  "id": "hromadske",
+  "name": "Громадське",
+  "domains": [
+   "hromadske.ua"
+  ],
+  "src": "text:hromadske",
+  "color": "E8392B",
+  "cat": "Новини"
+ },
+ {
+  "id": "liga",
+  "name": "LIGA.net",
+  "domains": [
+   "liga.net"
+  ],
+  "src": "text:LIGA",
+  "color": "3A7BD5",
+  "cat": "Новини"
+ },
+ {
+  "id": "censor",
+  "name": "Цензор.нет",
+  "domains": [
+   "censor.net"
+  ],
+  "src": "text:Цензор",
+  "color": "8B0000",
+  "cat": "Новини"
+ },
+ {
+  "id": "ain",
+  "name": "AIN.UA",
+  "domains": [
+   "ain.ua"
+  ],
+  "src": "text:AIN",
+  "color": "E30613",
+  "cat": "Новини"
+ },
+ {
+  "id": "bbcua",
+  "name": "BBC News Україна",
+  "domains": [
+   "bbc.com/ukrainian"
+  ],
+  "src": "text:BBC",
+  "color": "B80000",
+  "cat": "Новини"
+ },
+ {
+  "id": "sinoptik",
+  "name": "Sinoptik",
+  "domains": [
+   "sinoptik.ua"
+  ],
+  "src": "glyph:weather",
+  "color": "2678C1",
+  "cat": "Новини"
+ },
+ {
+  "id": "meteo",
+  "name": "Погода (Yr)",
+  "domains": [
+   "yr.no"
+  ],
+  "src": "glyph:weather",
+  "color": "0F5EA8",
+  "cat": "Новини"
+ },
+ {
+  "id": "wikipedia",
+  "name": "Вікіпедія",
+  "domains": [
+   "wikipedia.org",
+   "uk.wikipedia.org"
+  ],
+  "src": "si:wikipedia",
+  "color": null,
+  "cat": "Новини"
+ },
+ {
+  "id": "workua",
+  "name": "Work.ua",
+  "domains": [
+   "work.ua"
+  ],
+  "src": "text:Work.ua",
+  "color": "EB3D2A",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "robotaua",
+  "name": "robota.ua",
+  "domains": [
+   "robota.ua"
+  ],
+  "src": "text:robota.ua",
+  "color": "E4007B",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "djinni",
+  "name": "Djinni",
+  "domains": [
+   "djinni.co"
+  ],
+  "src": "text:Djinni",
+  "color": "1D1D1F",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "dou",
+  "name": "DOU",
+  "domains": [
+   "dou.ua",
+   "jobs.dou.ua"
+  ],
+  "src": "text:DOU",
+  "color": "2E62B5",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "prometheus",
+  "name": "Prometheus",
+  "domains": [
+   "prometheus.org.ua"
+  ],
+  "src": "text:Prometheus",
+  "color": "E8452C",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "duolingo",
+  "name": "Duolingo",
+  "domains": [
+   "duolingo.com"
+  ],
+  "src": "si:duolingo",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "coursera",
+  "name": "Coursera",
+  "domains": [
+   "coursera.org"
+  ],
+  "src": "si:coursera",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "udemy",
+  "name": "Udemy",
+  "domains": [
+   "udemy.com"
+  ],
+  "src": "si:udemy",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "khan",
+  "name": "Khan Academy",
+  "domains": [
+   "khanacademy.org"
+  ],
+  "src": "si:khanacademy",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "quizlet",
+  "name": "Quizlet",
+  "domains": [
+   "quizlet.com"
+  ],
+  "src": "si:quizlet",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "canva",
+  "name": "Canva",
+  "domains": [
+   "canva.com"
+  ],
+  "src": "text:Canva",
+  "color": "00C4CC",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "domains": [
+   "notion.so",
+   "notion.com"
+  ],
+  "src": "si:notion",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "obsidian",
+  "name": "Obsidian",
+  "domains": [
+   "obsidian.md"
+  ],
+  "src": "si:obsidian",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "trello",
+  "name": "Trello",
+  "domains": [
+   "trello.com"
+  ],
+  "src": "si:trello",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "todoist",
+  "name": "Todoist",
+  "domains": [
+   "todoist.com"
+  ],
+  "src": "si:todoist",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "evernote",
+  "name": "Evernote",
+  "domains": [
+   "evernote.com"
+  ],
+  "src": "si:evernote",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "asana",
+  "name": "Asana",
+  "domains": [
+   "asana.com",
+   "app.asana.com"
+  ],
+  "src": "si:asana",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "clickup",
+  "name": "ClickUp",
+  "domains": [
+   "clickup.com",
+   "app.clickup.com"
+  ],
+  "src": "si:clickup",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "miro",
+  "name": "Miro",
+  "domains": [
+   "miro.com"
+  ],
+  "src": "si:miro",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "calendly",
+  "name": "Calendly",
+  "domains": [
+   "calendly.com"
+  ],
+  "src": "si:calendly",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "dropbox",
+  "name": "Dropbox",
+  "domains": [
+   "dropbox.com"
+  ],
+  "src": "si:dropbox",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "icloud",
+  "name": "iCloud",
+  "domains": [
+   "icloud.com"
+  ],
+  "src": "si:icloud",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "onedrive",
+  "name": "OneDrive",
+  "domains": [
+   "onedrive.live.com",
+   "onedrive.com"
+  ],
+  "src": "text:OneDrive",
+  "color": "0078D4",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "outlook",
+  "name": "Outlook",
+  "domains": [
+   "outlook.live.com",
+   "outlook.office.com",
+   "outlook.com"
+  ],
+  "src": "text:Outlook",
+  "color": "0078D4",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "office",
+  "name": "Microsoft 365",
+  "domains": [
+   "office.com",
+   "microsoft365.com",
+   "m365.cloud.microsoft"
+  ],
+  "src": "text:Microsoft 365",
+  "color": "D83B01",
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "proton",
+  "name": "Proton Mail",
+  "domains": [
+   "proton.me",
+   "mail.proton.me"
+  ],
+  "src": "si:protonmail",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "apple",
+  "name": "Apple",
+  "domains": [
+   "apple.com"
+  ],
+  "src": "si:apple",
+  "color": null,
+  "cat": "Робота й навчання"
+ },
+ {
+  "id": "github",
+  "name": "GitHub",
+  "domains": [
+   "github.com"
+  ],
+  "src": "si:github",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "gitlab",
+  "name": "GitLab",
+  "domains": [
+   "gitlab.com"
+  ],
+  "src": "si:gitlab",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "bitbucket",
+  "name": "Bitbucket",
+  "domains": [
+   "bitbucket.org"
+  ],
+  "src": "si:bitbucket",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "stackoverflow",
+  "name": "Stack Overflow",
+  "domains": [
+   "stackoverflow.com"
+  ],
+  "src": "si:stackoverflow",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "mdn",
+  "name": "MDN",
+  "domains": [
+   "developer.mozilla.org"
+  ],
+  "src": "si:mdnwebdocs",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "npm",
+  "name": "npm",
+  "domains": [
+   "npmjs.com"
+  ],
+  "src": "si:npm",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "pypi",
+  "name": "PyPI",
+  "domains": [
+   "pypi.org"
+  ],
+  "src": "si:pypi",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "python",
+  "name": "Python",
+  "domains": [
+   "python.org",
+   "docs.python.org"
+  ],
+  "src": "si:python",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "react",
+  "name": "React",
+  "domains": [
+   "react.dev"
+  ],
+  "src": "si:react",
+  "color": "20232A",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "vite",
+  "name": "Vite",
+  "domains": [
+   "vite.dev",
+   "vitejs.dev"
+  ],
+  "src": "si:vite",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "vercel",
+  "name": "Vercel",
+  "domains": [
+   "vercel.com"
+  ],
+  "src": "si:vercel",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "netlify",
+  "name": "Netlify",
+  "domains": [
+   "netlify.com",
+   "app.netlify.com"
+  ],
+  "src": "si:netlify",
+  "color": "05BDBA",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "domains": [
+   "cloudflare.com",
+   "dash.cloudflare.com"
+  ],
+  "src": "si:cloudflare",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "firebase",
+  "name": "Firebase",
+  "domains": [
+   "firebase.google.com",
+   "console.firebase.google.com"
+  ],
+  "src": "si:firebase",
+  "color": "FFA000",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "gcloud",
+  "name": "Google Cloud",
+  "domains": [
+   "console.cloud.google.com",
+   "cloud.google.com"
+  ],
+  "src": "si:googlecloud",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "aws",
+  "name": "AWS",
+  "domains": [
+   "aws.amazon.com",
+   "console.aws.amazon.com"
+  ],
+  "src": "text:aws",
+  "color": "232F3E",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "azure",
+  "name": "Azure",
+  "domains": [
+   "portal.azure.com",
+   "azure.microsoft.com"
+  ],
+  "src": "text:Azure",
+  "color": "0078D4",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "digitalocean",
+  "name": "DigitalOcean",
+  "domains": [
+   "digitalocean.com",
+   "cloud.digitalocean.com"
+  ],
+  "src": "si:digitalocean",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "heroku",
+  "name": "Heroku",
+  "domains": [
+   "heroku.com",
+   "dashboard.heroku.com"
+  ],
+  "src": "text:Heroku",
+  "color": "430098",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "supabase",
+  "name": "Supabase",
+  "domains": [
+   "supabase.com"
+  ],
+  "src": "si:supabase",
+  "color": "1C1C1C",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "railway",
+  "name": "Railway",
+  "domains": [
+   "railway.app",
+   "railway.com"
+  ],
+  "src": "si:railway",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "render",
+  "name": "Render",
+  "domains": [
+   "render.com",
+   "dashboard.render.com"
+  ],
+  "src": "si:render",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "docker",
+  "name": "Docker Hub",
+  "domains": [
+   "hub.docker.com",
+   "docker.com"
+  ],
+  "src": "si:docker",
+  "color": "1D63ED",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "sentry",
+  "name": "Sentry",
+  "domains": [
+   "sentry.io"
+  ],
+  "src": "si:sentry",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "grafana",
+  "name": "Grafana",
+  "domains": [
+   "grafana.com"
+  ],
+  "src": "si:grafana",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "jira",
+  "name": "Jira",
+  "domains": [
+   "atlassian.net",
+   "jira.atlassian.com"
+  ],
+  "src": "si:jira",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "confluence",
+  "name": "Confluence",
+  "domains": [
+   "confluence.atlassian.com"
+  ],
+  "src": "si:confluence",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "linear",
+  "name": "Linear",
+  "domains": [
+   "linear.app"
+  ],
+  "src": "si:linear",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "postman",
+  "name": "Postman",
+  "domains": [
+   "postman.com",
+   "web.postman.co"
+  ],
+  "src": "si:postman",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "figma",
+  "name": "Figma",
+  "domains": [
+   "figma.com"
+  ],
+  "src": "si:figma",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "domains": [
+   "excalidraw.com"
+  ],
+  "src": "si:excalidraw",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "dribbble",
+  "name": "Dribbble",
+  "domains": [
+   "dribbble.com"
+  ],
+  "src": "si:dribbble",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "behance",
+  "name": "Behance",
+  "domains": [
+   "behance.net"
+  ],
+  "src": "si:behance",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "unsplash",
+  "name": "Unsplash",
+  "domains": [
+   "unsplash.com"
+  ],
+  "src": "si:unsplash",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "codepen",
+  "name": "CodePen",
+  "domains": [
+   "codepen.io"
+  ],
+  "src": "text:CodePen",
+  "color": "1D1D1F",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "codesandbox",
+  "name": "CodeSandbox",
+  "domains": [
+   "codesandbox.io"
+  ],
+  "src": "si:codesandbox",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "replit",
+  "name": "Replit",
+  "domains": [
+   "replit.com"
+  ],
+  "src": "si:replit",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "vscode",
+  "name": "VS Code",
+  "domains": [
+   "vscode.dev",
+   "code.visualstudio.com"
+  ],
+  "src": "text:VS Code",
+  "color": "007ACC",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "cursor",
+  "name": "Cursor",
+  "domains": [
+   "cursor.com"
+  ],
+  "src": "si:cursor",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "jetbrains",
+  "name": "JetBrains",
+  "domains": [
+   "jetbrains.com"
+  ],
+  "src": "si:jetbrains",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "leetcode",
+  "name": "LeetCode",
+  "domains": [
+   "leetcode.com"
+  ],
+  "src": "si:leetcode",
+  "color": "1D1D1F",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "hackerrank",
+  "name": "HackerRank",
+  "domains": [
+   "hackerrank.com"
+  ],
+  "src": "si:hackerrank",
+  "color": "1D1D1F",
+  "cat": "Розробникам"
+ },
+ {
+  "id": "kaggle",
+  "name": "Kaggle",
+  "domains": [
+   "kaggle.com"
+  ],
+  "src": "si:kaggle",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "hn",
+  "name": "Hacker News",
+  "domains": [
+   "news.ycombinator.com"
+  ],
+  "src": "si:ycombinator",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "producthunt",
+  "name": "Product Hunt",
+  "domains": [
+   "producthunt.com"
+  ],
+  "src": "si:producthunt",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "medium",
+  "name": "Medium",
+  "domains": [
+   "medium.com"
+  ],
+  "src": "si:medium",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "devto",
+  "name": "DEV",
+  "domains": [
+   "dev.to"
+  ],
+  "src": "si:devdotto",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "hashnode",
+  "name": "Hashnode",
+  "domains": [
+   "hashnode.com"
+  ],
+  "src": "si:hashnode",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "copilotgh",
+  "name": "GitHub Copilot",
+  "domains": [
+   "github.com/copilot"
+  ],
+  "src": "si:githubcopilot",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "ollama",
+  "name": "Ollama",
+  "domains": [
+   "ollama.com"
+  ],
+  "src": "si:ollama",
+  "color": null,
+  "cat": "Розробникам"
+ },
+ {
+  "id": "steam",
+  "name": "Steam",
+  "domains": [
+   "store.steampowered.com",
+   "steamcommunity.com"
+  ],
+  "src": "si:steam",
+  "color": "1B2838",
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "epic",
+  "name": "Epic Games",
+  "domains": [
+   "epicgames.com",
+   "store.epicgames.com"
+  ],
+  "src": "si:epicgames",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "playstation",
+  "name": "PlayStation",
+  "domains": [
+   "playstation.com",
+   "store.playstation.com"
+  ],
+  "src": "si:playstation",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "xbox",
+  "name": "Xbox",
+  "domains": [
+   "xbox.com"
+  ],
+  "src": "text:XBOX",
+  "color": "107C10",
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "battlenet",
+  "name": "Battle.net",
+  "domains": [
+   "battle.net"
+  ],
+  "src": "si:battledotnet",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "riot",
+  "name": "Riot Games",
+  "domains": [
+   "riotgames.com"
+  ],
+  "src": "si:riotgames",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "chesscom",
+  "name": "Chess.com",
+  "domains": [
+   "chess.com"
+  ],
+  "src": "si:chessdotcom",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "lichess",
+  "name": "Lichess",
+  "domains": [
+   "lichess.org"
+  ],
+  "src": "si:lichess",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "strava",
+  "name": "Strava",
+  "domains": [
+   "strava.com"
+  ],
+  "src": "si:strava",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "garmin",
+  "name": "Garmin Connect",
+  "domains": [
+   "connect.garmin.com",
+   "garmin.com"
+  ],
+  "src": "si:garmin",
+  "color": "007CC3",
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "bambulab",
+  "name": "Bambu Lab",
+  "domains": [
+   "bambulab.com",
+   "makerworld.com"
+  ],
+  "src": "si:bambulab",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "printables",
+  "name": "Printables",
+  "domains": [
+   "printables.com"
+  ],
+  "src": "si:printables",
+  "color": null,
+  "cat": "Ігри й хобі"
+ },
+ {
+  "id": "thingiverse",
+  "name": "Thingiverse",
+  "domains": [
+   "thingiverse.com"
+  ],
+  "src": "si:thingiverse",
+  "color": null,
+  "cat": "Ігри й хобі"
+ }
+]

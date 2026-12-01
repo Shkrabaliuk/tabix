@@ -33,7 +33,7 @@ const TabixStore = {
     if (!HAS_CHROME_STORAGE) { localStorage.setItem('sp:bookmarks', JSON.stringify(list)); return; }
     const meta = list.map((b) => ({
       id: b.id, name: b.name, url: b.url,
-      icon: b.icon === 'custom' && b.image ? 'custom' : 'site',
+      icon: b.icon === 'custom' && b.image ? 'custom' : b.icon === 'site-only' ? 'site-only' : 'site',
       bg: b.bg || 'auto', auto: b.auto || null, touch: b.touch || null
     }));
     const json = JSON.stringify(meta);

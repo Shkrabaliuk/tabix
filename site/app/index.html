@@ -133,6 +133,11 @@
         <button type="button" class="x" id="e-close" aria-label="Закрити"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
 
+      <div id="e-gallery" hidden>
+        <input id="e-gsearch" type="search" placeholder="Пошук серед популярних сайтів" aria-label="Пошук серед популярних сайтів" autocomplete="off">
+        <div id="e-ggrid" class="ggrid"></div>
+      </div>
+
       <div class="preview-wrap">
         <div id="e-preview" class="icon big"></div>
         <span id="e-preview-name" class="preview-name"></span>
@@ -146,6 +151,7 @@
       <section>
         <h3>Значок</h3>
         <div class="seg wide" id="e-src">
+          <button type="button" data-v="preset">Заготовка</button>
           <button type="button" data-v="site">З сайту</button>
           <button type="button" data-v="custom">Своє зображення</button>
         </div>
@@ -177,6 +183,7 @@
 
   <script src="chrome-shim.js"></script>
   <script src="firebase.js"></script>
+  <script src="presets.js"></script>
   <script src="storage.js"></script>
   <script src="cloud.js"></script>
   <script src="newtab.js"></script>
