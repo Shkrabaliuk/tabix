@@ -20,9 +20,7 @@ const FIREBASE_CONFIG = {
 const TABIX_SITE = 'https://tabix.web.app';
 
 const TabixCloud = (() => {
-  if (typeof chrome === 'undefined' || !chrome.storage) {
-    return { available: false, init() {}, onStatus() {}, signIn() {}, signOut() {}, localChanged() {}, warmup() {} };
-  }
+  const P = TabixPlatform;
 
   /* Firebase (~560 КБ) вантажиться лише тоді, коли він справді потрібен:
      є сесія на цьому пристрої, прийшли облікові дані зі сторінки входу
@@ -96,13 +94,13 @@ const TabixCloud = (() => {
       }
       for (const id of Object.keys(remoteSigs)) if (!imgSigs[id]) await FB.deleteDoc(imgDoc(id)).catch(() => {});
       let wallSig = remote.wallSig || null;
-      const ws = (await chrome.storage.local.get('wallSync')).wallSync || {};
+      const ws = (await P.storage.local.get('wallSync')).wallSync || {};
       if (wallpaper && ws.localSig !== sig(wallpaper)) {
         const small = await shrinkForCloud(wallpaper);
         if (small) {
           await FB.setDoc(imgDoc('wallpaper'), { data: small });
           wallSig = sig(wallpaper);
-          await chrome.storage.local.set({ wallSync: { localSig: wallSig, cloudSig: wallSig } });
+          await P.storage.local.set({ wallSync: { localSig: wallSig, cloudSig: wallSig } });
         }
       } else if (wallpaper && ws.cloudSig) wallSig = ws.cloudSig;
       const meta = (bookmarks || []).map(({ image, _auto, ...m }) => m);
@@ -137,12 +135,12 @@ const TabixCloud = (() => {
       list.push(b);
     }
     if (remote.wallSig) {
-      const ws = (await chrome.storage.local.get('wallSync')).wallSync || {};
+      const ws = (await P.storage.local.get('wallSync')).wallSync || {};
       if (ws.cloudSig !== remote.wallSig) {
         const d = await FB.getDoc(imgDoc('wallpaper'));
         if (d.exists() && isDataImage(d.data().data)) {
           await TabixStore.saveWallpaper(d.data().data);
-          await chrome.storage.local.set({ wallSync: { localSig: sig(d.data().data), cloudSig: remote.wallSig } });
+          await P.storage.local.set({ wallSync: { localSig: sig(d.data().data), cloudSig: remote.wallSig } });
         }
       }
     }
@@ -155,14 +153,14 @@ const TabixCloud = (() => {
 
   /* ---------- Початок сесії ---------- */
   async function startSync() {
-    const linked = (await chrome.storage.local.get('cloudUid')).cloudUid;
+    const linked = (await P.storage.local.get('cloudUid')).cloudUid;
     const firstOnThisDevice = linked !== user.uid;
     const snap = await FB.getDoc(userDoc());
     const localRev = await TabixStore.getRev();
     if (snap.exists() && (firstOnThisDevice || snap.data().rev > localRev)) await applyRemote(snap.data());
     else if (!snap.exists() || localRev > snap.data().rev) await push();
     else { cloudRev = snap.data().rev; setStatus({ state: 'synced', at: Date.now() }); }
-    await chrome.storage.local.set({ cloudUid: user.uid });
+    await P.storage.local.set({ cloudUid: user.uid });
 
     unsub = FB.onSnapshot(userDoc(), async (d) => {
       if (!d.exists() || d.metadata.hasPendingWrites) return;
@@ -182,9 +180,9 @@ const TabixCloud = (() => {
 
   /* Облікові дані, які сторінка входу на tabix.web.app передала через фоновий скрипт */
   async function consumePendingCredential() {
-    const { pendingCred } = await chrome.storage.local.get('pendingCred');
+    const { pendingCred } = await P.storage.local.get('pendingCred');
     if (!pendingCred) return;
-    await chrome.storage.local.remove('pendingCred');
+    await P.storage.local.remove('pendingCred');
     if (Date.now() - pendingCred.t > 5 * 60 * 1000) return;
     try {
       await ensureFirebase();
@@ -200,17 +198,17 @@ const TabixCloud = (() => {
     available: true,
     async init({ onApplied } = {}) {
       if (onApplied) onRemoteApplied = onApplied;
-      chrome.storage.onChanged.addListener((ch, area) => {
+      P.storage.onChanged((ch, area) => {
         if (area === 'local' && ch.pendingCred && ch.pendingCred.newValue) consumePendingCredential();
       });
-      const { cloudUid, pendingCred } = await chrome.storage.local.get(['cloudUid', 'pendingCred']);
+      const { cloudUid, pendingCred } = await P.storage.local.get(['cloudUid', 'pendingCred']);
       if (pendingCred) consumePendingCredential();
       else if (cloudUid) ensureFirebase().catch(() => {});
     },
     warmup() { ensureFirebase().catch(() => {}); },
     onStatus(fn) { listeners.add(fn); fn(status); },
     signIn() {
-      if (window.TABIX_WEB) {
+      if (P.kind === 'web') {
         if (!FB) { // ще не завантажено — вантажимо й просимо натиснути ще раз (popup потребує кліку)
           setStatus({ state: 'signed-out', error: TabixI18n.t('cloud.retry') });
           ensureFirebase().then(() => setStatus({ error: null })).catch(() => {});
@@ -223,11 +221,11 @@ const TabixCloud = (() => {
         });
         return;
       }
-      chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}&lang=${TabixI18n.lang}` });
+      P.openTab(`${TABIX_SITE}/auth?ext=${P.id}&lang=${TabixI18n.lang}`);
     },
     async signOut() {
       if (FB) await FB.signOut(auth);
-      await chrome.storage.local.remove('cloudUid');
+      await P.storage.local.remove('cloudUid');
     },
     /* Викликати після будь-якої локальної зміни */
     async localChanged() {

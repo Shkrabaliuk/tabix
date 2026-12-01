@@ -5,20 +5,9 @@
    Created by Shkrabaliuk with ❤ to Ukraine
    ========================================================= */
 
-const HAS_CHROME = HAS_CHROME_STORAGE; // див. storage.js
 
 const tr = TabixI18n.t; // переклад рядка: tr('ключ', { змінні })
 
-/* ---------- Значення за замовчуванням ---------- */
-const DEFAULT_SETTINGS = {
-  wallpaper: 'none', blur: 0, dim: 25,
-  columns: 4, labels: true, width: 60, gap: 'normal',
-  weather: true, showCity: true,
-  city: TabixI18n.lang === 'uk'
-    ? { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 }
-    : { name: 'Kyiv', region: 'Kyiv', lat: 50.4501, lon: 30.5234 },
-  theme: 'auto', search: true, corner: 'br', addAt: 'grid', signature: false, lang: 'auto'
-};
 // Стартовий набір плиток для нового користувача — під мову інтерфейсу.
 function defaultBookmarks() {
   const uk = TabixI18n.lang === 'uk';
@@ -34,39 +23,7 @@ function defaultBookmarks() {
   ].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
 }
 
-const WALLPAPERS = {
-  none:   { name: 'wall.none', css: '' },
-  aurora: { name: 'wall.aurora', css: 'radial-gradient(60% 70% at 15% 20%, #5b8cff 0%, transparent 60%), radial-gradient(55% 60% at 85% 30%, #c06cff 0%, transparent 60%), radial-gradient(70% 70% at 60% 100%, #ff8a65 0%, transparent 60%), #1b1f3a' },
-  ocean:  { name: 'wall.ocean', css: 'radial-gradient(80% 80% at 20% 10%, #2a9d8f 0%, transparent 60%), radial-gradient(70% 70% at 90% 90%, #3a6fd8 0%, transparent 60%), #0b2239' },
-  sand:   { name: 'wall.sand', css: 'linear-gradient(160deg, #e2c9a4, #a9825a)' },
-  forest: { name: 'wall.forest', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
-  custom: { name: 'wall.custom', css: '' }
-};
-/* Правило трьох (docs/adr/0006): кожне налаштування має три вивірені варіанти.
-   Значення лишаються числами, щоб старі збереження й хмара залишались сумісними. */
-const CHOICES = {
-  columns: [[3, '3'], [4, '4'], [5, '5']],
-  width:   [[45, 'opt.narrow'], [60, 'opt.normal'], [80, 'opt.wideF']],
-  blur:    [[0, 'opt.none'], [8, 'opt.light'], [24, 'opt.strong']],
-  dim:     [[0, 'opt.none'], [25, 'opt.light'], [50, 'opt.strong']],
-  gap:     [['compact', 'opt.compact'], ['normal', 'opt.normalN'], ['wide', 'opt.wide']],
-  theme:   [['auto', 'opt.auto'], ['light', 'opt.themeLight'], ['dark', 'opt.themeDark']],
-  lang:    TabixI18n.LANGS, // Авто · Українська · English
-  addAt:   [['grid', 'opt.addGrid'], ['menu', 'opt.addMenu']] // дві природні позиції — виняток з правила трьох
-};
-// Підтягує будь-яке старе значення до найближчого з трьох варіантів.
-function normalizeSettings(s) {
-  const out = { ...DEFAULT_SETTINGS, ...(s || {}) };
-  for (const [key, opts] of Object.entries(CHOICES)) {
-    const vals = opts.map((o) => o[0]);
-    if (vals.includes(out[key])) continue;
-    if (typeof vals[0] === 'number' && Number.isFinite(Number(out[key]))) {
-      const n = Number(out[key]);
-      out[key] = vals.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
-    } else out[key] = DEFAULT_SETTINGS[key];
-  }
-  return out;
-}
+const { DEFAULTS: DEFAULT_SETTINGS, CHOICES, WALLPAPERS } = TabixSettings;
 const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d'];
 
 /* ---------- Стан ---------- */
@@ -80,14 +37,8 @@ const grid = $('#grid');
 
 function syncError() { toast(tr('toast.syncError')); }
 const saveBookmarks = () => TabixStore.saveBookmarks(bookmarks).catch(syncError);
-let settingsTimer = null;
-// Поки зміна налаштувань чекає на запис, не перечитуємо сховище —
-// інакше відповідь на попередній запис відкотить щойно зроблений вибір.
-let settingsPending = false;
-const saveSettings = () => {
-  clearTimeout(settingsTimer); settingsPending = true;
-  settingsTimer = setTimeout(() => TabixStore.saveSettings(settings).catch(syncError).finally(() => { settingsPending = false; }), 400);
-};
+TabixSettings.onError(syncError);
+const saveSettings = () => TabixSettings.save(settings);
 
 /* =========================================================
    Сітка
@@ -526,9 +477,7 @@ $('#wall-file').addEventListener('change', async (e) => {
 });
 
 /* ---------- Про Tabix ---------- */
-const VERSION = (HAS_CHROME && chrome.runtime && chrome.runtime.getManifest && chrome.runtime.getManifest().version)
-  || ((document.querySelector('script[src*="newtab.js?v="]') || {}).src || '').split('v=')[1] || '';
-$('#about-ver').textContent = VERSION;
+$('#about-ver').textContent = TabixPlatform.version;
 $('#b-share').addEventListener('click', async () => {
   const data = { title: 'Tabix', text: tr('share.text'), url: tr('link.site') };
   try {
@@ -558,8 +507,7 @@ $('#search').addEventListener('submit', (e) => {
   const text = $('#q').value.trim();
   if (!text) return;
   if (!/\s/.test(text) && looksLikeUrl(text)) { location.href = normalizeUrl(text); return; }
-  if (HAS_CHROME && chrome.search && chrome.search.query) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
-  else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
+  if (!TabixPlatform.search(text)) location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
 });
 
 /* ---------- Кнопки й клавіші ---------- */
@@ -662,9 +610,8 @@ setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus
 
 /* ---------- Старт ---------- */
 async function loadAll() {
-  const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixStore.loadSettings(), TabixStore.loadWallpaper()]);
-  settings = normalizeSettings(st);
-  TabixI18n.setLang(settings.lang);
+  const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixSettings.load(), TabixStore.loadWallpaper()]);
+  settings = st;
   customWallpaper = wall;
   if (bm) bookmarks = bm;
   else { bookmarks = defaultBookmarks(); saveBookmarks(); }
@@ -678,7 +625,7 @@ async function loadAll() {
 
   // вебверсія: сайт, яким поділились з іншого застосунку (Android «Поділитися» → Tabix)
   // або посилання виду tabix.web.app/app/?url=…
-  if (window.TABIX_WEB) {
+  if (TabixPlatform.kind === 'web') {
     const q = new URLSearchParams(location.search);
     const url = firstUrl(q.get('url')) || firstUrl(q.get('text'));
     if (url) {
@@ -692,13 +639,13 @@ async function loadAll() {
   TabixCloud.onStatus(renderAccount);
 
   // зміни з інших пристроїв або з кнопки «Додати в Tabix»
-  if (HAS_CHROME) {
+  {
     let t = null;
-    chrome.storage.onChanged.addListener((changes, area) => {
+    TabixPlatform.storage.onChanged((changes, area) => {
       if (area !== 'sync') return;
       clearTimeout(t);
       t = setTimeout(async () => {
-        if (editor.open || drag || settingsPending) return;
+        if (editor.open || drag || TabixSettings.pending) return;
         await loadAll();
         applySettings();
         render();

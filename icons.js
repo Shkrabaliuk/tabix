@@ -10,19 +10,15 @@
      drawPreset(el, preset, bg?)     — малює заготовку (галерея)
      presets                         — увесь каталог (presets.js; знаки — presets/svg/*.svg)
 
-   Залежності: util.js (hostOf), storage.js (HAS_CHROME_STORAGE), presets.js.
+   Залежності: util.js (hostOf), platform.js (faviconUrl), presets.js.
    ========================================================= */
 const TabixIcons = (() => {
-const HAS_CHROME = HAS_CHROME_STORAGE;
 const FALLBACK_COLORS = ['#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d', '#12a594', '#0090ff', '#d6409f', '#5b5bd6', '#46464b'];
 function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return FALLBACK_COLORS[Math.abs(h) % FALLBACK_COLORS.length]; }
 function letterOf(b) { const n = (b.name || hostOf(b.url) || '?').trim(); return n.charAt(0).toUpperCase(); }
 
 function siteIconUrl(url) { return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostOf(url))}&sz=128`; }
-function chromeIconUrl(url, size) {
-  if (!HAS_CHROME || !chrome.runtime || !chrome.runtime.getURL) return null;
-  return chrome.runtime.getURL('/_favicon/') + '?pageUrl=' + encodeURIComponent(url) + '&size=' + size;
-}
+const chromeIconUrl = (url, size) => TabixPlatform.faviconUrl(url, size);
 function loadImg(src, cors) {
   return new Promise((res, rej) => {
     const img = new Image();

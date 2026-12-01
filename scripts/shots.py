@@ -25,12 +25,12 @@ CITY = {'uk': {'name': 'Вінниця', 'region': '', 'lat': 49.2328, 'lon': 28
 
 # назва → (розмір вікна, налаштування, дія перед знімком)
 SHOTS = {
-    'hero':     ((1440, 900), {'wallpaper': 'aurora'}, None),
-    'ocean':    ((1440, 900), {'wallpaper': 'ocean', 'columns': 5}, None),
+    'hero':     ((1440, 900), {'wallpaper': 'graphite'}, None),
+    'slate':    ((1440, 900), {'wallpaper': 'slate', 'columns': 5}, None),
     'light':    ((1440, 900), {'theme': 'light'}, None),
     'dark':     ((1440, 900), {'theme': 'dark'}, None),
     'settings': ((1440, 900), {'theme': 'light'}, "syncSettingsUi(); document.querySelector('#settings').showModal(); document.querySelector('#s-cols').scrollIntoView({block:'center'})"),
-    'edit':     ((1440, 900), {'wallpaper': 'aurora'}, "setEditing(true)"),
+    'edit':     ((1440, 900), {'wallpaper': 'graphite'}, "setEditing(true)"),
 }
 
 async def shoot(browser, lang, name):

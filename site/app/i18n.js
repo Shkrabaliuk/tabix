@@ -71,7 +71,7 @@ const TabixI18n = (() => {
       'corner.tl': 'верхній лівий кут', 'corner.tr': 'верхній правий кут',
       'corner.bl': 'нижній лівий кут', 'corner.br': 'нижній правий кут',
 
-      'wall.none': 'Без шпалер', 'wall.aurora': 'Аврора', 'wall.ocean': 'Океан', 'wall.sand': 'Пісок',
+      'wall.none': 'Без шпалер', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець', 'wall.sand': 'Пісок',
       'wall.forest': 'Ліс', 'wall.custom': 'Своє фото', 'wall.customChange': 'Своє фото · змінити',
 
       'editor.new': 'Нова плитка',
@@ -83,10 +83,10 @@ const TabixI18n = (() => {
       'editor.url': 'Адреса',
       'editor.paste': 'Вставити',
       'editor.icon': 'Значок',
-      'editor.srcPreset': 'Заготовка',
+      'editor.srcPreset': 'Готова плитка',
       'editor.srcSite': 'З сайту',
       'editor.srcCustom': 'Своє зображення',
-      'editor.notePreset': 'Заготовка Tabix для «{name}». Колір плитки можна змінити.',
+      'editor.notePreset': 'Готова плитка Tabix для «{name}». Колір плитки можна змінити.',
       'editor.noteSite': 'Іконка береться з сайту, колір плитки підбирається під неї.',
       'editor.noteEmpty': 'Вкажіть адресу або виберіть сайт зі списку популярних вище.',
       'editor.color': 'Колір',
@@ -202,7 +202,7 @@ const TabixI18n = (() => {
       'corner.tl': 'top left corner', 'corner.tr': 'top right corner',
       'corner.bl': 'bottom left corner', 'corner.br': 'bottom right corner',
 
-      'wall.none': 'None', 'wall.aurora': 'Aurora', 'wall.ocean': 'Ocean', 'wall.sand': 'Sand',
+      'wall.none': 'None', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate', 'wall.sand': 'Sand',
       'wall.forest': 'Forest', 'wall.custom': 'Your photo', 'wall.customChange': 'Your photo · change',
 
       'editor.new': 'New tile',
@@ -214,10 +214,10 @@ const TabixI18n = (() => {
       'editor.url': 'Address',
       'editor.paste': 'Paste',
       'editor.icon': 'Icon',
-      'editor.srcPreset': 'Preset',
+      'editor.srcPreset': 'Ready-made',
       'editor.srcSite': 'From site',
       'editor.srcCustom': 'Your image',
-      'editor.notePreset': 'Tabix preset for “{name}”. You can change the tile colour.',
+      'editor.notePreset': 'Ready-made Tabix tile for “{name}”. You can change the tile colour.',
       'editor.noteSite': 'The icon comes from the site, and the tile colour matches it.',
       'editor.noteEmpty': 'Enter an address or pick a site from the popular list above.',
       'editor.color': 'Colour',
@@ -293,7 +293,7 @@ const TabixI18n = (() => {
   }
   function setLang(pref) {
     lang = SUPPORTED.includes(pref) ? pref : detect();
-    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+    if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang;
     return lang;
   }
   function t(key, vars) {

@@ -33,7 +33,7 @@ const T = {
   }
 };
 const qLang = new URLSearchParams(location.search).get('lang');
-const LANG = T[qLang] ? qLang : (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+const LANG = Object.prototype.hasOwnProperty.call(T, qLang) ? qLang : (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
 const t = (k, v) => T[LANG][k].replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? v[x] : m));
 document.documentElement.lang = LANG;
 document.title = t('title');

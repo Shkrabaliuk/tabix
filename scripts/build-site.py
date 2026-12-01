@@ -8,9 +8,8 @@ import pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
 app = root / 'site' / 'app'
 app.mkdir(parents=True, exist_ok=True)
-for f in ['newtab.css', 'i18n.js', 'util.js', 'storage.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
+for f in ['newtab.css', 'platform.js', 'i18n.js', 'util.js', 'storage.js', 'settings.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
     shutil.copy(root / f, app / f)
-shutil.copy(root / 'web' / 'chrome-shim.js', app / 'chrome-shim.js')
 svg_out = app / 'presets' / 'svg'
 shutil.rmtree(svg_out, ignore_errors=True)
 shutil.copytree(root / 'presets' / 'svg', svg_out)
@@ -20,7 +19,6 @@ for f in (root / 'icons').glob('*.png'):
 html = (root / 'newtab.html').read_text()
 html = html.replace('<title>Нова вкладка</title>',
     '<title>Tabix</title>\n  <link rel="icon" href="icons/icon32.png">\n  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#f5f5f7">')
-html = html.replace('<script src="util.js"></script>', '<script src="chrome-shim.js"></script>\n  <script src="util.js"></script>')
 import json as _json
 ver = _json.loads((root / 'manifest.json').read_text())['version']
 html = re.sub(r'(src|href)="((?:[a-z0-9-]+/)?[a-z0-9-]+\.(?:js|css))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)

@@ -8,7 +8,7 @@
   <link rel="icon" href="/icon.png">
   <link rel="alternate" hreflang="uk" href="https://tabix.web.app/install">
   <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/install">
-  <link rel="stylesheet" href="/site.css?v=0.7.2">
+  <link rel="stylesheet" href="/site.css?v=0.7.3">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
       <a href="/install">Встановлення</a>
       <a href="/docs">Довідка</a>
       <a href="/news">Що нового</a>
-      <a href="/app/">Веб-версія</a>
+      <a href="/app/">Вебверсія</a>
     </nav>
     <div class="social">
       <a class="lang-switch" href="/en/install" hreflang="en" lang="en" title="English">EN</a>
@@ -41,7 +41,7 @@
       <a href="#first">Після встановлення</a>
       <a href="#update">Оновлення</a>
       <a href="#remove">Видалення</a>
-      <a href="#web">Веб-версія</a>
+      <a href="#web">Вебверсія</a>
       <a href="#trouble">Якщо щось не так</a>
     </nav>
 
@@ -54,7 +54,7 @@
         <tr><td>Brave</td><td><code>brave://extensions</code></td></tr>
         <tr><td>Opera</td><td><code>opera://extensions</code></td></tr>
         <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code></td></tr>
-        <tr><td>Firefox, Safari</td><td>Розширення поки немає — користуйтеся <a href="#web">веб-версією</a></td></tr>
+        <tr><td>Firefox, Safari</td><td>Розширення поки немає, користуйтеся <a href="#web">вебверсією</a></td></tr>
       </tbody>
     </table>
     <p>Інструкція однакова для Windows, macOS і Linux; відмінності позначено окремо.</p>
@@ -65,27 +65,27 @@
         <b>Завантажте архів.</b> <a href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">Завантажити Tabix (ZIP)</a>.
       </li>
       <li>
-        <b>Розпакуйте його в постійну папку</b> — звідти браузер щоразу запускатиме Tabix, тому її не можна видаляти чи переносити.
+        <b>Розпакуйте його в постійну папку</b>: звідти браузер щоразу запускатиме Tabix, тому її не можна видаляти чи переносити.
         <table>
           <tbody>
             <tr><td>Windows</td><td>У «Завантаженнях» клацніть архів правою кнопкою → <b>Видобути все…</b> → виберіть, наприклад, <code>Документи\Tabix</code>.</td></tr>
-            <tr><td>macOS</td><td>Двічі клацніть архів у «Завантаженнях» — з'явиться папка <code>tabix-main</code>. Перетягніть її, наприклад, у «Документи».</td></tr>
+            <tr><td>macOS</td><td>Двічі клацніть архів у «Завантаженнях», і з'явиться папка <code>tabix-main</code>. Перетягніть її, наприклад, у «Документи».</td></tr>
             <tr><td>Linux</td><td>Розпакуйте у файловому менеджері або командою <code>unzip tabix-main.zip -d ~/Tabix</code>.</td></tr>
           </tbody>
         </table>
       </li>
-      <li><b>Відкрийте сторінку розширень</b> свого браузера — адресу вставте в адресний рядок (див. таблицю вище).</li>
-      <li><b>Увімкніть «Режим розробника».</b> У Chrome, Brave, Opera й Vivaldi перемикач праворуч угорі; в Edge — у лівій панелі внизу.</li>
-      <li><b>Натисніть «Завантажити розпаковане»</b> (Edge: «Завантажити розпаковане розширення») і виберіть папку, у якій лежить файл <code>manifest.json</code> — зазвичай це <code>tabix-main</code>.</li>
-      <li><b>Відкрийте нову вкладку.</b> Браузер спитає, чи залишити зміни нової вкладки, — натисніть <b>Залишити</b>.</li>
+      <li><b>Відкрийте сторінку розширень</b> свого браузера: адресу вставте в адресний рядок (див. таблицю вище).</li>
+      <li><b>Увімкніть «Режим розробника».</b> У Chrome, Brave, Opera й Vivaldi перемикач праворуч угорі; в Edge він у лівій панелі внизу.</li>
+      <li><b>Натисніть «Завантажити розпаковане»</b> (Edge: «Завантажити розпаковане розширення») і виберіть папку, у якій лежить файл <code>manifest.json</code> (зазвичай це <code>tabix-main</code>).</li>
+      <li><b>Відкрийте нову вкладку.</b> Браузер спитає, чи залишити зміни нової вкладки: натисніть <b>Залишити</b>.</li>
     </ol>
 
     <h2 id="first">Після встановлення</h2>
     <ul>
       <li><b>Закріпіть кнопку Tabix</b> на панелі: значок пазла праворуч від адресного рядка → шпилька біля Tabix. Нею можна додати поточний сайт однією дією.</li>
-      <li><b>Клавіші для додавання сайту:</b> Windows і Linux — <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, macOS — <kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>D</kbd>. Змінити їх можна на сторінці <code>chrome://extensions/shortcuts</code>.</li>
+      <li><b>Клавіші для додавання сайту:</b> Windows і Linux: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, macOS: <kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>D</kbd>. Змінити їх можна на сторінці <code>chrome://extensions/shortcuts</code>.</li>
       <li><b>Увійдіть в акаунт</b> (Налаштування → Акаунт і синхронізація), щоб плитки були на всіх ваших комп'ютерах.</li>
-      <li>Як усім користуватися — у <a href="/docs">Довідці</a>.</li>
+      <li>Як усім користуватися, читайте в <a href="/docs">Довідці</a>.</li>
     </ul>
 
     <h2 id="update">Оновлення</h2>
@@ -96,11 +96,11 @@
     <p>Ваші плитки й налаштування збережуться: вони не лежать у папці розширення.</p>
 
     <h2 id="remove">Видалення</h2>
-    <p>На сторінці розширень натисніть <b>Видалити</b> на картці Tabix, потім видаліть папку. Нова вкладка стане стандартною. Якщо ви входили в акаунт Tabix, плитки лишаться в хмарі — як їх видалити, написано в розділі <a href="/privacy">Приватність</a>.</p>
+    <p>На сторінці розширень натисніть <b>Видалити</b> на картці Tabix, потім видаліть папку. Нова вкладка стане стандартною. Якщо ви входили в акаунт Tabix, плитки лишаться в хмарі; як їх видалити, написано в розділі <a href="/privacy">Приватність</a>.</p>
 
-    <h2 id="web">Веб-версія — без встановлення</h2>
+    <h2 id="web">Вебверсія без встановлення</h2>
     <p>Той самий Tabix відкривається в будь-якому браузері за адресою <a href="/app/">tabix.web.app/app</a>: у Firefox, Safari, на чужому комп'ютері, планшеті чи телефоні. Після входу через Google там ті самі плитки, що й у розширенні.</p>
-    <p>Щоб відкривати веб-версію як окремий застосунок: Chrome і Edge — значок встановлення в адресному рядку; Safari на iPhone/iPad — «Поділитися» → «На початковий екран»; Android — ⋮ → «Додати на головний екран».</p>
+    <p>Щоб відкривати вебверсію як окремий застосунок: Chrome і Edge: значок встановлення в адресному рядку; Safari на iPhone/iPad: «Поділитися» → «На початковий екран»; Android: ⋮ → «Додати на головний екран».</p>
 
     <h2 id="trouble">Якщо щось не так</h2>
     <table>
@@ -126,7 +126,7 @@
       <a href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">Завантажити</a>
       <a href="/install">Встановлення</a>
       <a href="/docs">Довідка</a>
-      <a href="/app/">Веб-версія</a>
+      <a href="/app/">Вебверсія</a>
     </div>
     <div class="col">
       <h2>Проєкт</h2>
@@ -140,6 +140,6 @@
   <p class="copy">© 2026 Tabix · Безкоштовно, без реклами й трекерів</p>
 </footer>
 
-<script src="/js/site.js?v=0.7.2"></script>
+<script src="/js/site.js?v=0.7.3"></script>
 </body>
 </html>

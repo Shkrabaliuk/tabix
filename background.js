@@ -2,7 +2,7 @@
 /* Tabix — фоновий скрипт: додавання сторінок у Tabix
    (кнопка на панелі, контекстне меню, гаряча клавіша Alt+Shift+D, на Mac ⌥⇧D) */
 
-importScripts('i18n.js', 'util.js', 'storage.js');
+importScripts('platform.js', 'i18n.js', 'util.js', 'storage.js');
 const tr = TabixI18n.t;
 
 // мова фонових підписів — та сама, що вибрана в налаштуваннях Tabix

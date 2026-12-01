@@ -8,10 +8,9 @@
      bindCitySearch(input, list, getCity, onPick)
                        — пошук міста з підказками; onPick({ name, region, lat, lon })
 
-   Залежності: i18n.js (TabixI18n), storage.js (HAS_CHROME_STORAGE).
+   Залежності: i18n.js (TabixI18n), platform.js (сховище для кешу).
    ========================================================= */
 const TabixWeather = (() => {
-const HAS_CHROME = HAS_CHROME_STORAGE;
 const $ = (s) => document.querySelector(s);
 // Код погоди WMO → вид значка; підпис береться з перекладів (i18n.js, ключі wmo.<код>).
 const WMO = {
@@ -51,14 +50,14 @@ const WEATHER_TTL = 20 * 60 * 1000;
 let weatherTimer = null;
 async function fetchWeather(c) {
   const key = c.lat.toFixed(3) + ',' + c.lon.toFixed(3);
-  const cached = HAS_CHROME ? (await chrome.storage.local.get('weatherCache')).weatherCache : JSON.parse(localStorage.getItem('sp:weatherCache') || 'null');
+  const cached = (await TabixPlatform.storage.local.get('weatherCache')).weatherCache;
   if (cached && cached.key === key && Date.now() - cached.t < WEATHER_TTL) return cached.data;
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day&timezone=auto`;
   const r = await fetch(url);
   if (!r.ok) throw new Error('weather ' + r.status);
   const data = (await r.json()).current;
   const entry = { key, t: Date.now(), data };
-  if (HAS_CHROME) chrome.storage.local.set({ weatherCache: entry }); else localStorage.setItem('sp:weatherCache', JSON.stringify(entry));
+  TabixPlatform.storage.local.set({ weatherCache: entry });
   return data;
 }
 async function update(settings) {
