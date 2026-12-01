@@ -26,4 +26,4 @@
 | **Хмара Tabix** | Firestore-проєкт `tabix-start`: `users/{uid}` + `images/` | `cloud.js` | Chrome Sync |
 | **Chrome Sync** | Вбудована синхронізація Chrome (`chrome.storage.sync`): тихий запасний варіант без входу й без картинок. В інтерфейсі «синхронізація» означає лише хмару Tabix | `storage.js` | Хмара Tabix |
 | **Ревізія (rev)** | Час останньої зміни даних у мс; новіша ревізія перемагає | `rev` | — |
-| **Експорт / Імпорт** | Резервна копія закладок, налаштувань і фото фону в JSON | `#b-export`, `#b-import` | — |
+| **Підпис автора** | «Created by Shkrabaliuk with ❤ to Ukraine» внизу сторінки; за замовчуванням вимкнено, вмикається в «Про Tabix» | `settings.signature`, `#s-sign` |

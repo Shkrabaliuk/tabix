@@ -13,7 +13,7 @@ const DEFAULT_SETTINGS = {
   columns: 4, labels: true, width: 60, gap: 'normal',
   weather: true, showCity: true, weatherLink: 'yr',
   city: { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 },
-  theme: 'auto', search: true, corner: 'br', addAt: 'grid'
+  theme: 'auto', search: true, corner: 'br', addAt: 'grid', signature: false
 };
 const DEFAULT_BOOKMARKS = [
   ['Gmail', 'https://mail.google.com'],
@@ -385,6 +385,7 @@ function applySettings() {
   document.documentElement.style.setProperty('--w', settings.width);
   document.body.dataset.gap = settings.gap;
   document.body.classList.toggle('no-labels', !settings.labels);
+  document.body.classList.toggle('no-sign', !settings.signature);
   document.body.classList.toggle('no-search', !settings.search);
   document.body.classList.toggle('no-weather', !settings.weather || !settings.city);
   document.body.classList.toggle('no-city', !settings.showCity);
@@ -456,6 +457,7 @@ function syncSettingsUi() {
   buildSeg($('#s-addat'), CHOICES.addAt, 'addAt');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
+  $('#s-sign').checked = settings.signature;
   // кути
   const cs = $('#s-corner');
   cs.textContent = '';
@@ -472,6 +474,7 @@ function syncSettingsUi() {
 
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
 $('#s-search').addEventListener('change', (e) => { settings.search = e.target.checked; saveSettings(); applySettings(); });
+$('#s-sign').addEventListener('change', (e) => { settings.signature = e.target.checked; saveSettings(); applySettings(); });
 
 $('#wall-file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
@@ -483,44 +486,17 @@ $('#wall-file').addEventListener('change', async (e) => {
   saveSettings(); applySettings(); syncSettingsUi();
 });
 
-/* ---------- Експорт / імпорт ---------- */
-$('#b-export').addEventListener('click', () => {
-  const data = { app: 'start-page', version: 1, exported: new Date().toISOString(), settings, bookmarks, wallpaper: customWallpaper };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `start-page-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
-$('#b-import').addEventListener('click', () => $('#import-file').click());
-$('#import-file').addEventListener('change', async (e) => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
+/* ---------- Про Tabix ---------- */
+const VERSION = (HAS_CHROME && chrome.runtime && chrome.runtime.getManifest && chrome.runtime.getManifest().version)
+  || ((document.querySelector('script[src*="newtab.js?v="]') || {}).src || '').split('v=')[1] || '';
+$('#about-ver').textContent = VERSION;
+$('#b-share').addEventListener('click', async () => {
+  const data = { title: 'Tabix', text: 'Зручна стартова сторінка з плитками сайтів. Безкоштовно.', url: 'https://tabix.web.app/' };
   try {
-    const data = JSON.parse(await f.text());
-    if (!Array.isArray(data.bookmarks)) throw new Error('bad');
-    bookmarks = data.bookmarks
-      .filter((b) => b && typeof b.url === 'string')
-      .map((b) => ({
-        id: String(b.id || uid()), name: String(b.name || ''), url: normalizeUrl(b.url),
-        icon: ['custom', 'site-only'].includes(b.icon) ? b.icon : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
-        image: isDataImage(b.image) ? b.image : null,
-        auto: typeof b.auto === 'string' ? b.auto : null,
-        touch: typeof b.touch === 'string' && /^https?:/.test(b.touch) ? b.touch : null
-      }))
-      .filter((b) => b.url);
-    settings = normalizeSettings(data.settings);
-    customWallpaper = isDataImage(data.wallpaper) ? data.wallpaper : null;
-    await TabixStore.saveBookmarks(bookmarks);
-    await TabixStore.saveSettings(settings);
-    if (customWallpaper) await TabixStore.saveWallpaper(customWallpaper);
-    applySettings(); syncSettingsUi(); render();
-    toast(`Імпортовано закладок: ${bookmarks.length}`);
-  } catch {
-    toast('Не вдалося прочитати файл резервної копії');
-  }
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(data.url);
+    toast('Посилання на Tabix скопійовано');
+  } catch { /* людина закрила вікно «Поділитися» */ }
 });
 
 settingsDlg.addEventListener('click', (e) => { if (e.target === settingsDlg) settingsDlg.close(); });

@@ -7,7 +7,7 @@
   <link rel="icon" href="icons/icon32.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#f5f5f7">
-  <link rel="stylesheet" href="newtab.css?v=0.6.3">
+  <link rel="stylesheet" href="newtab.css?v=0.6.4">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -119,14 +119,20 @@
       </section>
 
       <section>
-        <h3>Дані</h3>
+        <h3>Про Tabix</h3>
         <div class="group">
-          <div class="row"><span>Резервна копія плиток і налаштувань</span>
-            <span class="btns"><button type="button" class="soft" id="b-export">Експорт</button><button type="button" class="soft" id="b-import">Імпорт</button></span>
+          <div class="row tall"><span class="two"><span>Tabix <span id="about-ver"></span></span><small>Безкоштовно, без реклами й трекерів</small></span>
+            <a class="soft btn-link" href="https://tabix.web.app/privacy" target="_blank" rel="noopener">Приватність</a>
           </div>
+          <div class="row tall"><span class="two"><span>Підтримати автора</span><small>Зірка на GitHub, відгук або посилання друзям — найкраща підтримка</small></span>
+            <span class="btns">
+              <a class="soft btn-link" href="https://github.com/Shkrabaliuk/tabix" target="_blank" rel="noopener">★ GitHub</a>
+              <button type="button" class="soft" id="b-share">Поділитися</button>
+            </span>
+          </div>
+          <label class="row"><span>Підпис автора внизу сторінки</span><input id="s-sign" type="checkbox" class="switch"></label>
         </div>
-        <input id="import-file" type="file" accept="application/json,.json" hidden>
-        <p class="credit">Tabix безкоштовний, без реклами й трекерів. <a href="https://tabix.web.app/privacy" target="_blank" rel="noopener">Що й де зберігається</a></p>
+        <p class="credit">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine · <a href="https://github.com/Shkrabaliuk/tabix/issues" target="_blank" rel="noopener">Написати відгук</a></p>
       </section>
     </form>
   </dialog>
@@ -188,13 +194,13 @@
   <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Повернути</button></div>
 
-  <script src="chrome-shim.js?v=0.6.3"></script>
-  <script src="util.js?v=0.6.3"></script>
-  <script src="presets.js?v=0.6.3"></script>
-  <script src="storage.js?v=0.6.3"></script>
-  <script src="icons.js?v=0.6.3"></script>
-  <script src="weather.js?v=0.6.3"></script>
-  <script src="cloud.js?v=0.6.3" data-firebase="firebase.js?v=0.6.3"></script>
-  <script src="newtab.js?v=0.6.3"></script>
+  <script src="chrome-shim.js?v=0.6.4"></script>
+  <script src="util.js?v=0.6.4"></script>
+  <script src="presets.js?v=0.6.4"></script>
+  <script src="storage.js?v=0.6.4"></script>
+  <script src="icons.js?v=0.6.4"></script>
+  <script src="weather.js?v=0.6.4"></script>
+  <script src="cloud.js?v=0.6.4" data-firebase="firebase.js?v=0.6.4"></script>
+  <script src="newtab.js?v=0.6.4"></script>
 </body>
 </html>
