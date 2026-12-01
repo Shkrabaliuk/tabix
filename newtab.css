@@ -303,3 +303,10 @@ input[type="range"] { width: 220px; accent-color: var(--accent); }
 .city-list li:hover, .city-list li.active { background: var(--fill); }
 .credit { margin: 0 4px; font-size: 12px; color: var(--muted); }
 .credit a { color: var(--accent); }
+
+/* ---------- Акаунт ---------- */
+.who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.who img { width: 36px; height: 36px; border-radius: 18px; flex: none; }
+.primary.small { font-size: 14px; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+.soft.gray.small { font-size: 14px; padding: 8px 16px; border-radius: 10px; }
+.err { color: var(--danger) !important; }

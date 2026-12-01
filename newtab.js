@@ -738,6 +738,52 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
 });
 
+/* ---------- Акаунт ---------- */
+function timeAgo(t) {
+  if (!t) return '';
+  const s = Math.round((Date.now() - t) / 1000);
+  if (s < 60) return 'щойно';
+  if (s < 3600) return Math.round(s / 60) + ' хв тому';
+  return new Date(t).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+}
+let lastStatus = null;
+function renderAccount(st) {
+  lastStatus = st;
+  const box = $('#account');
+  if (!box) return;
+  box.textContent = '';
+  const row = document.createElement('div');
+  row.className = 'row tall';
+  if (!TabixCloud.available) {
+    row.innerHTML = '<span class="two"><span>Хмарна синхронізація недоступна</span><small>Відкрийте Tabix як розширення Chrome</small></span>';
+    box.append(row); return;
+  }
+  if (!st.user) {
+    row.innerHTML = '<span class="two"><span>Синхронізуйте закладки, картинки й фон між пристроями</span><small>Вхід через Google · дані зберігаються в хмарі Tabix і доступні лише вам</small></span>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'primary small'; b.textContent = 'Увійти через Google';
+    b.addEventListener('click', () => TabixCloud.signIn());
+    row.append(b);
+    if (st.error) { const e = document.createElement('small'); e.className = 'err'; e.textContent = st.error; row.querySelector('.two').append(e); }
+    box.append(row); return;
+  }
+  const who = document.createElement('span');
+  who.className = 'who';
+  if (st.user.photo) { const im = document.createElement('img'); im.src = st.user.photo; im.alt = ''; im.referrerPolicy = 'no-referrer'; who.append(im); }
+  const t = document.createElement('span'); t.className = 'two';
+  const n = document.createElement('span'); n.textContent = st.user.name || st.user.email;
+  const sm = document.createElement('small');
+  sm.textContent = st.state === 'syncing' ? 'Синхронізація…' : st.state === 'error' ? 'Помилка: ' + st.error : 'Синхронізовано · ' + timeAgo(st.at);
+  if (st.state === 'error') sm.className = 'err';
+  t.append(n, sm); who.append(t);
+  const out = document.createElement('button');
+  out.type = 'button'; out.className = 'soft gray small'; out.textContent = 'Вийти';
+  out.addEventListener('click', () => TabixCloud.signOut());
+  row.append(who, out);
+  box.append(row);
+}
+setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus); }, 30000);
+
 /* ---------- Старт ---------- */
 async function loadAll() {
   const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixStore.loadSettings(), TabixStore.loadWallpaper()]);
@@ -753,6 +799,10 @@ async function loadAll() {
   applySettings();
   render();
 
+  // хмара: вхід через Google + Firestore
+  TabixCloud.init();
+  TabixCloud.onStatus(renderAccount);
+
   // зміни з інших пристроїв або з кнопки «Додати в Tabix»
   if (HAS_CHROME) {
     let t = null;
@@ -765,6 +815,7 @@ async function loadAll() {
         applySettings();
         render();
         if (settingsDlg.open) syncSettingsUi();
+        TabixCloud.localChanged();
       }, 300);
     });
   }

@@ -29,7 +29,7 @@ const TabixStore = {
     return list;
   },
 
-  async saveBookmarks(list) {
+  async saveBookmarks(list, rev = Date.now()) {
     if (!HAS_CHROME_STORAGE) { localStorage.setItem('sp:bookmarks', JSON.stringify(list)); return; }
     const meta = list.map((b) => ({
       id: b.id, name: b.name, url: b.url,
@@ -41,6 +41,7 @@ const TabixStore = {
     let n = 0;
     for (let i = 0; i < json.length; i += SYNC_CHUNK) out['bm' + n++] = json.slice(i, i + SYNC_CHUNK);
     out.bmCount = n;
+    out.rev = rev;
     const old = await chrome.storage.sync.get('bmCount');
     await chrome.storage.sync.set(out);
     const stale = [];
@@ -61,9 +62,15 @@ const TabixStore = {
     if (!HAS_CHROME_STORAGE) { const v = localStorage.getItem('sp:settings'); return v ? JSON.parse(v) : null; }
     return (await chrome.storage.sync.get('settings')).settings || null;
   },
-  async saveSettings(s) {
+  async saveSettings(s, rev = Date.now()) {
     if (!HAS_CHROME_STORAGE) { localStorage.setItem('sp:settings', JSON.stringify(s)); return; }
-    await chrome.storage.sync.set({ settings: s });
+    await chrome.storage.sync.set({ settings: s, rev });
+  },
+
+  /* Позначка часу останньої зміни (для хмарної синхронізації) */
+  async getRev() {
+    if (!HAS_CHROME_STORAGE) return 0;
+    return (await chrome.storage.sync.get('rev')).rev || 0;
   },
 
   async loadWallpaper() {

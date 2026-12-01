@@ -11,6 +11,17 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
+/* Сторінка входу на tabix.web.app передає облікові дані Google */
+chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
+  if (sender.origin !== 'https://tabix.web.app' || !msg || msg.type !== 'tabix-auth') return;
+  if (typeof msg.idToken !== 'string' && typeof msg.accessToken !== 'string') return;
+  chrome.storage.local.set({ pendingCred: { idToken: msg.idToken || null, accessToken: msg.accessToken || null, t: Date.now() } }).then(() => {
+    sendResponse({ ok: true });
+    if (sender.tab) setTimeout(() => chrome.tabs.remove(sender.tab.id).catch(() => {}), 1800);
+  });
+  return true;
+});
+
 chrome.action.onClicked.addListener((tab) => addFromTab(tab));
 chrome.commands.onCommand.addListener((cmd, tab) => { if (cmd === 'add-current-page' && tab) addFromTab(tab); });
 chrome.contextMenus.onClicked.addListener((info, tab) => {
