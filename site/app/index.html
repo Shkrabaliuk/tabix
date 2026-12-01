@@ -65,7 +65,7 @@
       </section>
 
       <section>
-        <h3>Фон</h3>
+        <h3>Шпалери</h3>
         <div id="walls" class="walls"></div>
         <input id="wall-file" type="file" accept="image/*" hidden>
         <div class="group">
@@ -116,7 +116,7 @@
       <section>
         <h3>Дані</h3>
         <div class="group">
-          <div class="row"><span>Резервна копія закладок і налаштувань</span>
+          <div class="row"><span>Резервна копія плиток і налаштувань</span>
             <span class="btns"><button type="button" class="soft" id="b-export">Експорт</button><button type="button" class="soft" id="b-import">Імпорт</button></span>
           </div>
         </div>
@@ -125,11 +125,11 @@
     </form>
   </dialog>
 
-  <!-- Редагування закладки -->
+  <!-- Редагування плитки -->
   <dialog id="editor" aria-labelledby="editor-title">
     <form class="sheet" id="editor-form">
       <header class="sheet-head">
-        <h2 id="editor-title">Редагувати закладку</h2>
+        <h2 id="editor-title">Редагувати плитку</h2>
         <button type="button" class="x" id="e-close" aria-label="Закрити"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
 
@@ -156,8 +156,8 @@
           <button type="button" data-v="custom">Своє зображення</button>
         </div>
         <div id="e-site" class="group pad">
-          <p class="note" id="e-site-note">Іконка береться з сайту, фон підбирається за її кольором.</p>
-          <div class="swatches"><span class="muted">Фон</span><div id="e-swatches"></div></div>
+          <p class="note" id="e-site-note">Іконка береться з сайту, колір плитки підбирається під неї.</p>
+          <div class="swatches"><span class="muted">Колір</span><div id="e-swatches"></div></div>
         </div>
         <div id="e-custom" hidden>
           <label class="drop" id="e-drop">
@@ -170,7 +170,7 @@
       </section>
 
       <footer class="sheet-foot">
-        <button type="button" class="danger" id="e-delete">Видалити закладку</button>
+        <button type="button" class="danger" id="e-delete">Видалити плитку</button>
         <span class="btns">
           <button type="button" class="soft gray" id="e-cancel">Скасувати</button>
           <button type="submit" class="primary">Зберегти</button>

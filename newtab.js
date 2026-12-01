@@ -27,7 +27,7 @@ const DEFAULT_BOOKMARKS = [
 ].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
 
 const WALLPAPERS = {
-  none:   { name: 'Без фону', css: '' },
+  none:   { name: 'Без шпалер', css: '' },
   aurora: { name: 'Аврора', css: 'radial-gradient(60% 70% at 15% 20%, #5b8cff 0%, transparent 60%), radial-gradient(55% 60% at 85% 30%, #c06cff 0%, transparent 60%), radial-gradient(70% 70% at 60% 100%, #ff8a65 0%, transparent 60%), #1b1f3a' },
   ocean:  { name: 'Океан', css: 'radial-gradient(80% 80% at 20% 10%, #2a9d8f 0%, transparent 60%), radial-gradient(70% 70% at 90% 90%, #3a6fd8 0%, transparent 60%), #0b2239' },
   sand:   { name: 'Пісок', css: 'linear-gradient(160deg, #e2c9a4, #a9825a)' },
@@ -120,7 +120,7 @@ function render() {
 
   const add = document.createElement('button');
   add.type = 'button'; add.className = 'add';
-  add.setAttribute('aria-label', 'Додати закладку');
+  add.setAttribute('aria-label', 'Додати плитку');
   add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   add.addEventListener('click', () => openEditor(null));
   grid.append(add);
@@ -156,7 +156,7 @@ function removeBookmark(id) {
 }
 
 /* =========================================================
-   Редактор закладки
+   Редактор плитки
    ========================================================= */
 const editor = $('#editor');
 let draft = null;
@@ -166,7 +166,7 @@ function openEditor(id) {
   const src = id ? bookmarks.find((x) => x.id === id) : null;
   draftIsNew = !src;
   draft = src ? { ...src, origUrl: src.url } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null, touch: null };
-  $('#editor-title').textContent = draftIsNew ? 'Нова закладка' : 'Редагувати закладку';
+  $('#editor-title').textContent = draftIsNew ? 'Нова плитка' : 'Редагувати плитку';
   $('#e-name').value = draft.name;
   $('#e-url').value = draft.url;
   $('#e-delete').hidden = draftIsNew;
@@ -187,8 +187,8 @@ function syncEditor() {
   $('#e-custom').hidden = !custom;
   $('#e-preview-name').textContent = draft.name || hostOf(draft.url) || 'Назва';
   $('#e-site-note').textContent = mode === 'preset'
-    ? `Заготовка Tabix для «${preset.name}». Колір фону можна змінити.`
-    : draft.url ? 'Іконка береться з сайту, фон підбирається за її кольором.'
+    ? `Заготовка Tabix для «${preset.name}». Колір плитки можна змінити.`
+    : draft.url ? 'Іконка береться з сайту, колір плитки підбирається під неї.'
     : 'Вкажіть адресу або виберіть сайт зі списку популярних вище.';
   const sw = $('#e-swatches');
   sw.textContent = '';
@@ -532,7 +532,7 @@ function renderAccount(st) {
     box.append(row); return;
   }
   if (!st.user) {
-    row.innerHTML = '<span class="two"><span>Синхронізуйте закладки, картинки й фон між пристроями</span><small>Вхід через Google · дані зберігаються в хмарі Tabix і доступні лише вам</small></span>';
+    row.innerHTML = '<span class="two"><span>Синхронізуйте плитки, картинки й шпалери між пристроями</span><small>Вхід через Google · дані зберігаються в хмарі Tabix і доступні лише вам</small></span>';
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'primary small'; b.textContent = 'Увійти через Google';
     b.addEventListener('click', () => TabixCloud.signIn());
