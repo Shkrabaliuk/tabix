@@ -4,8 +4,8 @@
   },
   "hosting": {
     "site": "tabix",
-    "public": "../site",
-    "ignore": ["firebase.json", "**/.*"],
+    "public": "site",
+    "ignore": ["**/.*"],
     "cleanUrls": true
   }
 }
