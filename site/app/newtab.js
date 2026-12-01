@@ -282,7 +282,6 @@ function render() {
 function setEditing(on) {
   editing = on;
   document.body.classList.toggle('editing', on);
-  $('#btn-edit').hidden = on;
   $('#btn-done').hidden = !on;
   $('#edit-hint').hidden = !on;
   render();
@@ -518,7 +517,7 @@ function syncSettingsUi() {
     b.addEventListener('click', () => { settings.corner = v; saveSettings(); applySettings(); syncSettingsUi(); });
     cs.append(b);
   }
-  $('#corner-name').textContent = 'Редагування й налаштування — ' + CORNER_NAMES[settings.corner];
+  $('#corner-name').textContent = 'Іконка меню — ' + CORNER_NAMES[settings.corner];
 }
 
 $('#s-blur').addEventListener('input', (e) => { settings.blur = Number(e.target.value); applySettings(); });
@@ -728,12 +727,29 @@ $('#search').addEventListener('submit', (e) => {
 });
 
 /* ---------- Кнопки й клавіші ---------- */
-$('#btn-edit').addEventListener('click', () => setEditing(true));
 $('#btn-done').addEventListener('click', () => setEditing(false));
-$('#btn-settings').addEventListener('click', () => { syncSettingsUi(); settingsDlg.showModal(); });
+
+/* Меню застосунку в куті: відкривається наведенням або кліком */
+const appMenu = $('#appmenu'), appBtn = $('#app-btn');
+let menuCloseTimer = null;
+function setMenu(open) {
+  clearTimeout(menuCloseTimer);
+  appMenu.classList.toggle('open', open);
+  appBtn.setAttribute('aria-expanded', open);
+}
+appMenu.addEventListener('mouseenter', () => setMenu(true));
+appMenu.addEventListener('mouseleave', () => { menuCloseTimer = setTimeout(() => setMenu(false), 180); });
+appBtn.addEventListener('click', () => setMenu(!appMenu.classList.contains('open')));
+appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
+document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
+const menuAction = (fn) => () => { setMenu(false); fn(); };
+$('#m-add').addEventListener('click', menuAction(() => openEditor(null)));
+$('#m-edit').addEventListener('click', menuAction(() => setEditing(true)));
+$('#m-settings').addEventListener('click', menuAction(() => { syncSettingsUi(); settingsDlg.showModal(); }));
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (e.key === 'Escape' && appMenu.classList.contains('open')) { setMenu(false); appBtn.focus(); }
   if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open) setEditing(false);
   if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
 });

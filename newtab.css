@@ -174,6 +174,41 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 .ctl.done { background: var(--accent); color: #fff; padding: 0 20px; font-weight: 600; }
 .ctl[hidden] { display: none; }
 
+/* ---------- Меню застосунку ---------- */
+.appmenu { position: relative; }
+.app-btn {
+  width: 44px; height: 44px; border: 0; border-radius: 22px; padding: 0; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background .15s, transform .2s;
+}
+.app-btn img { width: 28px; height: 28px; border-radius: 7px; }
+.app-btn:hover, .appmenu.open .app-btn { background: var(--fill); }
+.menu {
+  position: absolute; z-index: 6; min-width: 220px; padding: 6px; border-radius: 16px;
+  background: var(--sheet); color: var(--text);
+  box-shadow: 0 0 0 1px var(--glass-ring), 0 16px 40px rgba(0, 0, 0, .18);
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: translateY(var(--menu-shift, 6px)) scale(.97);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+.appmenu.open .menu { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease; }
+/* напрямок випадання залежить від кута */
+#controls[data-corner^="t"] .menu { top: calc(100% + 12px); --menu-shift: -6px; }
+#controls[data-corner^="b"] .menu { bottom: calc(100% + 12px); --menu-shift: 6px; }
+#controls[data-corner$="l"] .menu { left: -6px; transform-origin: left; }
+#controls[data-corner$="r"] .menu { right: -6px; transform-origin: right; }
+#controls[data-corner^="t"] .menu::before, #controls[data-corner^="b"] .menu::before { content: ""; position: absolute; left: 0; right: 0; height: 14px; }
+#controls[data-corner^="t"] .menu::before { top: -14px; }
+#controls[data-corner^="b"] .menu::before { bottom: -14px; }
+.menu button {
+  display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
+  background: transparent; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; color: var(--text);
+}
+.menu button svg { color: var(--muted); flex: none; }
+.menu button:hover, .menu button:focus-visible { background: var(--fill); outline: none; }
+.menu .sep { height: 1px; margin: 4px 8px; background: var(--line); }
+#controls { align-items: center; }
+#controls[data-corner$="l"] { flex-direction: row-reverse; }
+
 /* ---------- Підпис ---------- */
 .sign {
   position: relative; z-index: 1; text-align: center; font-size: 13px; color: var(--muted);

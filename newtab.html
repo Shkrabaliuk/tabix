@@ -29,14 +29,28 @@
 
   <footer class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine</footer>
 
-  <nav id="controls" aria-label="Керування">
-    <button type="button" id="btn-edit" class="ctl" aria-label="Редагувати закладки" title="Редагувати закладки">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
-    </button>
+  <nav id="controls" aria-label="Меню Tabix">
     <button type="button" id="btn-done" class="ctl done" hidden>Готово</button>
-    <button type="button" id="btn-settings" class="ctl" aria-label="Налаштування" title="Налаштування">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
+    <div class="appmenu" id="appmenu">
+      <button type="button" id="app-btn" class="app-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="app-menu" title="Tabix">
+        <img src="icons/icon32.png" alt="Меню Tabix" width="28" height="28">
+      </button>
+      <div class="menu" id="app-menu" role="menu">
+        <button type="button" role="menuitem" id="m-add">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Додати плитку
+        </button>
+        <button type="button" role="menuitem" id="m-edit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+          Редагувати плитки
+        </button>
+        <div class="sep" role="separator"></div>
+        <button type="button" role="menuitem" id="m-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Налаштування
+        </button>
+      </div>
+    </div>
   </nav>
 
   <!-- Налаштування -->
@@ -94,7 +108,7 @@
         <div class="group">
           <div class="row"><span>Тема</span><div class="seg" id="s-theme" data-key="theme"></div></div>
           <div class="row tall">
-            <span class="two"><span>Кнопки керування</span><small id="corner-name"></small></span>
+            <span class="two"><span>Меню Tabix</span><small id="corner-name"></small></span>
             <div id="s-corner" class="corners"></div>
           </div>
           <label class="row"><span>Рядок пошуку</span><input id="s-search" type="checkbox" class="switch"></label>
