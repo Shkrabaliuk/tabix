@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tabix — нова вкладка",
   "short_name": "Tabix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Стартова сторінка з сіткою закладок у стилі Apple TV: власні іконки, фони, режим редагування.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"

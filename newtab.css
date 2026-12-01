@@ -38,6 +38,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
+  min-height: 100vh; display: flex; flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
@@ -54,9 +55,9 @@ body.has-wall #wall { display: block; }
 
 /* ---------- Сторінка ---------- */
 .page {
-  position: relative; z-index: 1;
+  position: relative; z-index: 1; flex: 1 0 auto; width: 100%;
   max-width: 1240px; margin: 0 auto;
-  padding: 88px 32px 140px;
+  padding: 88px 32px 64px;
   display: flex; flex-direction: column; gap: 48px;
 }
 
@@ -161,7 +162,7 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 /* ---------- Підпис ---------- */
 .sign {
   position: relative; z-index: 1; text-align: center; font-size: 13px; color: var(--muted);
-  padding: 0 24px 32px; margin-top: -80px;
+  padding: 16px 24px 20px; margin-top: auto; flex: none;
 }
 .sign a { color: var(--text-2); font-weight: 500; }
 .sign a:hover { text-decoration: underline; }
