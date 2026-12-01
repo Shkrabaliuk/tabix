@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t.privacyTitle}}</title>
+  <meta name="description" content="{{t.privacyDesc}}">
+  <link rel="icon" href="/icon.png">
+  <link rel="alternate" hreflang="uk" href="https://tabix.web.app/privacy">
+  <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/privacy">
+  <link rel="stylesheet" href="/site.css?v={{version}}">
+</head>
+<body>
+
+{{include header}}
+
+{{include privacy.{{lang}}}}
+
+{{include footer}}
+
+<script src="/js/site.js?v={{version}}"></script>
+</body>
+</html>

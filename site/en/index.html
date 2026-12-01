@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabix — a handy start page with tiles for your sites</title>
+  <meta name="description" content="Tabix turns your browser’s new tab into a grid of big tiles for your sites, with search, weather and sync across devices. Free, no ads.">
+  <link rel="icon" href="/icon.png">
+  <link rel="alternate" hreflang="uk" href="https://tabix.web.app/">
+  <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/">
+  <meta property="og:title" content="Tabix — all your sites at a glance">
+  <meta property="og:description" content="Tabix turns your browser’s new tab into a grid of big tiles for your sites, with search, weather and sync across devices. Free, no ads.">
+  <meta property="og:image" content="https://tabix.web.app/img/og-en.jpg">
+  <meta property="og:url" content="https://tabix.web.app/en/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/site.css?v=0.7.1">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/icon.png" alt="" width="28" height="28"><span>Tabix</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="/en/#features">Features</a>
+      <a href="/en/#install">Install</a>
+      <a href="/app/">Web version</a>
+    </nav>
+    <div class="social">
+      <a class="lang-switch" href="/" hreflang="uk" lang="uk" title="Українська">УК</a>
+      <a href="https://github.com/Shkrabaliuk/tabix" aria-label="GitHub" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Перший екран: що це, головна дія, як виглядає -->
+  <section class="hero">
+    <a class="announce" href="#add"><b>New</b> English and adding tiles from your phone <span aria-hidden="true">→</span></a>
+    <h1>All your sites, at&nbsp;a&nbsp;glance.</h1>
+    <p class="lead">Tabix turns your browser’s new tab into a grid of big tiles for your sites. Handy, intuitive, nothing extra: search, weather and sync across devices.</p>
+    <div class="cta">
+      <a class="btn primary for-desktop" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
+        Download
+      </a>
+      <a class="btn secondary for-desktop" href="/app/">Open the web version</a>
+      <a class="btn primary for-touch" href="/app/">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+        Open the web version
+      </a>
+      <a class="btn secondary for-touch" href="#install">Add to Home Screen</a>
+    </div>
+    <p class="meta">Version 0.7.1 · Free, no ads, no trackers · <a href="/en/privacy">Privacy</a></p>
+    <img id="look" class="shot hero-shot for-desktop" src="/img/en/hero.webp" width="1440" height="900" alt="Tabix: weather, search and site tiles on the Aurora wallpaper">
+    <img class="shot hero-phone for-touch" src="/img/en/phone.webp" width="780" height="1688" alt="Tabix on a phone: three tiles per row, weather and search">
+    <div class="chips center-chips for-desktop" role="tablist" aria-label="Looks">
+      <button class="chip on" role="tab" aria-selected="true" data-img="/img/en/hero.webp" data-alt="Tabix: weather, search and site tiles on the Aurora wallpaper"><span class="dot" style="background: linear-gradient(135deg,#5b8cff,#c06cff,#ff8a65)"></span>Aurora</button>
+      <button class="chip" role="tab" aria-selected="false" data-img="/img/en/ocean.webp" data-alt="Ocean"><span class="dot" style="background: linear-gradient(135deg,#2a9d8f,#3a6fd8)"></span>Ocean</button>
+      <button class="chip" role="tab" aria-selected="false" data-img="/img/en/light.webp" data-alt="Light"><span class="dot" style="background:#f5f5f7; box-shadow: inset 0 0 0 1px #0002"></span>Light</button>
+      <button class="chip" role="tab" aria-selected="false" data-img="/img/en/dark.webp" data-alt="Dark"><span class="dot" style="background:#1c1c1e"></span>Dark</button>
+      <button class="chip" role="tab" aria-selected="false" data-img="/img/en/settings.webp" data-alt="Settings"><span class="dot" style="background:#8e8e93"></span>Settings</button>
+    </div>
+  </section>
+
+  <!-- Плитки -->
+  <section class="split" id="features">
+    <div class="card stats">
+      <div class="stat"><p class="num">250+</p><p class="cap">ready-made tiles for popular sites</p></div>
+      <div class="stat"><p class="num">3–5</p><p class="cap">tiles per row — as you like it</p></div>
+      <p class="note">Theme, wallpaper, grid width and spacing — three well-tuned options each.</p>
+    </div>
+    <div class="text">
+      <h2>Big tiles that are easy to spot</h2>
+      <p>Popular sites get ready-made tiles with their brand colour and mark. For the rest, the icon comes from the site itself and the tile colour matches it. Prefer something else? Use your own image or pick a colour.</p>
+    </div>
+  </section>
+
+  <!-- Синхронізація -->
+  <section class="split rev" id="sync">
+    <div class="text">
+      <h2>Your tiles on every device</h2>
+      <p>Sign in with Google in Tabix settings and your tiles sync across all your computers. The web version opens the same tiles in any browser — on a phone, a tablet or someone else’s computer.</p>
+      <a class="more" href="/app/">Open the web version</a>
+    </div>
+    <div class="card list">
+      <div class="li">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>One “Sign in with Google” button, no extra passwords</span>
+      </div>
+      <div class="li">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/></svg>
+        <span>Tiles, their images and wallpaper show up on your other devices within seconds</span>
+      </div>
+      <div class="li">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Each account sees and changes only its own data</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Редагування -->
+  <section class="split">
+    <div class="card media"><img class="shot" src="/img/en/edit.webp" width="1440" height="900" alt="Edit mode: tiles with delete buttons" loading="lazy"></div>
+    <div class="text">
+      <h2>Intuitive editing</h2>
+      <p class="for-desktop">Open the Tabix menu in the corner → “Edit tiles” and the tiles start to wiggle. Drag them around, delete them (with Undo) or change the name, address and icon.</p>
+      <p class="for-touch">Tap the Tabix icon in the corner → “Edit tiles”. Drag tiles with your finger, delete them (with Undo) or change the name, address and icon.</p>
+    </div>
+  </section>
+
+  <!-- Додавання сайту -->
+  <section class="split rev" id="add">
+    <div class="text">
+      <h2>A new site in one tap</h2>
+      <p>Found a useful site? On a computer, use the button in the browser toolbar, right-click or the keyboard shortcut. On a phone, use Share (Android) or the Paste button in a new tile (iPhone). Tabix picks up the name and icon itself.</p>
+    </div>
+    <div class="card keys">
+      <div class="kbd-row for-desktop" id="add-keys"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd></div>
+      <div class="kbd-row for-touch"><kbd>Share</kbd><span>→</span><kbd>Tabix</kbd></div>
+      <p class="cap">adds the site to Tabix</p>
+      <p class="note for-desktop" id="add-note" data-mac="Or the Tabix button in the browser toolbar, or right-click → “Add to Tabix”. On Windows and Linux — Alt + Shift + D.">Or the Tabix button in the browser toolbar, or right-click → “Add to Tabix”. On a Mac — ⌥ ⇧ D.</p>
+      <p class="note for-touch">On Android — once Tabix is on your home screen. On iPhone — copy the link and tap Paste in a new tile.</p>
+    </div>
+  </section>
+
+  <!-- Встановлення: комп'ютер -->
+  <section class="center for-desktop" id="install">
+    <h2>Install</h2>
+    <p class="lead small-lead">For now Tabix is installed by hand — it takes a minute. Works in Chrome, Edge, Brave and other Chromium browsers.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span class="t"><b>Download</b> the archive and unzip it into a permanent folder</span></li>
+      <li><span class="num">2</span><span class="t">Open the extensions page: <code>chrome://extensions</code></span></li>
+      <li><span class="num">3</span><span class="t">Turn on <b>Developer mode</b> in the top right</span></li>
+      <li><span class="num">4</span><span class="t"><b>Load unpacked</b> → choose the folder</span></li>
+      <li><span class="num">5</span><span class="t">Open a new tab and click <b>Keep it</b></span></li>
+    </ol>
+    <a class="btn primary" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">Download Tabix</a>
+  </section>
+
+  <!-- Встановлення: телефон -->
+  <section class="center for-touch" id="install-touch">
+    <h2>Tabix on your home screen</h2>
+    <p class="lead small-lead">The web version works like an app — no store, nothing to install.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span class="t">Open the Tabix <b>web version</b></span></li>
+      <li><span class="num">2</span><span class="t">iPhone: <b>Share</b> → <b>Add to Home Screen</b>. Android: <b>⋮</b> → <b>Add to Home screen</b></span></li>
+      <li><span class="num">3</span><span class="t">Open Tabix from your home screen like any other app</span></li>
+    </ol>
+    <a class="btn primary" href="/app/">Open the web version</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="about">
+      <p>A handy start page: tiles for your sites, search, weather and sync.</p>
+      <p class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine</p>
+    </div>
+    <div class="col">
+      <h2>Tabix</h2>
+      <a href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">Download</a>
+      <a href="/app/">Web version</a>
+      <a href="/en/#install">Install</a>
+    </div>
+    <div class="col">
+      <h2>Project</h2>
+      <a href="https://github.com/Shkrabaliuk/tabix">GitHub</a>
+      <a href="https://github.com/Shkrabaliuk/tabix/issues">Send feedback</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Tabix · Free, no ads, no trackers</p>
+</footer>
+
+<script src="/js/site.js?v=0.7.1"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<main>
+  <section class="doc">
+    <h1>Privacy</h1>
+    <p class="lead">Tabix is free. No ads, no subscriptions, no paid features, no analytics and no trackers. Here is what happens to your data.</p>
+
+    <h2>In short</h2>
+    <ul>
+      <li>Tabix doesn’t sell anything and doesn’t show ads.</li>
+      <li>Your tiles and settings are used only to show them to you and to sync them between your devices.</li>
+      <li>We don’t track which sites you open or what you search for.</li>
+      <li>You can delete your data at any time.</li>
+    </ul>
+
+    <h2>What is stored and where</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Tiles (name, address, colour) and settings</td><td>In your browser. If extension sync is on in Chrome, Chrome itself moves them between your computers.</td></tr>
+        <tr><td>Your own tile images and wallpaper photos</td><td>Only on the device where you added them.</td></tr>
+        <tr><td>All of the above, if you signed in to a Tabix account</td><td>Also in the Tabix cloud (Google Firebase, servers in Europe, europe-central2). Only the account owner has access; this is enforced by the database rules.</td></tr>
+        <tr><td>Account</td><td>Sign-in with Google. Tabix receives your name, email address and avatar to show who is signed in. Tabix never sees your password.</td></tr>
+        <tr><td>City for the weather</td><td>Stored together with your settings.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Requests that leave your device</h2>
+    <ul>
+      <li><b>Weather</b>: the coordinates of the chosen city (not your location) are sent to <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</li>
+      <li><b>Site icons</b>: to show a tile icon, Tabix contacts the site itself or Google’s favicon service with that site’s address.</li>
+      <li><b>Search</b>: your query goes to the search engine chosen in your browser. Tabix doesn’t store it.</li>
+      <li><b>Cloud</b>: only if you signed in.</li>
+    </ul>
+
+    <h2>Extension permissions</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>New tab</td><td>To show Tabix instead of the default page.</td></tr>
+        <tr><td>Storage</td><td>To keep your tiles, settings and images.</td></tr>
+        <tr><td>Search</td><td>To search with your default search engine.</td></tr>
+        <tr><td>Site icons</td><td>To take icons from Chrome’s cache.</td></tr>
+        <tr><td>Context menu, active tab, scripting</td><td>To add the current page to Tabix: its name and icon are read only when you press the button, the menu item or Alt+Shift+D (⌥⇧D on a Mac).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How to delete your data</h2>
+    <ul>
+      <li><b>Leave the cloud</b>: Settings → Account &amp; sync → Sign out. Local data stays.</li>
+      <li><b>Delete everything from the cloud</b>: write to us via <a href="https://github.com/Shkrabaliuk/tabix/issues" target="_blank" rel="noopener">GitHub Issues</a> and the account with all its data will be deleted.</li>
+      <li><b>Remove from your computer</b>: remove the extension in chrome://extensions and all local data goes with it.</li>
+    </ul>
+
+    <h2>Open source</h2>
+    <p>All of Tabix’s code is open on <a href="https://github.com/Shkrabaliuk/tabix" target="_blank" rel="noopener">GitHub</a>, so you can check everything written here.</p>
+
+    <p class="meta">Updated 1 December 2026.</p>
+  </section>
+</main>

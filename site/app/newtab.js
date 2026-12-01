@@ -529,7 +529,7 @@ const VERSION = (HAS_CHROME && chrome.runtime && chrome.runtime.getManifest && c
   || ((document.querySelector('script[src*="newtab.js?v="]') || {}).src || '').split('v=')[1] || '';
 $('#about-ver').textContent = VERSION;
 $('#b-share').addEventListener('click', async () => {
-  const data = { title: 'Tabix', text: tr('share.text'), url: 'https://tabix.web.app/' };
+  const data = { title: 'Tabix', text: tr('share.text'), url: tr('link.site') };
   try {
     if (navigator.share) { await navigator.share(data); return; }
     await navigator.clipboard.writeText(data.url);

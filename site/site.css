@@ -169,6 +169,15 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 .doc td:first-child { width: 38%; font-weight: 500; }
 .doc .meta { margin-top: 48px; }
 
+/* Що показувати на дотикових пристроях, а що на комп'ютері */
+@media (pointer: coarse) { .for-desktop { display: none !important; } }
+@media not (pointer: coarse) { .for-touch { display: none !important; } }
+.center-chips { justify-content: center; margin-top: 24px; }
+.hero-phone { width: min(78vw, 360px); margin: 48px auto 0; border-radius: 36px; box-shadow: 0 0 0 1px var(--separator), 0 24px 60px -20px var(--shadow); }
+.lang-switch { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--secondary-text); padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--separator); text-decoration: none; }
+.lang-switch:hover { color: var(--text); }
+.social { align-items: center; }
+
 @media (max-width: 860px) {
   .links { display: none; }
   main section { padding-top: 96px; }

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Збирає веб-версію Tabix у site/app/ з файлів розширення.
+"""Збирає сайт Tabix:
+  - веб-версію в site/app/ з файлів розширення;
+  - лендинг і сторінку приватності для кожної мови з шаблонів site-src/
+    (site/index.html, site/privacy.html — українська; site/en/… — англійська).
 Запуск: python3 scripts/build-site.py"""
 import pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -39,3 +42,32 @@ html = html.replace('data-firebase="vendor/firebase.js"', f'data-firebase="fireb
 }
 ''')
 print('site/app зібрано')
+
+
+# ---------- Сторінки сайту з шаблонів (site-src/) ----------
+# {{include ім'я}} — вставити site-src/<ім'я>.html; {{t.ключ}} — рядок зі словника мови;
+# {{lang}}, {{base}}, {{version}} та інші — змінні сторінки. Значення словників — довірений HTML.
+SRC = root / 'site-src'
+LANGS = {'uk': '', 'en': '/en'}  # мова → префікс адреси
+
+def render(name, lang, page):
+    t = _json.loads((SRC / f'{lang}.json').read_text())
+    other = 'en' if lang == 'uk' else 'uk'
+    vars_ = {'lang': lang, 'base': LANGS[lang], 'version': ver, 'page': page,
+             'otherLang': other, 'otherBase': LANGS[other]}
+    html = (SRC / f'{name}.html').read_text()
+    for _ in range(3):  # вкладені include
+        html = re.sub(r'\{\{include ([\w.]+?(?:\{\{lang\}\})?)\}\}',
+                      lambda m: (SRC / (m.group(1).replace('{{lang}}', lang) + '.html')).read_text().rstrip('\n'), html)
+    html = re.sub(r'\{\{t\.(\w+)\}\}', lambda m: t[m.group(1)], html)
+    html = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vars_[m.group(1)]), html)
+    left = re.findall(r'\{\{[^}]*\}\}', html)
+    assert not left, f'{name}/{lang}: не підставлено {left}'
+    return html
+
+for lang, base in LANGS.items():
+    out = root / 'site' / base.strip('/')
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(render('index', lang, ''))
+    (out / 'privacy.html').write_text(render('privacy', lang, 'privacy'))
+print('сторінки сайту зібрано:', ', '.join(LANGS))
