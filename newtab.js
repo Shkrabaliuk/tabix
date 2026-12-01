@@ -231,18 +231,32 @@ const editor = $('#editor');
 let draft = null;
 let draftIsNew = false;
 
-function openEditor(id) {
+function openEditor(id, prefill) {
   const src = id ? bookmarks.find((x) => x.id === id) : null;
   draftIsNew = !src;
-  draft = src ? { ...src, origUrl: src.url } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null, touch: null };
+  draft = src ? { ...src, origUrl: src.url } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null, touch: null, ...(prefill || {}) };
   $('#editor-title').textContent = draftIsNew ? 'Нова плитка' : 'Редагувати плитку';
   $('#e-name').value = draft.name;
   $('#e-url').value = draft.url;
   $('#e-delete').hidden = draftIsNew;
   if (draftIsNew) { $('#e-gsearch').value = ''; renderGallery(); }
   syncEditor();
+  $('#e-paste').hidden = !(draftIsNew && !draft.url && navigator.clipboard && navigator.clipboard.readText);
   editor.showModal();
-  (draftIsNew ? $('#e-url') : $('#e-name')).focus();
+  // на дотикових екранах не відкриваємо клавіатуру одразу — спершу видно галерею
+  if (!matchMedia('(pointer: coarse)').matches) (draftIsNew ? $('#e-url') : $('#e-name')).focus();
+}
+// «Вставити» — адреса з буфера обміну (зручно на телефоні: скопіював посилання в будь-якому застосунку)
+$('#e-paste').addEventListener('click', async () => {
+  try {
+    const url = firstUrl(await navigator.clipboard.readText());
+    if (!url) { toast('У буфері обміну немає посилання'); return; }
+    $('#e-url').value = url; $('#e-url').dispatchEvent(new Event('input')); $('#e-paste').hidden = true;
+  } catch { toast('Немає доступу до буфера обміну'); }
+});
+function firstUrl(text) {
+  const m = String(text || '').match(/https?:\/\/[^\s<>"']+/i);
+  return m ? normalizeUrl(m[0]) : '';
 }
 function syncEditor() {
   const preset = TabixIcons.presetFor(normalizeUrl(draft.url));
@@ -629,6 +643,17 @@ async function loadAll() {
   await loadAll();
   applySettings();
   render();
+
+  // вебверсія: сайт, яким поділились з іншого застосунку (Android «Поділитися» → Tabix)
+  // або посилання виду tabix.web.app/app/?url=…
+  if (window.TABIX_WEB) {
+    const q = new URLSearchParams(location.search);
+    const url = firstUrl(q.get('url')) || firstUrl(q.get('text'));
+    if (url) {
+      history.replaceState(null, '', location.pathname);
+      openEditor(null, { url, name: (q.get('title') || '').slice(0, 60) });
+    }
+  }
 
   // хмара: вхід через Google + Firestore
   TabixCloud.init();

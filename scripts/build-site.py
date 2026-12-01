@@ -30,7 +30,12 @@ html = html.replace('data-firebase="vendor/firebase.js"', f'data-firebase="fireb
   "display": "standalone",
   "background_color": "#f5f5f7",
   "theme_color": "#f5f5f7",
-  "icons": [{ "src": "icons/icon128.png", "sizes": "128x128", "type": "image/png" }]
+  "icons": [{ "src": "icons/icon128.png", "sizes": "128x128", "type": "image/png" }],
+  "share_target": {
+    "action": "/app/",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
 }
 ''')
 print('site/app зібрано')

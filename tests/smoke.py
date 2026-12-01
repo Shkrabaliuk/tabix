@@ -115,6 +115,11 @@ async def main():
             await page.route('**/*', lambda r: r.abort() if any(h in r.request.url.split('/')[2] for h in ('googleapis', 'firebaseapp', 'firebaseio', 'gstatic', 'google.com')) else r.continue_())
             await page.goto('http://localhost:8790/app/')
             await exercise(page, 'Веб-версія')
+            # «Поділитися» з іншого застосунку (Android) → редактор нової плитки з адресою
+            await page.goto('http://localhost:8790/app/?title=%D0%9F%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4&text=%D0%B4%D0%B8%D0%B2%D0%B8%D1%81%D1%8C%20https%3A%2F%2Fexample.org%2Fpage')
+            await asyncio.sleep(1.2)
+            check(await page.evaluate("document.querySelector('#editor').open && document.querySelector('#e-url').value === 'https://example.org/page' && document.querySelector('#e-name').value === 'Приклад'"), 'поділилися посиланням → нова плитка з адресою')
+            check(await page.evaluate("location.search") == '', 'адресний рядок очищено після «Поділитися»')
             await b.close()
     finally:
         srv.kill()

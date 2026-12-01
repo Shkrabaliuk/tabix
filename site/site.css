@@ -123,10 +123,12 @@ p { margin: 0; }
 
 .keys { text-align: center; padding: 64px 40px; }
 .kbd-row { display: flex; justify-content: center; align-items: center; gap: 12px; color: var(--secondary-text); font-size: 24px; }
-kbd {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 64px; padding: 0 16px;
+kbd { font: inherit; padding: 0 5px; border-radius: 5px; box-shadow: 0 0 0 1px var(--separator); }
+.kbd-row { flex-wrap: wrap; }
+.kbd-row kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: clamp(48px, 12vw, 64px); height: clamp(48px, 12vw, 64px); padding: 0 clamp(12px, 3vw, 16px);
   border-radius: 14px; background: var(--background); color: var(--text);
-  font-family: var(--serif); font-size: 32px;
+  font-family: var(--serif); font-size: clamp(20px, 5vw, 32px);
   box-shadow: 0 0 0 1px var(--separator), 0 2px 0 var(--separator), 0 8px 20px -8px var(--shadow);
 }
 .keys .cap { margin-top: 20px; }

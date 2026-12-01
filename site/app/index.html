@@ -7,7 +7,7 @@
   <link rel="icon" href="icons/icon32.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#f5f5f7">
-  <link rel="stylesheet" href="newtab.css?v=0.6.4">
+  <link rel="stylesheet" href="newtab.css?v=0.6.5">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -157,7 +157,7 @@
 
       <div class="group">
         <label class="row field"><span>Назва</span><input id="e-name" type="text" placeholder="Назва сайту"></label>
-        <label class="row field"><span>Адреса</span><input id="e-url" type="text" placeholder="https://…" required></label>
+        <label class="row field"><span>Адреса</span><input id="e-url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://…" required><button type="button" class="soft" id="e-paste" hidden>Вставити</button></label>
       </div>
 
       <section>
@@ -194,13 +194,13 @@
   <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Повернути</button></div>
 
-  <script src="chrome-shim.js?v=0.6.4"></script>
-  <script src="util.js?v=0.6.4"></script>
-  <script src="presets.js?v=0.6.4"></script>
-  <script src="storage.js?v=0.6.4"></script>
-  <script src="icons.js?v=0.6.4"></script>
-  <script src="weather.js?v=0.6.4"></script>
-  <script src="cloud.js?v=0.6.4" data-firebase="firebase.js?v=0.6.4"></script>
-  <script src="newtab.js?v=0.6.4"></script>
+  <script src="chrome-shim.js?v=0.6.5"></script>
+  <script src="util.js?v=0.6.5"></script>
+  <script src="presets.js?v=0.6.5"></script>
+  <script src="storage.js?v=0.6.5"></script>
+  <script src="icons.js?v=0.6.5"></script>
+  <script src="weather.js?v=0.6.5"></script>
+  <script src="cloud.js?v=0.6.5" data-firebase="firebase.js?v=0.6.5"></script>
+  <script src="newtab.js?v=0.6.5"></script>
 </body>
 </html>
