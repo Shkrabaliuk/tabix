@@ -20,7 +20,7 @@ html = html.replace('<title>Нова вкладка</title>',
 html = html.replace('<script src="util.js"></script>', '<script src="chrome-shim.js"></script>\n  <script src="util.js"></script>')
 import json as _json
 ver = _json.loads((root / 'manifest.json').read_text())['version']
-html = re.sub(r'(src|href)="((?:[a-z-]+/)?[a-z-]+\.(?:js|css))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
+html = re.sub(r'(src|href)="((?:[a-z0-9-]+/)?[a-z0-9-]+\.(?:js|css))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
 html = html.replace('data-firebase="vendor/firebase.js"', f'data-firebase="firebase.js?v={ver}"')
 (app / 'index.html').write_text(html)
 (app / 'manifest.webmanifest').write_text('''{
