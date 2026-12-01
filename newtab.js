@@ -1,0 +1,615 @@
+'use strict';
+
+/* =========================================================
+   Tabix — нова вкладка
+   Created by Shkrabaliuk with ❤ to Ukraine
+   ========================================================= */
+
+/* ---------- Сховище (chrome.storage.local, а поза розширенням — localStorage) ---------- */
+const HAS_CHROME = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local;
+const store = {
+  async get(keys) {
+    if (HAS_CHROME) return chrome.storage.local.get(keys);
+    const out = {};
+    for (const k of keys) {
+      const v = localStorage.getItem('sp:' + k);
+      if (v !== null) out[k] = JSON.parse(v);
+    }
+    return out;
+  },
+  async set(obj) {
+    if (HAS_CHROME) return chrome.storage.local.set(obj);
+    for (const [k, v] of Object.entries(obj)) localStorage.setItem('sp:' + k, JSON.stringify(v));
+  }
+};
+
+/* ---------- Значення за замовчуванням ---------- */
+const DEFAULT_SETTINGS = {
+  wallpaper: 'none', blur: 0, dim: 20,
+  columns: 4, labels: true,
+  theme: 'auto', search: true, corner: 'br'
+};
+const DEFAULT_BOOKMARKS = [
+  ['Gmail', 'https://mail.google.com'],
+  ['Google Диск', 'https://drive.google.com'],
+  ['Календар', 'https://calendar.google.com'],
+  ['GitHub', 'https://github.com'],
+  ['YouTube', 'https://www.youtube.com'],
+  ['Законодавство', 'https://zakon.rada.gov.ua'],
+  ['Claude', 'https://claude.ai'],
+  ['Cloudflare', 'https://dash.cloudflare.com']
+].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
+
+const WALLPAPERS = {
+  none:   { name: 'Без фону', css: '' },
+  aurora: { name: 'Аврора', css: 'radial-gradient(60% 70% at 15% 20%, #5b8cff 0%, transparent 60%), radial-gradient(55% 60% at 85% 30%, #c06cff 0%, transparent 60%), radial-gradient(70% 70% at 60% 100%, #ff8a65 0%, transparent 60%), #1b1f3a' },
+  ocean:  { name: 'Океан', css: 'radial-gradient(80% 80% at 20% 10%, #2a9d8f 0%, transparent 60%), radial-gradient(70% 70% at 90% 90%, #3a6fd8 0%, transparent 60%), #0b2239' },
+  sand:   { name: 'Пісок', css: 'linear-gradient(160deg, #e2c9a4, #a9825a)' },
+  forest: { name: 'Ліс', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
+  custom: { name: 'Своє фото', css: '' }
+};
+const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d'];
+const FALLBACK_COLORS = ['#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d', '#12a594', '#0090ff', '#d6409f', '#5b5bd6', '#46464b'];
+const CORNER_NAMES = { tl: 'верхній лівий кут', tr: 'верхній правий кут', bl: 'нижній лівий кут', br: 'нижній правий кут' };
+
+/* ---------- Стан ---------- */
+let settings = { ...DEFAULT_SETTINGS };
+let bookmarks = [];
+let customWallpaper = null;
+let editing = false;
+
+const $ = (s) => document.querySelector(s);
+const grid = $('#grid');
+
+function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function hostOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } }
+function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return FALLBACK_COLORS[Math.abs(h) % FALLBACK_COLORS.length]; }
+function letterOf(b) { const n = (b.name || hostOf(b.url) || '?').trim(); return n.charAt(0).toUpperCase(); }
+function normalizeUrl(u) {
+  u = (u || '').trim();
+  if (!u) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+  try { return new URL(u).href; } catch { return ''; }
+}
+const saveBookmarks = () => store.set({ bookmarks });
+const saveSettings = () => store.set({ settings });
+
+/* =========================================================
+   Іконки: з сайту (з підбором кольору фону) або власне зображення
+   ========================================================= */
+function siteIconUrl(url) { return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostOf(url))}&sz=128`; }
+function chromeIconUrl(url, size) {
+  if (!HAS_CHROME || !chrome.runtime || !chrome.runtime.getURL) return null;
+  return chrome.runtime.getURL('/_favicon/') + '?pageUrl=' + encodeURIComponent(url) + '&size=' + size;
+}
+function loadImg(src, cors) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    if (cors) img.crossOrigin = 'anonymous';
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+
+/* Chrome повертає стандартний «глобус», коли не знає іконки сайту.
+   Запам'ятовуємо його «відбиток», щоб показувати замість нього літеру. */
+function imgSig(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+    c.getContext('2d').drawImage(img, 0, 0, 16, 16);
+    return c.toDataURL();
+  } catch { return null; }
+}
+const defaultIconSigs = new Set();
+const defaultIconReady = Promise.all([32, 64].map(async (size) => {
+  const src = chromeIconUrl('https://unknown-site.invalid/', size);
+  if (!src) return;
+  try { const sig = imgSig(await loadImg(src, false)); if (sig) defaultIconSigs.add(sig); } catch { /* немає */ }
+}));
+const isDefaultIcon = (img) => defaultIconSigs.has(imgSig(img));
+
+/* Домінантний колір іконки → колір фону плитки */
+function dominantColor(img) {
+  const c = document.createElement('canvas');
+  const S = 32; c.width = S; c.height = S;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, S, S);
+  const d = ctx.getImageData(0, 0, S, S).data; // кидає помилку, якщо картинка «чужа»
+  let r = 0, g = 0, b = 0, w = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    const [h, s, l] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+    if (l > .94 || l < .06) continue;
+    const wt = s * s;
+    r += d[i] * wt; g += d[i + 1] * wt; b += d[i + 2] * wt; w += wt;
+  }
+  if (w < 4) return '#2c2c2e'; // чорно-біла іконка → графітовий фон
+  let [h, s, l] = rgbToHsl(r / w, g / w, b / w);
+  s = Math.max(s, .45); l = Math.min(Math.max(l, .34), .5);
+  return hslToHex(h, s, l);
+}
+async function extractColor(url) {
+  const tries = [[siteIconUrl(url), true], [chromeIconUrl(url, 32), false]];
+  for (const [src, cors] of tries) {
+    if (!src) continue;
+    try {
+      const img = await loadImg(src, cors);
+      if (!cors) { await defaultIconReady; if (isDefaultIcon(img)) continue; }
+      if (img.naturalWidth < 32 && cors) continue;
+      return dominantColor(img);
+    } catch { /* наступна спроба */ }
+  }
+  return null;
+}
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0; const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > .5 ? d / (2 - max - min) : d / (max + min);
+    h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h /= 6;
+  }
+  return [h, s, l];
+}
+function hslToHex(h, s, l) {
+  const f = (n) => {
+    const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l);
+    const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(c * 255).toString(16).padStart(2, '0');
+  };
+  return '#' + f(0) + f(8) + f(4);
+}
+
+/* Малює значок у елемент .icon.
+   onColor(c) — викликається, коли знайдено колір фону за іконкою. */
+const colorMisses = new Set();
+function renderIcon(el, b, onColor) {
+  el.textContent = '';
+  if (b.icon === 'custom' && b.image) {
+    el.style.background = '#000';
+    const img = document.createElement('img');
+    img.className = 'cover'; img.alt = ''; img.src = b.image;
+    el.append(img);
+    return;
+  }
+  const host = hostOf(b.url);
+  const autoBg = !b.bg || b.bg === 'auto';
+  el.style.background = autoBg ? (b.auto || b._auto || hashColor(host || b.name || '?')) : b.bg;
+
+  const showLetter = () => {
+    el.textContent = '';
+    const s = document.createElement('span');
+    s.className = 'letter'; s.textContent = letterOf(b);
+    el.append(s);
+  };
+  if (!host) { showLetter(); return; }
+
+  const plate = document.createElement('span');
+  plate.className = 'plate';
+  const img = document.createElement('img');
+  img.alt = '';
+  img.decoding = 'async';
+  let stage = 0;
+  const next = () => {
+    const alt = stage === 0 ? chromeIconUrl(b.url, 64) : null;
+    stage++;
+    if (alt) img.src = alt; else showLetter();
+  };
+  // Google віддає крихітну іконку, коли гарної немає — тоді пробуємо кеш Chrome
+  img.onload = async () => {
+    if (stage === 0) { if (img.naturalWidth < 32) next(); return; }
+    await defaultIconReady;
+    if (isDefaultIcon(img)) showLetter();
+  };
+  img.onerror = next;
+  img.src = siteIconUrl(b.url);
+  plate.append(img);
+  el.append(plate);
+
+  if (autoBg && !b.auto && !b._auto && !colorMisses.has(host)) {
+    extractColor(b.url).then((c) => {
+      if (!c) { colorMisses.add(host); return; }
+      if (onColor) onColor(c);
+      if (el.isConnected) el.style.background = c;
+    });
+  }
+}
+
+/* =========================================================
+   Сітка
+   ========================================================= */
+let dragId = null;
+
+function render() {
+  grid.textContent = '';
+  for (const b of bookmarks) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.id = b.id;
+    cell.draggable = editing;
+
+    const a = document.createElement('a');
+    a.className = 'tile';
+    a.href = b.url;
+    a.draggable = false;
+    a.title = b.name ? `${b.name} — ${hostOf(b.url)}` : b.url;
+
+    const icon = document.createElement('span');
+    icon.className = 'icon';
+    renderIcon(icon, b, (c) => { b.auto = c; saveBookmarks(); });
+
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = b.name || hostOf(b.url);
+
+    a.append(icon, label);
+    a.addEventListener('click', (e) => { if (editing) { e.preventDefault(); openEditor(b.id); } });
+
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'del';
+    del.setAttribute('aria-label', `Видалити «${b.name || hostOf(b.url)}»`);
+    del.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+    del.addEventListener('click', () => removeBookmark(b.id));
+
+    cell.addEventListener('dragstart', (e) => {
+      if (!editing) { e.preventDefault(); return; }
+      dragId = b.id; cell.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', b.id);
+    });
+    cell.addEventListener('dragend', () => {
+      dragId = null;
+      grid.querySelectorAll('.dragging, .drop-before').forEach((n) => n.classList.remove('dragging', 'drop-before'));
+    });
+    cell.addEventListener('dragover', (e) => {
+      if (!dragId || dragId === b.id) return;
+      e.preventDefault();
+      grid.querySelectorAll('.drop-before').forEach((n) => n !== cell && n.classList.remove('drop-before'));
+      cell.classList.add('drop-before');
+    });
+    cell.addEventListener('dragleave', () => cell.classList.remove('drop-before'));
+    cell.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (!dragId || dragId === b.id) return;
+      const from = bookmarks.findIndex((x) => x.id === dragId);
+      const [moved] = bookmarks.splice(from, 1);
+      const to = bookmarks.findIndex((x) => x.id === b.id);
+      bookmarks.splice(to, 0, moved);
+      saveBookmarks(); render();
+    });
+
+    cell.append(a, del);
+    grid.append(cell);
+  }
+
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'add';
+  add.setAttribute('aria-label', 'Додати закладку');
+  add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  add.addEventListener('click', () => openEditor(null));
+  grid.append(add);
+}
+
+function setEditing(on) {
+  editing = on;
+  document.body.classList.toggle('editing', on);
+  $('#btn-edit').hidden = on;
+  $('#btn-done').hidden = !on;
+  $('#edit-hint').hidden = !on;
+  render();
+}
+
+/* ---------- Видалення з «Повернути» ---------- */
+let toastTimer = null;
+let undoFn = null;
+function toast(text, undo) {
+  $('#toast-text').textContent = text;
+  $('#toast-undo').hidden = !undo;
+  undoFn = undo || null;
+  $('#toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('#toast').hidden = true; undoFn = null; }, 5000);
+}
+$('#toast-undo').addEventListener('click', () => { if (undoFn) undoFn(); $('#toast').hidden = true; undoFn = null; });
+
+function removeBookmark(id) {
+  const i = bookmarks.findIndex((x) => x.id === id);
+  if (i < 0) return;
+  const [b] = bookmarks.splice(i, 1);
+  saveBookmarks(); render();
+  toast(`«${b.name || hostOf(b.url)}» видалено`, () => { bookmarks.splice(i, 0, b); saveBookmarks(); render(); });
+}
+
+/* =========================================================
+   Редактор закладки
+   ========================================================= */
+const editor = $('#editor');
+let draft = null;
+let draftIsNew = false;
+
+function openEditor(id) {
+  const src = id ? bookmarks.find((x) => x.id === id) : null;
+  draftIsNew = !src;
+  draft = src ? { ...src } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null };
+  $('#editor-title').textContent = draftIsNew ? 'Нова закладка' : 'Редагувати закладку';
+  $('#e-name').value = draft.name;
+  $('#e-url').value = draft.url;
+  $('#e-delete').hidden = draftIsNew;
+  syncEditor();
+  editor.showModal();
+  (draftIsNew ? $('#e-url') : $('#e-name')).focus();
+}
+function syncEditor() {
+  const custom = draft.icon === 'custom';
+  $('#e-src').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === draft.icon));
+  $('#e-site').hidden = custom;
+  $('#e-custom').hidden = !custom;
+  $('#e-preview-name').textContent = draft.name || hostOf(draft.url) || 'Назва';
+  $('#e-site-note').textContent = draft.url
+    ? 'Іконка береться з сайту, фон підбирається за її кольором.'
+    : 'Вкажіть адресу — іконка підтягнеться автоматично.';
+  const sw = $('#e-swatches');
+  sw.textContent = '';
+  for (const c of SWATCHES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = (c === 'auto' ? 'auto' : '') + ((draft.bg || 'auto') === c ? ' on' : '');
+    if (c !== 'auto') btn.style.background = c;
+    btn.setAttribute('aria-label', c === 'auto' ? 'Автоматично (за кольором іконки)' : c);
+    btn.title = c === 'auto' ? 'Автоматично' : c;
+    btn.addEventListener('click', () => { draft.bg = c; syncEditor(); });
+    sw.append(btn);
+  }
+  const preview = { ...draft, url: normalizeUrl(draft.url) };
+  if (preview.icon === 'custom' && !preview.image) {
+    const el = $('#e-preview');
+    el.textContent = ''; el.style.background = 'repeating-linear-gradient(45deg, #d8d8dc 0 12px, #e6e6ea 12px 24px)';
+  } else {
+    renderIcon($('#e-preview'), preview, (c) => { draft._auto = c; });
+  }
+}
+
+let urlTimer = null;
+$('#e-name').addEventListener('input', (e) => { draft.name = e.target.value; $('#e-preview-name').textContent = draft.name || hostOf(normalizeUrl(draft.url)) || 'Назва'; });
+$('#e-url').addEventListener('input', (e) => {
+  draft.url = e.target.value; draft.auto = null; draft._auto = null;
+  clearTimeout(urlTimer); urlTimer = setTimeout(syncEditor, 400);
+});
+$('#e-src').addEventListener('click', (e) => {
+  const v = e.target.closest('button')?.dataset.v;
+  if (v) { draft.icon = v; syncEditor(); }
+});
+
+/* Власне зображення: обрізаємо до 5:3 і стискаємо */
+async function fileToCover(file, W, H, type) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImg(url, false);
+    const iw = img.naturalWidth || W, ih = img.naturalHeight || H;
+    const c = document.createElement('canvas');
+    if (!H) { const k = Math.min(1, W / iw); c.width = Math.round(iw * k); c.height = Math.round(ih * k); }
+    else { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    const scale = Math.max(c.width / iw, c.height / ih);
+    const dw = iw * scale, dh = ih * scale;
+    ctx.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+    return c.toDataURL(type, .88);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function takeIconFile(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  draft.image = await fileToCover(file, 1000, 600, 'image/webp');
+  draft.icon = 'custom';
+  syncEditor();
+}
+$('#e-file').addEventListener('change', (e) => takeIconFile(e.target.files[0]));
+const drop = $('#e-drop');
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); takeIconFile(e.dataTransfer.files[0]); });
+
+$('#editor-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const url = normalizeUrl($('#e-url').value);
+  if (!url) { $('#e-url').focus(); $('#e-url').setCustomValidity('Вкажіть правильну адресу'); $('#e-url').reportValidity(); return; }
+  $('#e-url').setCustomValidity('');
+  const out = {
+    id: draft.id,
+    name: $('#e-name').value.trim() || hostOf(url),
+    url,
+    icon: draft.icon === 'custom' && draft.image ? 'custom' : 'site',
+    bg: draft.bg || 'auto',
+    image: draft.icon === 'custom' ? draft.image : (draft.image || null),
+    auto: draft.auto || draft._auto || null
+  };
+  const i = bookmarks.findIndex((x) => x.id === out.id);
+  if (i >= 0) bookmarks[i] = out; else bookmarks.push(out);
+  saveBookmarks(); render(); editor.close();
+});
+$('#e-url').addEventListener('input', () => $('#e-url').setCustomValidity(''));
+$('#e-cancel').addEventListener('click', () => editor.close());
+$('#e-close').addEventListener('click', () => editor.close());
+$('#e-delete').addEventListener('click', () => { editor.close(); removeBookmark(draft.id); });
+editor.addEventListener('click', (e) => { if (e.target === editor) editor.close(); });
+
+/* =========================================================
+   Налаштування
+   ========================================================= */
+const settingsDlg = $('#settings');
+
+function applySettings() {
+  // тема
+  const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  // сітка
+  grid.style.setProperty('--cols', settings.columns);
+  document.body.classList.toggle('no-labels', !settings.labels);
+  document.body.classList.toggle('no-search', !settings.search);
+  $('#controls').dataset.corner = settings.corner;
+  // фон
+  const w = settings.wallpaper;
+  const has = w !== 'none' && (w !== 'custom' || !!customWallpaper);
+  document.body.classList.toggle('has-wall', has);
+  const img = $('#wall-img');
+  if (has) {
+    if (w === 'custom') { img.style.background = `center / cover no-repeat url("${customWallpaper}")`; }
+    else img.style.background = WALLPAPERS[w].css;
+    img.style.filter = settings.blur ? `blur(${settings.blur}px)` : 'none';
+    $('#wall-dim').style.opacity = settings.dim / 100;
+  }
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
+
+function buildSeg(el, options, key) {
+  el.textContent = '';
+  for (const [v, label] of options) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.dataset.v = v;
+    b.classList.toggle('on', String(settings[key]) === String(v));
+    b.addEventListener('click', () => {
+      settings[key] = typeof DEFAULT_SETTINGS[key] === 'number' ? Number(v) : v;
+      saveSettings(); applySettings(); syncSettingsUi();
+    });
+    el.append(b);
+  }
+}
+
+function syncSettingsUi() {
+  // фони
+  const walls = $('#walls');
+  walls.textContent = '';
+  for (const [k, w] of Object.entries(WALLPAPERS)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wall-opt' + (k === 'custom' ? ' upload' : '') + (settings.wallpaper === k ? ' on' : '');
+    const t = document.createElement('span');
+    t.className = 'thumb';
+    if (k === 'none') t.style.background = 'var(--bg)';
+    else if (k === 'custom') {
+      if (customWallpaper) t.style.background = `center / cover no-repeat url("${customWallpaper}")`;
+      else t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
+    } else t.style.background = w.css;
+    const n = document.createElement('span');
+    n.textContent = k === 'custom' && customWallpaper ? 'Своє фото · змінити' : w.name;
+    b.append(t, n);
+    b.addEventListener('click', () => {
+      if (k === 'custom' && (!customWallpaper || settings.wallpaper === 'custom')) { $('#wall-file').click(); return; }
+      settings.wallpaper = k; saveSettings(); applySettings(); syncSettingsUi();
+    });
+    walls.append(b);
+  }
+  $('#s-blur').value = settings.blur;
+  $('#s-dim').value = settings.dim;
+  buildSeg($('#s-cols'), [[3, '3'], [4, '4'], [5, '5'], [6, '6']], 'columns');
+  buildSeg($('#s-theme'), [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']], 'theme');
+  $('#s-labels').checked = settings.labels;
+  $('#s-search').checked = settings.search;
+  // кути
+  const cs = $('#s-corner');
+  cs.textContent = '';
+  for (const v of ['tl', 'tr', 'bl', 'br']) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.v = v;
+    b.setAttribute('aria-label', CORNER_NAMES[v]); b.title = CORNER_NAMES[v];
+    b.classList.toggle('on', settings.corner === v);
+    b.addEventListener('click', () => { settings.corner = v; saveSettings(); applySettings(); syncSettingsUi(); });
+    cs.append(b);
+  }
+  $('#corner-name').textContent = 'Редагування й налаштування — ' + CORNER_NAMES[settings.corner];
+}
+
+$('#s-blur').addEventListener('input', (e) => { settings.blur = Number(e.target.value); applySettings(); });
+$('#s-dim').addEventListener('input', (e) => { settings.dim = Number(e.target.value); applySettings(); });
+$('#s-blur').addEventListener('change', saveSettings);
+$('#s-dim').addEventListener('change', saveSettings);
+$('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
+$('#s-search').addEventListener('change', (e) => { settings.search = e.target.checked; saveSettings(); applySettings(); });
+
+$('#wall-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f || !f.type.startsWith('image/')) return;
+  customWallpaper = await fileToCover(f, 2560, 0, 'image/jpeg');
+  settings.wallpaper = 'custom';
+  await store.set({ wallpaper: customWallpaper });
+  saveSettings(); applySettings(); syncSettingsUi();
+});
+
+/* ---------- Експорт / імпорт ---------- */
+$('#b-export').addEventListener('click', () => {
+  const data = { app: 'start-page', version: 1, exported: new Date().toISOString(), settings, bookmarks, wallpaper: customWallpaper };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `start-page-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('#b-import').addEventListener('click', () => $('#import-file').click());
+$('#import-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.bookmarks)) throw new Error('bad');
+    bookmarks = data.bookmarks
+      .filter((b) => b && typeof b.url === 'string')
+      .map((b) => ({
+        id: String(b.id || uid()), name: String(b.name || ''), url: normalizeUrl(b.url),
+        icon: b.icon === 'custom' ? 'custom' : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
+        image: typeof b.image === 'string' && b.image.startsWith('data:image/') ? b.image : null,
+        auto: typeof b.auto === 'string' ? b.auto : null
+      }))
+      .filter((b) => b.url);
+    settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+    customWallpaper = typeof data.wallpaper === 'string' && data.wallpaper.startsWith('data:image/') ? data.wallpaper : null;
+    await store.set({ bookmarks, settings, wallpaper: customWallpaper });
+    applySettings(); syncSettingsUi(); render();
+    toast(`Імпортовано закладок: ${bookmarks.length}`);
+  } catch {
+    toast('Не вдалося прочитати файл резервної копії');
+  }
+});
+
+settingsDlg.addEventListener('click', (e) => { if (e.target === settingsDlg) settingsDlg.close(); });
+
+/* =========================================================
+   Пошук — у пошуковику Chrome за замовчуванням
+   ========================================================= */
+function looksLikeUrl(t) {
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(t) || /^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/\S*)?$/i.test(t);
+}
+$('#search').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = $('#q').value.trim();
+  if (!text) return;
+  if (!/\s/.test(text) && looksLikeUrl(text)) { location.href = normalizeUrl(text); return; }
+  if (HAS_CHROME && chrome.search && chrome.search.query) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
+  else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
+});
+
+/* ---------- Кнопки й клавіші ---------- */
+$('#btn-edit').addEventListener('click', () => setEditing(true));
+$('#btn-done').addEventListener('click', () => setEditing(false));
+$('#btn-settings').addEventListener('click', () => { syncSettingsUi(); settingsDlg.showModal(); });
+
+document.addEventListener('keydown', (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open) setEditing(false);
+  if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
+});
+
+/* ---------- Старт ---------- */
+(async function init() {
+  const data = await store.get(['bookmarks', 'settings', 'wallpaper']);
+  settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+  bookmarks = Array.isArray(data.bookmarks) ? data.bookmarks : DEFAULT_BOOKMARKS;
+  customWallpaper = data.wallpaper || null;
+  if (!Array.isArray(data.bookmarks)) saveBookmarks();
+  applySettings();
+  render();
+})();

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Tabix — нова вкладка",
+  "short_name": "Tabix",
+  "version": "1.0.0",
+  "description": "Стартова сторінка з сіткою закладок у стилі Apple TV: власні іконки, фони, режим редагування.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage", "unlimitedStorage", "search", "favicon"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
