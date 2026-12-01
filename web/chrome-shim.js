@@ -26,7 +26,7 @@
         for (const [k, v] of Object.entries(obj)) {
           const old = read(k);
           try { localStorage.setItem(key(k), JSON.stringify(v)); }
-          catch (e) { throw new Error('Не вистачає місця в сховищі браузера'); }
+          catch (e) { throw new Error('quota'); /* текст помилки показує інтерфейс через переклади */ }
           changes[k] = { oldValue: old, newValue: v };
         }
         emit(changes);

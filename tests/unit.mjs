@@ -124,4 +124,7 @@ test('ключі перекладів, які використовує код, �
   ]);
   const missing = [...used].filter((k) => !k.endsWith('.') && !keys.has(k)); // 'corner.' + v — динамічні префікси
   assert.deepEqual(missing, []);
+  // і навпаки: у словнику немає забутих ключів, яких код уже не використовує
+  const unused = [...keys].filter((k) => !/^(wmo|corner)\./.test(k) && !src.includes("'" + k + "'") && !src.includes('"' + k + '"') && !src.includes(':' + k) && !src.includes(': ' + k));
+  assert.deepEqual(unused, []);
 });

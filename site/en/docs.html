@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide — Tabix</title>
+  <meta name="description" content="How to use Tabix: tiles, editing, search, weather, settings, sync and keyboard shortcuts.">
+  <link rel="icon" href="/icon.png">
+  <link rel="alternate" hreflang="uk" href="https://tabix.web.app/docs">
+  <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/docs">
+  <link rel="stylesheet" href="/site.css?v=0.7.2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/en/"><img src="/icon.png" alt="" width="28" height="28"><span>Tabix</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="/en/install">Install</a>
+      <a href="/en/docs">Guide</a>
+      <a href="/en/news">What’s new</a>
+      <a href="/app/">Web version</a>
+    </nav>
+    <div class="social">
+      <a class="lang-switch" href="/docs" hreflang="uk" lang="uk" title="Українська">УК</a>
+      <a href="https://github.com/Shkrabaliuk/tabix" aria-label="GitHub" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="doc">
+    <h1>Guide</h1>
+    <p class="lead">Everything Tabix can do, short and to the point.</p>
+
+    <nav class="toc" aria-label="Contents">
+      <a href="#tiles">Tiles</a>
+      <a href="#edit">Editing</a>
+      <a href="#search">Search</a>
+      <a href="#weather">Weather</a>
+      <a href="#settings">Settings</a>
+      <a href="#sync">Sync</a>
+      <a href="#keys">Keyboard</a>
+    </nav>
+
+    <h2 id="tiles">Tiles</h2>
+    <p><b>How to add a tile</b></p>
+    <table>
+      <tbody>
+        <tr><td>From an open site</td><td>The Tabix button in the browser toolbar, right-click → “Add this page to Tabix”, or the shortcut (see <a href="#keys">Keyboard</a>). Tabix picks up the name and icon itself.</td></tr>
+        <tr><td>A link on a page</td><td>Right-click the link → “Add link to Tabix”.</td></tr>
+        <tr><td>Inside Tabix</td><td>The “+” tile at the end of the grid or “Add tile” in the Tabix menu (you choose which in settings). Then pick a site from the popular gallery or type an address.</td></tr>
+      </tbody>
+    </table>
+    <p><b>Tile icon</b> — three options: <b>Preset</b> (a ready-made brand mark and colour for 250+ well-known sites), <b>From site</b> (the icon the site provides; the tile colour matches it or you pick one) and <b>Your image</b> (any picture, best at 1000×600).</p>
+
+    <h2 id="edit">Editing</h2>
+    <ol class="howto">
+      <li>Tabix menu in the corner → <b>Edit tiles</b>. The tiles start to wiggle.</li>
+      <li><b>Order:</b> drag tiles with the mouse, or select a tile with <kbd>Tab</kbd> and move it with the arrow keys.</li>
+      <li><b>Delete:</b> the “−” button on a tile. Made a mistake? Click Undo in the message at the bottom.</li>
+      <li><b>Change name, address or icon:</b> click the tile.</li>
+      <li><b>Done</b> or <kbd>Esc</kbd> — leave edit mode.</li>
+    </ol>
+
+    <h2 id="search">Search</h2>
+    <p>The search bar uses the search engine chosen in your browser. Type a site address and it opens directly. The <kbd>/</kbd> key puts the cursor in search. You can hide the search bar in settings.</p>
+
+    <h2 id="weather">Weather</h2>
+    <p>Left of the search bar: a weather icon, the temperature and the city. Choose the city in settings (start typing its name). Clicking opens Google’s detailed forecast for that city. Weather can be turned off. Data: Open-Meteo, refreshed every 20 minutes.</p>
+
+    <h2 id="settings">Settings</h2>
+    <p>Tabix menu in the corner → <b>Settings</b>. Almost every option has three well-tuned choices — no dozens of sliders.</p>
+    <table>
+      <thead><tr><th>Section</th><th>What’s there</th></tr></thead>
+      <tbody>
+        <tr><td>Account &amp; sync</td><td>Sign in with Google, sync status, sign out</td></tr>
+        <tr><td>Wallpaper</td><td>None, ready-made or your photo; blur and dim</td></tr>
+        <tr><td>Weather</td><td>Show or not, city, city name next to the temperature</td></tr>
+        <tr><td>Grid</td><td>Tiles per row (3 · 4 · 5), width, spacing, names under tiles, where the “Add tile” button lives</td></tr>
+        <tr><td>Appearance</td><td>Language, theme (auto · light · dark), Tabix menu corner, search bar</td></tr>
+        <tr><td>About Tabix</td><td>Version, privacy, how to support the author, credit at the bottom</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="sync">Sync</h2>
+    <table>
+      <tbody>
+        <tr><td>Without signing in</td><td>Your browser moves tiles and settings between your computers if extension sync is on. Your own images and wallpaper stay on the device.</td></tr>
+        <tr><td>With a Tabix account</td><td>Settings → Account &amp; sync → “Sign in with Google”. Everything syncs, images and wallpaper included, across any browsers and the web version.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="keys">Keyboard</h2>
+    <table>
+      <thead><tr><th>Action</th><th>Windows and Linux</th><th>macOS</th></tr></thead>
+      <tbody>
+        <tr><td>Add the open site to Tabix</td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td><kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>D</kbd></td></tr>
+        <tr><td>Go to search</td><td><kbd>/</kbd></td><td><kbd>/</kbd></td></tr>
+        <tr><td>Move a tile (in edit mode)</td><td><kbd>Tab</kbd> to the tile, then arrows</td><td><kbd>Tab</kbd> to the tile, then arrows</td></tr>
+        <tr><td>Leave edit mode, close the menu</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+      </tbody>
+    </table>
+    <p>You can change the add shortcut at <code>chrome://extensions/shortcuts</code>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="about">
+      <p>A handy start page: tiles for your sites, search, weather and sync.</p>
+      <p class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine</p>
+    </div>
+    <div class="col">
+      <h2>Tabix</h2>
+      <a href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">Download</a>
+      <a href="/en/install">Install</a>
+      <a href="/en/docs">Guide</a>
+      <a href="/app/">Web version</a>
+    </div>
+    <div class="col">
+      <h2>Project</h2>
+      <a href="/en/news">What’s new</a>
+      <a href="https://github.com/Shkrabaliuk/tabix">GitHub</a>
+      <a href="https://github.com/Shkrabaliuk/tabix/issues">Send feedback</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Tabix · Free, no ads, no trackers</p>
+</footer>
+
+<script src="/js/site.js?v=0.7.2"></script>
+</body>
+</html>

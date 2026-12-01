@@ -254,7 +254,8 @@ function openEditor(id, prefill) {
   $('#e-delete').hidden = draftIsNew;
   if (draftIsNew) { $('#e-gsearch').value = ''; renderGallery(); }
   syncEditor();
-  $('#e-paste').hidden = !(draftIsNew && !draft.url && navigator.clipboard && navigator.clipboard.readText);
+  // «Вставити» — лише на дотикових екранах; на комп'ютері є Ctrl/⌘+V
+  $('#e-paste').hidden = !(draftIsNew && !draft.url && matchMedia('(pointer: coarse)').matches && navigator.clipboard && navigator.clipboard.readText);
   editor.showModal();
   // на дотикових екранах не відкриваємо клавіатуру одразу — спершу видно галерею
   if (!matchMedia('(pointer: coarse)').matches) (draftIsNew ? $('#e-url') : $('#e-name')).focus();

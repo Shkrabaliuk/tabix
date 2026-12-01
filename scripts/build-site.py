@@ -56,9 +56,10 @@ def render(name, lang, page):
     vars_ = {'lang': lang, 'base': LANGS[lang], 'version': ver, 'page': page,
              'otherLang': other, 'otherBase': LANGS[other]}
     html = (SRC / f'{name}.html').read_text()
+    html = html.replace('{{page}}', page).replace('{{lang}}', lang)  # спершу — бо входять в імена include і ключів
     for _ in range(3):  # вкладені include
-        html = re.sub(r'\{\{include ([\w.]+?(?:\{\{lang\}\})?)\}\}',
-                      lambda m: (SRC / (m.group(1).replace('{{lang}}', lang) + '.html')).read_text().rstrip('\n'), html)
+        html = re.sub(r'\{\{include ([\w.]+)\}\}', lambda m: (SRC / (m.group(1) + '.html')).read_text().rstrip('\n'), html)
+        html = html.replace('{{page}}', page).replace('{{lang}}', lang)
     html = re.sub(r'\{\{t\.(\w+)\}\}', lambda m: t[m.group(1)], html)
     html = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vars_[m.group(1)]), html)
     left = re.findall(r'\{\{[^}]*\}\}', html)
@@ -69,5 +70,6 @@ for lang, base in LANGS.items():
     out = root / 'site' / base.strip('/')
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(render('index', lang, ''))
-    (out / 'privacy.html').write_text(render('privacy', lang, 'privacy'))
+    for page in ('install', 'docs', 'news', 'privacy'):
+        (out / f'{page}.html').write_text(render('page', lang, page))
 print('сторінки сайту зібрано:', ', '.join(LANGS))

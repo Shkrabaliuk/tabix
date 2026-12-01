@@ -31,7 +31,6 @@ SHOTS = {
     'dark':     ((1440, 900), {'theme': 'dark'}, None),
     'settings': ((1440, 900), {'theme': 'light'}, "syncSettingsUi(); document.querySelector('#settings').showModal(); document.querySelector('#s-cols').scrollIntoView({block:'center'})"),
     'edit':     ((1440, 900), {'wallpaper': 'aurora'}, "setEditing(true)"),
-    'phone':    ((390, 844), {'wallpaper': 'aurora'}, None),
 }
 
 async def shoot(browser, lang, name):

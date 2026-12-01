@@ -223,7 +223,7 @@ const TabixCloud = (() => {
         });
         return;
       }
-      chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}` });
+      chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}&lang=${TabixI18n.lang}` });
     },
     async signOut() {
       if (FB) await FB.signOut(auth);

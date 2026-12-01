@@ -41,20 +41,20 @@
     <img class="logo" src="/icon.png" alt="">
 
     <div class="state on" id="s-login">
-      <h1>Вхід у Tabix</h1>
-      <p class="lead">Увійдіть через Google, щоб ваші закладки, картинки плиток і фон синхронізувалися між усіма пристроями.</p>
+      <h1 data-t="title">Вхід у Tabix</h1>
+      <p class="lead" data-t="lead">Увійдіть через Google, щоб ваші плитки, їхні картинки й шпалери синхронізувалися між усіма пристроями.</p>
       <button class="btn primary" id="login" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-        Увійти через Google
+        <span data-t="signIn">Увійти через Google</span>
       </button>
-      <p class="meta">Tabix бачить лише ваше ім'я, email і фото профілю</p>
+      <p class="meta" data-t="meta">Tabix бачить лише ваше ім'я, email і фото профілю</p>
       <p class="err" id="err" hidden></p>
     </div>
 
     <div class="state" id="s-done">
       <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
-      <h1>Готово</h1>
-      <p class="lead" id="done-text">Tabix підключено до вашого акаунта. Ця вкладка зараз закриється.</p>
+      <h1 data-t="done">Готово</h1>
+      <p class="lead" id="done-text" data-t="doneText">Tabix підключено до вашого акаунта. Ця вкладка зараз закриється.</p>
     </div>
   </main>
 

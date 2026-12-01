@@ -23,25 +23,18 @@
 <main>
   <!-- Перший екран: що це, головна дія, як виглядає -->
   <section class="hero">
-    <a class="announce" href="#add"><b>{{t.newBadge}}</b> {{t.announce}} <span aria-hidden="true">→</span></a>
     <h1>{{t.h1}}</h1>
     <p class="lead">{{t.lead}}</p>
     <div class="cta">
-      <a class="btn primary for-desktop" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">
+      <a class="btn primary" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
         {{t.download}}
       </a>
-      <a class="btn secondary for-desktop" href="/app/">{{t.openWeb}}</a>
-      <a class="btn primary for-touch" href="/app/">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
-        {{t.openWeb}}
-      </a>
-      <a class="btn secondary for-touch" href="#install">{{t.addToHome}}</a>
+      <a class="btn secondary" href="/app/">{{t.openWeb}}</a>
     </div>
     <p class="meta">{{t.version}} {{version}} · {{t.free}} · <a href="{{base}}/privacy">{{t.privacy}}</a></p>
-    <img id="look" class="shot hero-shot for-desktop" src="/img/{{lang}}/hero.webp" width="1440" height="900" alt="{{t.altHero}}">
-    <img class="shot hero-phone for-touch" src="/img/{{lang}}/phone.webp" width="780" height="1688" alt="{{t.altPhone}}">
-    <div class="chips center-chips for-desktop" role="tablist" aria-label="{{t.looks}}">
+    <img id="look" class="shot hero-shot" src="/img/{{lang}}/hero.webp" width="1440" height="900" alt="{{t.altHero}}">
+    <div class="chips center-chips" role="tablist" aria-label="{{t.looks}}">
       <button class="chip on" role="tab" aria-selected="true" data-img="/img/{{lang}}/hero.webp" data-alt="{{t.altHero}}"><span class="dot" style="background: linear-gradient(135deg,#5b8cff,#c06cff,#ff8a65)"></span>{{t.lookAurora}}</button>
       <button class="chip" role="tab" aria-selected="false" data-img="/img/{{lang}}/ocean.webp" data-alt="{{t.lookOcean}}"><span class="dot" style="background: linear-gradient(135deg,#2a9d8f,#3a6fd8)"></span>{{t.lookOcean}}</button>
       <button class="chip" role="tab" aria-selected="false" data-img="/img/{{lang}}/light.webp" data-alt="{{t.lookLight}}"><span class="dot" style="background:#f5f5f7; box-shadow: inset 0 0 0 1px #0002"></span>{{t.lookLight}}</button>
@@ -91,8 +84,7 @@
     <div class="card media"><img class="shot" src="/img/{{lang}}/edit.webp" width="1440" height="900" alt="{{t.altEdit}}" loading="lazy"></div>
     <div class="text">
       <h2>{{t.editH}}</h2>
-      <p class="for-desktop">{{t.editP}}</p>
-      <p class="for-touch">{{t.editPTouch}}</p>
+      <p>{{t.editP}}</p>
     </div>
   </section>
 
@@ -103,39 +95,27 @@
       <p>{{t.addP}}</p>
     </div>
     <div class="card keys">
-      <div class="kbd-row for-desktop" id="add-keys"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd></div>
-      <div class="kbd-row for-touch"><kbd>{{t.shareBtn}}</kbd><span>→</span><kbd>Tabix</kbd></div>
+      <div class="kbd-row" id="add-keys"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd></div>
       <p class="cap">{{t.addCap}}</p>
-      <p class="note for-desktop" id="add-note" data-mac="{{t.addNoteMac}}">{{t.addNote}}</p>
-      <p class="note for-touch">{{t.addNoteTouch}}</p>
+      <p class="note" id="add-note">{{t.addNote}}</p>
     </div>
   </section>
 
-  <!-- Встановлення: комп'ютер -->
-  <section class="center for-desktop" id="install">
+  <!-- Встановлення: коротко, деталі на окремій сторінці -->
+  <section class="center" id="install">
     <h2>{{t.installH}}</h2>
     <p class="lead small-lead">{{t.installLead}}</p>
-    <ol class="steps">
+    <ol class="steps three">
       <li><span class="num">1</span><span class="t">{{t.step1}}</span></li>
       <li><span class="num">2</span><span class="t">{{t.step2}}</span></li>
       <li><span class="num">3</span><span class="t">{{t.step3}}</span></li>
-      <li><span class="num">4</span><span class="t">{{t.step4}}</span></li>
-      <li><span class="num">5</span><span class="t">{{t.step5}}</span></li>
     </ol>
-    <a class="btn primary" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">{{t.downloadTabix}}</a>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip">{{t.downloadTabix}}</a>
+      <a class="btn secondary" href="{{base}}/install">{{t.installMore}}</a>
+    </div>
   </section>
 
-  <!-- Встановлення: телефон -->
-  <section class="center for-touch" id="install-touch">
-    <h2>{{t.homeH}}</h2>
-    <p class="lead small-lead">{{t.homeLead}}</p>
-    <ol class="steps">
-      <li><span class="num">1</span><span class="t">{{t.home1}}</span></li>
-      <li><span class="num">2</span><span class="t">{{t.home2}}</span></li>
-      <li><span class="num">3</span><span class="t">{{t.home3}}</span></li>
-    </ol>
-    <a class="btn primary" href="/app/">{{t.openWeb}}</a>
-  </section>
 </main>
 
 {{include footer}}
