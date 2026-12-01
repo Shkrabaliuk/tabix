@@ -47,16 +47,8 @@ let editing = false;
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid');
 
-function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
-function hostOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } }
 function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return FALLBACK_COLORS[Math.abs(h) % FALLBACK_COLORS.length]; }
 function letterOf(b) { const n = (b.name || hostOf(b.url) || '?').trim(); return n.charAt(0).toUpperCase(); }
-function normalizeUrl(u) {
-  u = (u || '').trim();
-  if (!u) return '';
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
-  try { return new URL(u).href; } catch { return ''; }
-}
 function syncError() { toast('Не вдалося синхронізувати — забагато даних або часто зберігаєте'); }
 const saveBookmarks = () => TabixStore.saveBookmarks(bookmarks).catch(syncError);
 let settingsTimer = null;
@@ -806,15 +798,17 @@ $('#btn-done').addEventListener('click', () => setEditing(false));
 
 /* Меню застосунку в куті: відкривається наведенням або кліком */
 const appMenu = $('#appmenu'), appBtn = $('#app-btn');
-let menuCloseTimer = null;
+let menuCloseTimer = null, menuOpenedAt = 0;
 function setMenu(open) {
   clearTimeout(menuCloseTimer);
+  if (open && !appMenu.classList.contains('open')) menuOpenedAt = Date.now();
   appMenu.classList.toggle('open', open);
   appBtn.setAttribute('aria-expanded', open);
 }
 appMenu.addEventListener('mouseenter', () => setMenu(true));
 appMenu.addEventListener('mouseleave', () => { menuCloseTimer = setTimeout(() => setMenu(false), 180); });
-appBtn.addEventListener('click', () => setMenu(!appMenu.classList.contains('open')));
+// клік одразу після наведення не має закривати щойно відкрите меню
+appBtn.addEventListener('click', () => setMenu(!appMenu.classList.contains('open') || Date.now() - menuOpenedAt < 600));
 appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
 const menuAction = (fn) => () => { setMenu(false); fn(); };

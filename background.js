@@ -2,7 +2,7 @@
 /* Tabix — фоновий скрипт: додавання сторінок у Tabix
    (кнопка на панелі, контекстне меню, гаряча клавіша ⌥⇧D) */
 
-importScripts('storage.js');
+importScripts('util.js', 'storage.js');
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
@@ -31,7 +31,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   }
 });
 
-function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 const isWeb = (u) => /^https?:\/\//i.test(u || '');
 const sameUrl = (a, b) => a.replace(/\/+$/, '').toLowerCase() === b.replace(/\/+$/, '').toLowerCase();
 
