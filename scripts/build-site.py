@@ -5,7 +5,7 @@ import pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
 app = root / 'site' / 'app'
 app.mkdir(parents=True, exist_ok=True)
-for f in ['newtab.css', 'util.js', 'storage.js', 'icons.js', 'cloud.js', 'newtab.js', 'presets.js']:
+for f in ['newtab.css', 'util.js', 'storage.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
     shutil.copy(root / f, app / f)
 shutil.copy(root / 'web' / 'chrome-shim.js', app / 'chrome-shim.js')
 (app / 'icons').mkdir(exist_ok=True)

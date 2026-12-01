@@ -19,6 +19,8 @@ async def exercise(page, label):
     page.on('pageerror', lambda e: errs.append(str(e)))
     await page.route('https://api.open-meteo.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'current': {'temperature_2m': -3, 'apparent_temperature': -7, 'weather_code': 2, 'is_day': 1}})))
+    await page.route('https://geocoding-api.open-meteo.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
+        headers={'access-control-allow-origin': '*'}, body=json.dumps({'results': [{'name': 'Київ', 'admin1': 'Київ', 'country': 'Україна', 'latitude': 50.45, 'longitude': 30.52}]})))
     await page.reload(); await asyncio.sleep(1.2)
     bm = [{'id': f't{i}', 'name': '', 'url': u, 'icon': 'site', 'bg': 'auto'} for i, u in enumerate(SITES)]
     await page.evaluate("""async (bm) => { await TabixStore.saveBookmarks(bm); await TabixStore.saveSettings({ weather: true }); }""", bm)
@@ -39,6 +41,8 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES) + 1, 'плитку додано з галереї')
     await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#settings').open"), 'налаштування відкриваються')
+    await page.fill('#s-city', 'Киї'); await asyncio.sleep(.8); await page.keyboard.press('Enter'); await asyncio.sleep(.5)
+    check(await page.evaluate("document.querySelector('#w-city').textContent") == 'Київ', 'пошук міста для погоди')
     await page.keyboard.press('Escape')
     check(not errs, 'без помилок JS' + ('' if not errs else ': ' + errs[0]))
 
