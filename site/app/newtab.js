@@ -743,7 +743,6 @@ appBtn.addEventListener('click', () => setMenu(!appMenu.classList.contains('open
 appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
 const menuAction = (fn) => () => { setMenu(false); fn(); };
-$('#m-add').addEventListener('click', menuAction(() => openEditor(null)));
 $('#m-edit').addEventListener('click', menuAction(() => setEditing(true)));
 $('#m-settings').addEventListener('click', menuAction(() => { syncSettingsUi(); settingsDlg.showModal(); }));
 
