@@ -107,14 +107,14 @@ const TabixCloud = (() => {
     const localById = new Map(local.map((b) => [b.id, b]));
     const list = [];
     for (const m of remote.bookmarks || []) {
-      const b = { ...m, image: null };
+      const b = { ...m, url: normalizeUrl(m.url) || '#', image: null };
       const want = (remote.imgSigs || {})[m.id];
       if (want) {
         const have = localById.get(m.id);
         if (have && have.image && sig(have.image) === want) b.image = have.image;
         else {
           const d = await FB.getDoc(imgDoc(m.id));
-          if (d.exists()) b.image = d.data().data;
+          if (d.exists() && isDataImage(d.data().data)) b.image = d.data().data;
         }
       }
       list.push(b);
@@ -123,7 +123,7 @@ const TabixCloud = (() => {
       const ws = (await chrome.storage.local.get('wallSync')).wallSync || {};
       if (ws.cloudSig !== remote.wallSig) {
         const d = await FB.getDoc(imgDoc('wallpaper'));
-        if (d.exists()) {
+        if (d.exists() && isDataImage(d.data().data)) {
           await TabixStore.saveWallpaper(d.data().data);
           await chrome.storage.local.set({ wallSync: { localSig: sig(d.data().data), cloudSig: remote.wallSig } });
         }

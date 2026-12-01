@@ -66,7 +66,7 @@ function render() {
 
     const a = document.createElement('a');
     a.className = 'tile';
-    a.href = b.url;
+    a.href = /^https?:\/\//i.test(b.url) ? b.url : '#';
     a.draggable = false;
     a.title = b.name ? `${b.name} — ${hostOf(b.url)}` : b.url;
 
@@ -323,7 +323,7 @@ function applySettings() {
   $('#controls').dataset.corner = settings.corner;
   // фон
   const w = settings.wallpaper;
-  const has = w !== 'none' && (w !== 'custom' || !!customWallpaper);
+  const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper));
   document.body.classList.toggle('has-wall', has);
   const img = $('#wall-img');
   if (has) {
@@ -441,13 +441,13 @@ $('#import-file').addEventListener('change', async (e) => {
       .map((b) => ({
         id: String(b.id || uid()), name: String(b.name || ''), url: normalizeUrl(b.url),
         icon: ['custom', 'site-only'].includes(b.icon) ? b.icon : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
-        image: typeof b.image === 'string' && b.image.startsWith('data:image/') ? b.image : null,
+        image: isDataImage(b.image) ? b.image : null,
         auto: typeof b.auto === 'string' ? b.auto : null,
         touch: typeof b.touch === 'string' && /^https?:/.test(b.touch) ? b.touch : null
       }))
       .filter((b) => b.url);
     settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
-    customWallpaper = typeof data.wallpaper === 'string' && data.wallpaper.startsWith('data:image/') ? data.wallpaper : null;
+    customWallpaper = isDataImage(data.wallpaper) ? data.wallpaper : null;
     await TabixStore.saveBookmarks(bookmarks);
     await TabixStore.saveSettings(settings);
     if (customWallpaper) await TabixStore.saveWallpaper(customWallpaper);

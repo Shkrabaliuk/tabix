@@ -66,6 +66,9 @@ async function addFromTab(tab) {
 }
 
 async function addBookmark({ url, name, touch }, tabId) {
+  url = normalizeUrl(url);
+  if (!url) { flash(tabId, '✕', '#8e8e93', 'Таку адресу не можна додати'); return; }
+  if (touch && !/^https?:\/\//i.test(touch)) touch = null;
   const list = (await TabixStore.loadBookmarks()) || [];
   if (list.some((b) => sameUrl(b.url, url))) { flash(tabId, '•', '#ff9f0a', 'Вже є в Tabix'); return; }
   list.push({ id: TabixStore.newId(), name: name || hostOf(url), url, icon: 'site', bg: 'auto', image: null, auto: null, touch: touch || null });

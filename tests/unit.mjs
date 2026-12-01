@@ -34,6 +34,17 @@ test('hostOf і normalizeUrl', () => {
   assert.equal(run(c, "normalizeUrl('olx.ua')"), 'https://olx.ua/');
   assert.equal(run(c, "normalizeUrl('  ')"), '');
   assert.equal(run(c, "normalizeUrl('http://localhost:3000')"), 'http://localhost:3000/');
+  assert.equal(run(c, "normalizeUrl('javascript:alert(1)')"), '', 'javascript: заборонено');
+  assert.equal(run(c, "normalizeUrl('data:text/html,<b>x</b>')"), '', 'data: заборонено');
+  assert.equal(run(c, "normalizeUrl('file:///etc/passwd')"), '', 'file: заборонено');
+});
+
+test('isDataImage пропускає лише base64-картинки', () => {
+  const c = context();
+  assert.equal(run(c, "isDataImage('data:image/webp;base64,QUJD')"), true);
+  assert.equal(run(c, "isDataImage('data:image/png,\")};body{x')"), false);
+  assert.equal(run(c, "isDataImage('data:text/html;base64,QUJD')"), false);
+  assert.equal(run(c, "isDataImage(null)"), false);
 });
 
 test('каталог заготовок: унікальні id і домени, валідні кольори', () => {
