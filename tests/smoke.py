@@ -36,6 +36,8 @@ async def exercise(page, label):
     })()"""), 'знак заготовки з окремого SVG-файлу')
     check(await page.evaluate("getComputedStyle(document.querySelector('#grid')).getPropertyValue('--cols').trim()") == '5', 'старі 6 колонок стали 5')
     check('−3°' in await page.evaluate("document.querySelector('#w-temp').textContent"), 'плашка погоди')
+    check(await page.evaluate("""(() => { const c = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + r.height / 2; };
+      const p = c('#weather'); return ['#w-icon', '#w-temp', '#w-city'].every((s) => Math.abs(c(s) - p) < 1); })()"""), 'погода: значок, температура й місто по центру плашки')
     check(await page.evaluate("!window.TabixFirebase"), 'Firebase не вантажиться без входу')
     await page.click('#app-btn'); await asyncio.sleep(.2)
     check(await page.evaluate("document.querySelector('#appmenu').classList.contains('open')"), 'меню Tabix відкривається')
