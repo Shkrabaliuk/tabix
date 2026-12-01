@@ -56,7 +56,7 @@ body.has-wall #wall { display: block; }
 /* ---------- Сторінка ---------- */
 .page {
   position: relative; z-index: 1; flex: 1 0 auto; width: 100%;
-  max-width: 1240px; margin: 0 auto;
+  max-width: max(720px, calc(var(--w, 60) * 1vw)); margin: 0 auto;
   padding: 88px 32px 64px;
   display: flex; flex-direction: column; gap: 48px;
 }
@@ -77,9 +77,11 @@ body.no-search #search { display: none; }
 #grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: 32px; row-gap: 36px;
+  column-gap: var(--cgap, 32px); row-gap: var(--rgap, 36px);
 }
-@media (max-width: 1000px) { #grid { --cols: 3 !important; column-gap: 24px; } }
+body[data-gap="compact"] #grid { --cgap: 18px; --rgap: 22px; }
+body[data-gap="wide"] #grid { --cgap: 48px; --rgap: 52px; }
+@media (max-width: 1000px) { #grid { --cols: 3 !important; } }
 @media (max-width: 720px)  { #grid { --cols: 2 !important; } .page { padding-top: 56px; } }
 
 .cell { position: relative; }
@@ -197,6 +199,8 @@ h3 { margin: 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); text
 .two { display: flex; flex-direction: column; gap: 2px; }
 .two small, .muted { font-size: 13px; color: var(--muted); }
 input[type="range"] { width: 220px; accent-color: var(--accent); }
+.range { display: flex; align-items: center; gap: 10px; }
+.range output { width: 40px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .field > span { width: 70px; flex: none; color: var(--muted); }
 .field input { flex: 1; border: 0; outline: none; background: transparent; font: inherit; color: var(--text); min-width: 0; }
 

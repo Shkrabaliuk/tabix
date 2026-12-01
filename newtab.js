@@ -5,28 +5,12 @@
    Created by Shkrabaliuk with ❤ to Ukraine
    ========================================================= */
 
-/* ---------- Сховище (chrome.storage.local, а поза розширенням — localStorage) ---------- */
-const HAS_CHROME = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local;
-const store = {
-  async get(keys) {
-    if (HAS_CHROME) return chrome.storage.local.get(keys);
-    const out = {};
-    for (const k of keys) {
-      const v = localStorage.getItem('sp:' + k);
-      if (v !== null) out[k] = JSON.parse(v);
-    }
-    return out;
-  },
-  async set(obj) {
-    if (HAS_CHROME) return chrome.storage.local.set(obj);
-    for (const [k, v] of Object.entries(obj)) localStorage.setItem('sp:' + k, JSON.stringify(v));
-  }
-};
+const HAS_CHROME = HAS_CHROME_STORAGE; // див. storage.js
 
 /* ---------- Значення за замовчуванням ---------- */
 const DEFAULT_SETTINGS = {
   wallpaper: 'none', blur: 0, dim: 20,
-  columns: 4, labels: true,
+  columns: 4, labels: true, width: 60, gap: 'normal',
   theme: 'auto', search: true, corner: 'br'
 };
 const DEFAULT_BOOKMARKS = [
@@ -71,8 +55,10 @@ function normalizeUrl(u) {
   if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
   try { return new URL(u).href; } catch { return ''; }
 }
-const saveBookmarks = () => store.set({ bookmarks });
-const saveSettings = () => store.set({ settings });
+function syncError() { toast('Не вдалося синхронізувати — забагато даних або часто зберігаєте'); }
+const saveBookmarks = () => TabixStore.saveBookmarks(bookmarks).catch(syncError);
+let settingsTimer = null;
+const saveSettings = () => { clearTimeout(settingsTimer); settingsTimer = setTimeout(() => TabixStore.saveSettings(settings).catch(syncError), 400); };
 
 /* =========================================================
    Іконки: з сайту (з підбором кольору фону) або власне зображення
@@ -129,8 +115,8 @@ function dominantColor(img) {
   s = Math.max(s, .45); l = Math.min(Math.max(l, .34), .5);
   return hslToHex(h, s, l);
 }
-async function extractColor(url) {
-  const tries = [[siteIconUrl(url), true], [chromeIconUrl(url, 32), false]];
+async function extractColor(url, touch) {
+  const tries = [[touch, true], [siteIconUrl(url), true], [chromeIconUrl(url, 32), false]];
   for (const [src, cors] of tries) {
     if (!src) continue;
     try {
@@ -192,25 +178,23 @@ function renderIcon(el, b, onColor) {
   const img = document.createElement('img');
   img.alt = '';
   img.decoding = 'async';
+  // Черга джерел: іконка з самого сайту → Google → кеш Chrome → літера
+  const sources = [b.touch, siteIconUrl(b.url), chromeIconUrl(b.url, 64)].filter(Boolean);
   let stage = 0;
-  const next = () => {
-    const alt = stage === 0 ? chromeIconUrl(b.url, 64) : null;
-    stage++;
-    if (alt) img.src = alt; else showLetter();
-  };
-  // Google віддає крихітну іконку, коли гарної немає — тоді пробуємо кеш Chrome
+  const next = () => { stage++; if (stage < sources.length) img.src = sources[stage]; else showLetter(); };
   img.onload = async () => {
-    if (stage === 0) { if (img.naturalWidth < 32) next(); return; }
+    const last = stage === sources.length - 1 && sources[stage].startsWith('chrome-extension:');
+    if (!last) { if (img.naturalWidth < 32) next(); return; }
     await defaultIconReady;
     if (isDefaultIcon(img)) showLetter();
   };
   img.onerror = next;
-  img.src = siteIconUrl(b.url);
+  img.src = sources[0];
   plate.append(img);
   el.append(plate);
 
   if (autoBg && !b.auto && !b._auto && !colorMisses.has(host)) {
-    extractColor(b.url).then((c) => {
+    extractColor(b.url, b.touch).then((c) => {
       if (!c) { colorMisses.add(host); return; }
       if (onColor) onColor(c);
       if (el.isConnected) el.style.background = c;
@@ -333,7 +317,7 @@ let draftIsNew = false;
 function openEditor(id) {
   const src = id ? bookmarks.find((x) => x.id === id) : null;
   draftIsNew = !src;
-  draft = src ? { ...src } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null };
+  draft = src ? { ...src, origUrl: src.url } : { id: uid(), name: '', url: '', icon: 'site', bg: 'auto', image: null, auto: null, touch: null };
   $('#editor-title').textContent = draftIsNew ? 'Нова закладка' : 'Редагувати закладку';
   $('#e-name').value = draft.name;
   $('#e-url').value = draft.url;
@@ -376,6 +360,7 @@ let urlTimer = null;
 $('#e-name').addEventListener('input', (e) => { draft.name = e.target.value; $('#e-preview-name').textContent = draft.name || hostOf(normalizeUrl(draft.url)) || 'Назва'; });
 $('#e-url').addEventListener('input', (e) => {
   draft.url = e.target.value; draft.auto = null; draft._auto = null;
+  if (hostOf(normalizeUrl(draft.url)) !== hostOf(draft.origUrl || '')) draft.touch = null;
   clearTimeout(urlTimer); urlTimer = setTimeout(syncEditor, 400);
 });
 $('#e-src').addEventListener('click', (e) => {
@@ -423,7 +408,8 @@ $('#editor-form').addEventListener('submit', (e) => {
     icon: draft.icon === 'custom' && draft.image ? 'custom' : 'site',
     bg: draft.bg || 'auto',
     image: draft.icon === 'custom' ? draft.image : (draft.image || null),
-    auto: draft.auto || draft._auto || null
+    auto: draft.auto || draft._auto || null,
+    touch: hostOf(url) === hostOf(draft.origUrl || '') ? (draft.touch || null) : null
   };
   const i = bookmarks.findIndex((x) => x.id === out.id);
   if (i >= 0) bookmarks[i] = out; else bookmarks.push(out);
@@ -446,6 +432,8 @@ function applySettings() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   // сітка
   grid.style.setProperty('--cols', settings.columns);
+  document.documentElement.style.setProperty('--w', settings.width);
+  document.body.dataset.gap = settings.gap;
   document.body.classList.toggle('no-labels', !settings.labels);
   document.body.classList.toggle('no-search', !settings.search);
   $('#controls').dataset.corner = settings.corner;
@@ -505,6 +493,9 @@ function syncSettingsUi() {
   $('#s-dim').value = settings.dim;
   buildSeg($('#s-cols'), [[3, '3'], [4, '4'], [5, '5'], [6, '6']], 'columns');
   buildSeg($('#s-theme'), [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']], 'theme');
+  $('#s-width').value = settings.width;
+  $('#s-width-val').textContent = settings.width + '%';
+  buildSeg($('#s-gap'), [['compact', 'Щільно'], ['normal', 'Звичайно'], ['wide', 'Просторо']], 'gap');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
   // кути
@@ -523,6 +514,7 @@ function syncSettingsUi() {
 
 $('#s-blur').addEventListener('input', (e) => { settings.blur = Number(e.target.value); applySettings(); });
 $('#s-dim').addEventListener('input', (e) => { settings.dim = Number(e.target.value); applySettings(); });
+$('#s-width').addEventListener('input', (e) => { settings.width = Number(e.target.value); $('#s-width-val').textContent = settings.width + '%'; applySettings(); saveSettings(); });
 $('#s-blur').addEventListener('change', saveSettings);
 $('#s-dim').addEventListener('change', saveSettings);
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
@@ -534,7 +526,7 @@ $('#wall-file').addEventListener('change', async (e) => {
   if (!f || !f.type.startsWith('image/')) return;
   customWallpaper = await fileToCover(f, 2560, 0, 'image/jpeg');
   settings.wallpaper = 'custom';
-  await store.set({ wallpaper: customWallpaper });
+  await TabixStore.saveWallpaper(customWallpaper);
   saveSettings(); applySettings(); syncSettingsUi();
 });
 
@@ -562,12 +554,15 @@ $('#import-file').addEventListener('change', async (e) => {
         id: String(b.id || uid()), name: String(b.name || ''), url: normalizeUrl(b.url),
         icon: b.icon === 'custom' ? 'custom' : 'site', bg: typeof b.bg === 'string' ? b.bg : 'auto',
         image: typeof b.image === 'string' && b.image.startsWith('data:image/') ? b.image : null,
-        auto: typeof b.auto === 'string' ? b.auto : null
+        auto: typeof b.auto === 'string' ? b.auto : null,
+        touch: typeof b.touch === 'string' && /^https?:/.test(b.touch) ? b.touch : null
       }))
       .filter((b) => b.url);
     settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
     customWallpaper = typeof data.wallpaper === 'string' && data.wallpaper.startsWith('data:image/') ? data.wallpaper : null;
-    await store.set({ bookmarks, settings, wallpaper: customWallpaper });
+    await TabixStore.saveBookmarks(bookmarks);
+    await TabixStore.saveSettings(settings);
+    if (customWallpaper) await TabixStore.saveWallpaper(customWallpaper);
     applySettings(); syncSettingsUi(); render();
     toast(`Імпортовано закладок: ${bookmarks.length}`);
   } catch {
@@ -604,12 +599,33 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Старт ---------- */
+async function loadAll() {
+  const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixStore.loadSettings(), TabixStore.loadWallpaper()]);
+  settings = { ...DEFAULT_SETTINGS, ...(st || {}) };
+  customWallpaper = wall;
+  if (bm) bookmarks = bm;
+  else { bookmarks = DEFAULT_BOOKMARKS; saveBookmarks(); }
+}
+
 (async function init() {
-  const data = await store.get(['bookmarks', 'settings', 'wallpaper']);
-  settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
-  bookmarks = Array.isArray(data.bookmarks) ? data.bookmarks : DEFAULT_BOOKMARKS;
-  customWallpaper = data.wallpaper || null;
-  if (!Array.isArray(data.bookmarks)) saveBookmarks();
+  await TabixStore.migrateFromV1();
+  await loadAll();
   applySettings();
   render();
+
+  // зміни з інших пристроїв або з кнопки «Додати в Tabix»
+  if (HAS_CHROME) {
+    let t = null;
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== 'sync') return;
+      clearTimeout(t);
+      t = setTimeout(async () => {
+        if (editor.open || dragId) return;
+        await loadAll();
+        applySettings();
+        render();
+        if (settingsDlg.open) syncSettingsUi();
+      }, 300);
+    });
+  }
 })();

@@ -54,6 +54,8 @@
         <h3>Сітка</h3>
         <div class="group">
           <div class="row"><span>Плиток у ряд</span><div class="seg" id="s-cols" data-key="columns"></div></div>
+          <label class="row"><span>Ширина сітки</span><span class="range"><input id="s-width" type="range" min="40" max="100" step="5"><output id="s-width-val"></output></span></label>
+          <div class="row"><span>Відступи між плитками</span><div class="seg" id="s-gap" data-key="gap"></div></div>
           <label class="row"><span>Назви під плитками</span><input id="s-labels" type="checkbox" class="switch"></label>
         </div>
       </section>
@@ -132,6 +134,7 @@
 
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Повернути</button></div>
 
+  <script src="storage.js"></script>
   <script src="newtab.js"></script>
 </body>
 </html>
