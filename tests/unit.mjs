@@ -55,7 +55,8 @@ test('каталог заготовок: унікальні id і домени, 
   const seen = new Map();
   for (const p of presets) {
     assert.match(p.color, /^[0-9A-F]{6}$/i, p.id + ': колір');
-    assert.ok(p.svg || p.text, p.id + ': немає знака');
+    assert.ok(p.glyph || p.text, p.id + ': немає знака');
+    if (p.glyph) assert.ok(fs.existsSync(new URL('../' + p.glyph, import.meta.url)), p.id + ': немає файлу ' + p.glyph);
     for (const d of p.domains) {
       assert.ok(!seen.has(d), `домен ${d} у ${seen.get(d)} і ${p.id}`);
       seen.set(d, p.id);

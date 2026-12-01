@@ -8,6 +8,9 @@ app.mkdir(parents=True, exist_ok=True)
 for f in ['newtab.css', 'util.js', 'storage.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
     shutil.copy(root / f, app / f)
 shutil.copy(root / 'web' / 'chrome-shim.js', app / 'chrome-shim.js')
+svg_out = app / 'presets' / 'svg'
+shutil.rmtree(svg_out, ignore_errors=True)
+shutil.copytree(root / 'presets' / 'svg', svg_out)
 (app / 'icons').mkdir(exist_ok=True)
 for f in (root / 'icons').glob('*.png'):
     shutil.copy(f, app / 'icons' / f.name)

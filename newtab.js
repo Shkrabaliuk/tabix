@@ -9,7 +9,7 @@ const HAS_CHROME = HAS_CHROME_STORAGE; // див. storage.js
 
 /* ---------- Значення за замовчуванням ---------- */
 const DEFAULT_SETTINGS = {
-  wallpaper: 'none', blur: 0, dim: 20,
+  wallpaper: 'none', blur: 0, dim: 25,
   columns: 4, labels: true, width: 60, gap: 'normal',
   weather: true, showCity: true, weatherLink: 'yr',
   city: { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 },
@@ -34,6 +34,30 @@ const WALLPAPERS = {
   forest: { name: 'Ліс', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
   custom: { name: 'Своє фото', css: '' }
 };
+/* Правило трьох (docs/adr/0006): кожне налаштування має три вивірені варіанти.
+   Значення лишаються числами, щоб старі збереження й хмара залишались сумісними. */
+const CHOICES = {
+  columns: [[3, '3'], [4, '4'], [5, '5']],
+  width:   [[45, 'Вузька'], [60, 'Звичайна'], [80, 'Широка']],
+  blur:    [[0, 'Немає'], [8, 'Легке'], [24, 'Сильне']],
+  dim:     [[0, 'Немає'], [25, 'Легке'], [50, 'Сильне']],
+  gap:     [['compact', 'Щільно'], ['normal', 'Звичайно'], ['wide', 'Просторо']],
+  theme:   [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']],
+  weatherLink: [['yr', 'Yr'], ['openmeteo', 'Open-Meteo'], ['google', 'Google']]
+};
+// Підтягує будь-яке старе значення до найближчого з трьох варіантів.
+function normalizeSettings(s) {
+  const out = { ...DEFAULT_SETTINGS, ...(s || {}) };
+  for (const [key, opts] of Object.entries(CHOICES)) {
+    const vals = opts.map((o) => o[0]);
+    if (vals.includes(out[key])) continue;
+    if (typeof vals[0] === 'number' && Number.isFinite(Number(out[key]))) {
+      const n = Number(out[key]);
+      out[key] = vals.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
+    } else out[key] = DEFAULT_SETTINGS[key];
+  }
+  return out;
+}
 const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d'];
 const CORNER_NAMES = { tl: 'верхній лівий кут', tr: 'верхній правий кут', bl: 'нижній лівий кут', br: 'нижній правий кут' };
 
@@ -416,17 +440,16 @@ function syncSettingsUi() {
     });
     walls.append(b);
   }
-  $('#s-blur').value = settings.blur;
-  $('#s-dim').value = settings.dim;
-  buildSeg($('#s-cols'), [[3, '3'], [4, '4'], [5, '5'], [6, '6']], 'columns');
-  buildSeg($('#s-theme'), [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']], 'theme');
+  buildSeg($('#s-blur'), CHOICES.blur, 'blur');
+  buildSeg($('#s-dim'), CHOICES.dim, 'dim');
+  buildSeg($('#s-cols'), CHOICES.columns, 'columns');
+  buildSeg($('#s-theme'), CHOICES.theme, 'theme');
   $('#s-weather').checked = settings.weather;
   $('#s-city-name').checked = settings.showCity;
   if (document.activeElement !== $('#s-city')) $('#s-city').value = settings.city ? settings.city.name : '';
-  buildSeg($('#s-wlink'), [['yr', 'Yr'], ['openmeteo', 'Open-Meteo'], ['google', 'Google']], 'weatherLink');
-  $('#s-width').value = settings.width;
-  $('#s-width-val').textContent = settings.width + '%';
-  buildSeg($('#s-gap'), [['compact', 'Щільно'], ['normal', 'Звичайно'], ['wide', 'Просторо']], 'gap');
+  buildSeg($('#s-wlink'), CHOICES.weatherLink, 'weatherLink');
+  buildSeg($('#s-width'), CHOICES.width, 'width');
+  buildSeg($('#s-gap'), CHOICES.gap, 'gap');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
   // кути
@@ -443,11 +466,6 @@ function syncSettingsUi() {
   $('#corner-name').textContent = 'Іконка меню — ' + CORNER_NAMES[settings.corner];
 }
 
-$('#s-blur').addEventListener('input', (e) => { settings.blur = Number(e.target.value); applySettings(); });
-$('#s-dim').addEventListener('input', (e) => { settings.dim = Number(e.target.value); applySettings(); });
-$('#s-width').addEventListener('input', (e) => { settings.width = Number(e.target.value); $('#s-width-val').textContent = settings.width + '%'; applySettings(); saveSettings(); });
-$('#s-blur').addEventListener('change', saveSettings);
-$('#s-dim').addEventListener('change', saveSettings);
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
 $('#s-search').addEventListener('change', (e) => { settings.search = e.target.checked; saveSettings(); applySettings(); });
 
@@ -489,7 +507,7 @@ $('#import-file').addEventListener('change', async (e) => {
         touch: typeof b.touch === 'string' && /^https?:/.test(b.touch) ? b.touch : null
       }))
       .filter((b) => b.url);
-    settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
+    settings = normalizeSettings(data.settings);
     customWallpaper = isDataImage(data.wallpaper) ? data.wallpaper : null;
     await TabixStore.saveBookmarks(bookmarks);
     await TabixStore.saveSettings(settings);
@@ -618,7 +636,7 @@ setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus
 /* ---------- Старт ---------- */
 async function loadAll() {
   const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixStore.loadSettings(), TabixStore.loadWallpaper()]);
-  settings = { ...DEFAULT_SETTINGS, ...(st || {}) };
+  settings = normalizeSettings(st);
   customWallpaper = wall;
   if (bm) bookmarks = bm;
   else { bookmarks = DEFAULT_BOOKMARKS; saveBookmarks(); }

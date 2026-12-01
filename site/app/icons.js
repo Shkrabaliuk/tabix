@@ -8,7 +8,7 @@
                                        onColor(c) — коли підібрано колір фону за іконкою
      presetFor(url)                  — заготовка для адреси або null
      drawPreset(el, preset, bg?)     — малює заготовку (галерея)
-     presets                         — увесь каталог (presets.js)
+     presets                         — увесь каталог (presets.js; знаки — presets/svg/*.svg)
 
    Залежності: util.js (hostOf), storage.js (HAS_CHROME_STORAGE), presets.js.
    ========================================================= */
@@ -131,8 +131,14 @@ function drawPreset(el, p, bg) {
   el.classList.add('preset');
   el.style.background = `linear-gradient(180deg, ${shade(hex, 0.15)}, ${shade(hex, -0.12)})`;
   el.style.color = bg && bg !== 'auto' ? (isLight(hex) ? '#1d1d1f' : '#fff') : p.fg;
-  if (p.svg) el.innerHTML = p.svg; // статичний вміст із presets.js
-  else {
+  if (p.glyph) {
+    // Знак — окремий SVG-файл, накладений маскою: браузер вантажить лише видимі,
+    // а колір береться з color (currentColor), як і раніше.
+    const g = document.createElement('span');
+    g.className = 'glyph';
+    g.style.setProperty('--glyph', `url("${p.glyph}")`);
+    el.append(g);
+  } else {
     const t = document.createElement('span');
     t.className = 'ptext'; t.textContent = p.text;
     t.style.fontSize = Math.min(24, 118 / [...p.text].length) + 'cqw';

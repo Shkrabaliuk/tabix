@@ -1,4 +1,6 @@
 // Генерує presets.js (каталог заготовок плиток) з presets/catalog.json.
+// Знаки лежать окремими файлами presets/svg/<id>.svg: браузер вантажить лише ті,
+// що видно на екрані, а сам presets.js лишається легким (~35 КБ замість ~190 КБ).
 // Запуск: node presets/generate-presets.mjs   (потрібен npm-пакет simple-icons)
 import * as si from 'simple-icons';
 import fs from 'fs';
@@ -21,6 +23,13 @@ const lum = (h) => {
 };
 const cat = JSON.parse(fs.readFileSync(root + 'presets/catalog.json', 'utf8'));
 const out = [];
+const svgDir = root + 'presets/svg/';
+fs.rmSync(svgDir, { recursive: true, force: true });
+fs.mkdirSync(svgDir, { recursive: true });
+const toFile = (id, svg) => {
+  fs.writeFileSync(svgDir + id + '.svg', svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  return 'presets/svg/' + id + '.svg';
+};
 for (const p of cat) {
   const [kind, val] = [p.src.slice(0, p.src.indexOf(':')), p.src.slice(p.src.indexOf(':') + 1)];
   const o = { id: p.id, name: p.name, cat: p.cat, domains: p.domains };
@@ -28,9 +37,9 @@ for (const p of cat) {
     const ic = by[val];
     if (!ic) { console.warn('нема в Simple Icons:', val); continue; }
     o.color = (p.color || ic.hex).toUpperCase();
-    o.svg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${ic.path}"/></svg>`;
+    o.glyph = toFile(p.id, `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${ic.path}"/></svg>`);
   } else if (kind === 'glyph') {
-    o.color = p.color; o.svg = GLYPHS[val];
+    o.color = p.color; o.glyph = toFile(p.id, GLYPHS[val]);
   } else {
     o.color = p.color; o.text = val;
   }

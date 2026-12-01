@@ -23,11 +23,18 @@ async def exercise(page, label):
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'results': [{'name': 'Київ', 'admin1': 'Київ', 'country': 'Україна', 'latitude': 50.45, 'longitude': 30.52}]})))
     await page.reload(); await asyncio.sleep(1.2)
     bm = [{'id': f't{i}', 'name': '', 'url': u, 'icon': 'site', 'bg': 'auto'} for i, u in enumerate(SITES)]
-    await page.evaluate("""async (bm) => { await TabixStore.saveBookmarks(bm); await TabixStore.saveSettings({ weather: true }); }""", bm)
+    await page.evaluate("""async (bm) => { await TabixStore.saveBookmarks(bm); await TabixStore.saveSettings({ weather: true, columns: 6, width: 73, dim: 33 }); }""", bm)
     await page.reload(); await asyncio.sleep(1.5)
     print(label)
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES), 'плитки намальовано')
     check(await page.evaluate("document.querySelectorAll('.icon.preset').length") == 3, 'заготовки для 3 відомих сайтів')
+    check(await page.evaluate("""(async () => {
+      const g = document.querySelector('.icon.preset .glyph'); if (!g) return false;
+      const u = g.style.getPropertyValue('--glyph').match(/url\\("(.+)"\\)/)[1];
+      const r = await fetch(u); const t = await r.text();
+      return r.ok && t.includes('<svg') && getComputedStyle(g).maskImage !== 'none' && g.getBoundingClientRect().width > 10;
+    })()"""), 'знак заготовки з окремого SVG-файлу')
+    check(await page.evaluate("getComputedStyle(document.querySelector('#grid')).getPropertyValue('--cols').trim()") == '5', 'старі 6 колонок стали 5')
     check('−3°' in await page.evaluate("document.querySelector('#w-temp').textContent"), 'плашка погоди')
     check(await page.evaluate("!window.TabixFirebase"), 'Firebase не вантажиться без входу')
     await page.click('#app-btn'); await asyncio.sleep(.2)
@@ -77,6 +84,8 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES) + 1, 'плитку додано з галереї')
     await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#settings').open"), 'налаштування відкриваються')
+    check(await page.evaluate("[...document.querySelectorAll('#settings .seg')].every((x) => x.children.length === 3)"), 'правило трьох: кожен вибір має 3 варіанти')
+    check(await page.evaluate("document.querySelector('#s-width .on').textContent") == 'Широка', 'стара ширина 73 стала «Широка»')
     await asyncio.sleep(.8)
     check(await page.evaluate("!!window.TabixFirebase"), 'Firebase підвантажується при відкритті налаштувань')
     await page.fill('#s-city', 'Киї'); await asyncio.sleep(.8); await page.keyboard.press('Enter'); await asyncio.sleep(.5)
