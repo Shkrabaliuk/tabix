@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Збирає веб-версію Tabix у site/app/ з файлів розширення.
+Запуск: python3 scripts/build-site.py"""
+import pathlib, re, shutil
+root = pathlib.Path(__file__).resolve().parent.parent
+app = root / 'site' / 'app'
+app.mkdir(parents=True, exist_ok=True)
+for f in ['newtab.css', 'storage.js', 'cloud.js', 'newtab.js']:
+    shutil.copy(root / f, app / f)
+shutil.copy(root / 'web' / 'chrome-shim.js', app / 'chrome-shim.js')
+(app / 'icons').mkdir(exist_ok=True)
+for f in (root / 'icons').glob('*.png'):
+    shutil.copy(f, app / 'icons' / f.name)
+html = (root / 'newtab.html').read_text()
+html = html.replace('<title>Нова вкладка</title>',
+    '<title>Tabix</title>\n  <link rel="icon" href="icons/icon32.png">\n  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#f5f5f7">')
+html = html.replace('<script src="vendor/firebase.js"></script>',
+    '<script src="chrome-shim.js"></script>\n  <script src="firebase.js"></script>')
+(app / 'index.html').write_text(html)
+(app / 'manifest.webmanifest').write_text('''{
+  "name": "Tabix",
+  "short_name": "Tabix",
+  "start_url": "/app/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [{ "src": "icons/icon128.png", "sizes": "128x128", "type": "image/png" }]
+}
+''')
+print('site/app зібрано')

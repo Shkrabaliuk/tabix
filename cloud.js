@@ -187,7 +187,17 @@ const TabixCloud = (() => {
       });
     },
     onStatus(fn) { listeners.add(fn); fn(status); },
-    signIn() { chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}` }); },
+    signIn() {
+      if (window.TABIX_WEB) {
+        const p = new FB.GoogleAuthProvider();
+        p.setCustomParameters({ prompt: 'select_account' });
+        FB.signInWithPopup(auth, p).catch((e) => {
+          if (e.code !== 'auth/popup-closed-by-user') setStatus({ state: 'error', error: 'Не вдалося увійти: ' + (e.code || e.message) });
+        });
+        return;
+      }
+      chrome.tabs.create({ url: `${TABIX_SITE}/auth?ext=${chrome.runtime.id}` });
+    },
     async signOut() {
       await FB.signOut(auth);
       await chrome.storage.local.remove('cloudUid');
