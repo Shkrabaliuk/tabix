@@ -84,7 +84,7 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES) + 1, 'плитку додано з галереї')
     await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#settings').open"), 'налаштування відкриваються')
-    check(await page.evaluate("[...document.querySelectorAll('#settings .seg')].every((x) => x.children.length === 3)"), 'правило трьох: кожен вибір має 3 варіанти')
+    check(await page.evaluate("[...document.querySelectorAll('#settings .seg')].every((x) => x.children.length >= 2 && x.children.length <= 3)"), 'правило трьох: кожен вибір має 2–3 варіанти')
     check(await page.evaluate("document.querySelector('#s-width .on').textContent") == 'Широка', 'стара ширина 73 стала «Широка»')
     await asyncio.sleep(.8)
     check(await page.evaluate("!!window.TabixFirebase"), 'Firebase підвантажується при відкритті налаштувань')

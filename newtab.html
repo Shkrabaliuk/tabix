@@ -36,6 +36,10 @@
         <img src="icons/icon32.png" alt="Меню Tabix" width="28" height="28">
       </button>
       <div class="menu" id="app-menu" role="menu">
+        <button type="button" role="menuitem" id="m-add" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Додати плитку
+        </button>
         <button type="button" role="menuitem" id="m-edit">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
           Редагувати плитки
@@ -95,6 +99,7 @@
           <div class="row"><span>Ширина сітки</span><div class="seg" id="s-width" data-key="width"></div></div>
           <div class="row"><span>Відступи між плитками</span><div class="seg" id="s-gap" data-key="gap"></div></div>
           <label class="row"><span>Назви під плитками</span><input id="s-labels" type="checkbox" class="switch"></label>
+          <div class="row"><span>Кнопка «Додати плитку»</span><div class="seg" id="s-addat" data-key="addAt"></div></div>
         </div>
       </section>
 

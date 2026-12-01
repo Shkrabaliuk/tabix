@@ -13,7 +13,7 @@ const DEFAULT_SETTINGS = {
   columns: 4, labels: true, width: 60, gap: 'normal',
   weather: true, showCity: true, weatherLink: 'yr',
   city: { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 },
-  theme: 'auto', search: true, corner: 'br'
+  theme: 'auto', search: true, corner: 'br', addAt: 'grid'
 };
 const DEFAULT_BOOKMARKS = [
   ['Gmail', 'https://mail.google.com'],
@@ -43,7 +43,8 @@ const CHOICES = {
   dim:     [[0, 'Немає'], [25, 'Легке'], [50, 'Сильне']],
   gap:     [['compact', 'Щільно'], ['normal', 'Звичайно'], ['wide', 'Просторо']],
   theme:   [['auto', 'Авто'], ['light', 'Світла'], ['dark', 'Темна']],
-  weatherLink: [['yr', 'Yr'], ['openmeteo', 'Open-Meteo'], ['google', 'Google']]
+  weatherLink: [['yr', 'Yr'], ['openmeteo', 'Open-Meteo'], ['google', 'Google']],
+  addAt:   [['grid', 'В кінці сітки'], ['menu', 'У меню Tabix']] // дві природні позиції — виняток з правила трьох
 };
 // Підтягує будь-яке старе значення до найближчого з трьох варіантів.
 function normalizeSettings(s) {
@@ -125,7 +126,8 @@ function render() {
   add.setAttribute('aria-label', 'Додати плитку');
   add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   add.addEventListener('click', () => openEditor(null));
-  grid.append(add);
+  if (settings.addAt === 'grid' || !bookmarks.length) grid.append(add); // порожня сітка завжди має «+»
+  $('#m-add').hidden = settings.addAt !== 'menu';
 }
 
 /* ---------- Перетягування плиток: мишка, палець, клавіатура ---------- */
@@ -411,6 +413,7 @@ function buildSeg(el, options, key) {
     b.addEventListener('click', () => {
       settings[key] = typeof DEFAULT_SETTINGS[key] === 'number' ? Number(v) : v;
       saveSettings(); applySettings(); syncSettingsUi();
+      if (key === 'addAt') render();
     });
     el.append(b);
   }
@@ -450,6 +453,7 @@ function syncSettingsUi() {
   buildSeg($('#s-wlink'), CHOICES.weatherLink, 'weatherLink');
   buildSeg($('#s-width'), CHOICES.width, 'width');
   buildSeg($('#s-gap'), CHOICES.gap, 'gap');
+  buildSeg($('#s-addat'), CHOICES.addAt, 'addAt');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
   // кути
@@ -555,14 +559,15 @@ function setMenu(open) {
   appMenu.classList.toggle('open', open);
   appBtn.setAttribute('aria-expanded', open);
 }
-appMenu.addEventListener('mouseenter', () => setMenu(true));
-appMenu.addEventListener('mouseleave', () => { menuCloseTimer = setTimeout(() => setMenu(false), 180); });
+// наведення — лише для миші; на дотик меню відкривається й закривається натисканням
+appMenu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setMenu(true); });
+appMenu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') menuCloseTimer = setTimeout(() => setMenu(false), 180); });
 // клік одразу після наведення не має закривати щойно відкрите меню
 appBtn.addEventListener('click', (e) => {
   setMenu(!appMenu.classList.contains('open') || Date.now() - menuOpenedAt < 600);
   if (e.detail === 0 && appMenu.classList.contains('open')) menuItems()[0].focus(); // відкрито з клавіатури
 });
-const menuItems = () => [...appMenu.querySelectorAll('[role="menuitem"]')];
+const menuItems = () => [...appMenu.querySelectorAll('[role="menuitem"]:not([hidden])')];
 appBtn.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setMenu(true); const it = menuItems(); (e.key === 'ArrowUp' ? it[it.length - 1] : it[0]).focus(); }
 });
@@ -576,6 +581,7 @@ appMenu.querySelector('.menu').addEventListener('keydown', (e) => {
 appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
 const menuAction = (fn) => () => { setMenu(false); fn(); };
+$('#m-add').addEventListener('click', menuAction(() => openEditor(null)));
 $('#m-edit').addEventListener('click', menuAction(() => setEditing(true)));
 $('#m-settings').addEventListener('click', menuAction(() => { TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); }));
 
