@@ -86,6 +86,11 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES) + 1, 'плитку додано з галереї')
     await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#settings').open"), 'налаштування відкриваються')
+    gaps = []
+    for g in ['compact', 'normal', 'wide']:
+        await page.click(f'#s-gap button[data-v="{g}"]'); await asyncio.sleep(.2)
+        gaps.append(await page.evaluate("parseFloat(getComputedStyle(document.querySelector('#grid')).columnGap)"))
+    check(gaps[0] < gaps[1] < gaps[2] and abs(gaps[0] / gaps[1] - .6) < .02 and abs(gaps[2] / gaps[1] - 1.5) < .02, f'відступи між плитками: 0.6 · 1 · 1.5 ({gaps})')
     check(await page.evaluate("[...document.querySelectorAll('#settings .seg')].every((x) => x.children.length >= 2 && x.children.length <= 3)"), 'правило трьох: кожен вибір має 2–3 варіанти')
     check(await page.evaluate("document.querySelector('#s-width .on').textContent") == 'Широка', 'стара ширина 73 стала «Широка»')
     await page.click('#s-lang button[data-v="en"]'); await asyncio.sleep(.6)

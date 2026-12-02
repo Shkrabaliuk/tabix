@@ -204,3 +204,5 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
   html { scroll-behavior: auto; }
   .btn, .nav { transition: none; }
 }
+
+.heart { color: #e5484d; display: inline-flex; vertical-align: -2px; }

@@ -24,8 +24,8 @@
   --pad-top: clamp(20px, 7vh, 88px);            /* відступ згори */
   --stack:   clamp(20px, 2vw + 12px, 48px);     /* між рядком пошуку і сіткою */
   --bar-h:   clamp(44px, 1.2vw + 34px, 64px);    /* висота пошуку й погоди */
-  --gap-k:   1;                                 /* множник відступів: 0.6 · 1 · 1.5 */
-  --gap:     calc(var(--gap-k) * clamp(10px, 2.4vw, 32px));
+  --gap-k:   1;                                 /* множник відступів: 0.6 · 1 · 1.5 (body[data-gap]) */
+  --gap-base: clamp(10px, 2.4vw, 32px);          /* відступ «Звичайно» */
   --tile-min: 92px;                             /* вужче плитка не стає — тоді менше колонок */
   --label:   clamp(12px, .35vw + 10px, 19px);
 }
@@ -89,6 +89,12 @@ body.no-search.no-weather .topbar { display: none; }
 .pill[hidden] { display: none; }
 .w-icon { width: calc(var(--bar-h) * .5); height: calc(var(--bar-h) * .5); flex: none; display: flex; margin-right: calc(var(--bar-h) * .16); }
 .w-icon svg { width: 100%; height: 100%; }
+.w-icon { color: var(--muted); }
+.w-icon[data-kind="clear"], .w-icon[data-kind="partly"] { color: #f5a524; }
+.w-icon[data-kind="drizzle"], .w-icon[data-kind="rain"], .w-icon[data-kind="thunder"] { color: #3b8cff; }
+.w-icon[data-kind="snow"], .w-icon[data-kind="sleet"] { color: #6fb8ff; }
+.mi { display: inline-flex; line-height: 0; }
+.mi.heart { color: #e5484d; vertical-align: -2px; }
 .w-temp, .w-city { line-height: 1; text-box: trim-both cap alphabetic; } /* центр по висоті великих літер, а не по рядку */
 .w-temp { font-size: calc(var(--bar-h) * .34); font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .w-city { margin-left: calc(var(--bar-h) * .12); font-size: calc(var(--bar-h) * .27); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -104,6 +110,9 @@ body.no-weather .pill { display: none; }
 /* Колонок рівно стільки, скільки вибрано, але плитка не вужча за --tile-min:
    на вузькому екрані колонок автоматично меншає, без жодних точок перелому. */
 #grid {
+  /* Відступ рахується тут, а не в :root: інакше множник з body[data-gap] не підхопився б
+     (змінна в :root обчислюється один раз і далі успадковується вже готовим числом). */
+  --gap: calc(var(--gap-k) * var(--gap-base));
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(var(--tile-min), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols)), 1fr));
   column-gap: var(--gap); row-gap: calc(var(--gap) * 1.15);
@@ -203,7 +212,9 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
   width: 44px; height: 44px; border: 0; border-radius: 22px; padding: 0; background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; transition: background .15s, transform .2s;
 }
-.app-btn img { width: 28px; height: 28px; border-radius: 7px; }
+.app-btn { background: var(--glass); color: var(--text); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+.app-btn .mi svg { display: block; transition: transform .35s ease; }
+.appmenu.open .app-btn .mi svg { transform: rotate(60deg); }
 .app-btn:hover, .appmenu.open .app-btn { background: var(--fill); }
 .menu {
   position: absolute; z-index: 6; min-width: 220px; padding: 6px; border-radius: 16px;

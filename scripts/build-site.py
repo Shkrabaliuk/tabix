@@ -8,7 +8,7 @@ import pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
 app = root / 'site' / 'app'
 app.mkdir(parents=True, exist_ok=True)
-for f in ['newtab.css', 'platform.js', 'i18n.js', 'util.js', 'storage.js', 'settings.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
+for f in ['newtab.css', 'platform.js', 'material.js', 'i18n.js', 'util.js', 'storage.js', 'settings.js', 'icons.js', 'weather.js', 'cloud.js', 'newtab.js', 'presets.js']:
     shutil.copy(root / f, app / f)
 svg_out = app / 'presets' / 'svg'
 shutil.rmtree(svg_out, ignore_errors=True)
@@ -46,6 +46,9 @@ print('site/app зібрано')
 # {{include ім'я}} — вставити site-src/<ім'я>.html; {{t.ключ}} — рядок зі словника мови;
 # {{lang}}, {{base}}, {{version}} та інші — змінні сторінки. Значення словників — довірений HTML.
 SRC = root / 'site-src'
+_mat = _json.loads(re.search(r'const P = (\{.*?\});', (root / 'material.js').read_text(), re.S).group(1))
+MATERIAL_SVG = lambda name, size: (f'<svg width="{size}" height="{size}" viewBox="0 -960 960 960" fill="currentColor" '
+                                   f'aria-hidden="true"><path d="{_mat[name]}"/></svg>')
 LANGS = {'uk': '', 'en': '/en'}  # мова → префікс адреси
 
 def render(name, lang, page):
@@ -59,6 +62,8 @@ def render(name, lang, page):
         html = re.sub(r'\{\{include ([\w.]+)\}\}', lambda m: (SRC / (m.group(1) + '.html')).read_text().rstrip('\n'), html)
         html = html.replace('{{page}}', page).replace('{{lang}}', lang)
     html = re.sub(r'\{\{t\.(\w+)\}\}', lambda m: t[m.group(1)], html)
+    # {{mi:назва:розмір}} — значок Google Material Symbols з material.js, вбудований у сторінку
+    html = re.sub(r'\{\{mi:([\w-]+):(\d+)\}\}', lambda m: MATERIAL_SVG(m.group(1), m.group(2)), html)
     html = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vars_[m.group(1)]), html)
     left = re.findall(r'\{\{[^}]*\}\}', html)
     assert not left, f'{name}/{lang}: не підставлено {left}'

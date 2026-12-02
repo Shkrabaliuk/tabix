@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="app.title">Нова вкладка</title>
-  <link rel="stylesheet" href="newtab.css?v=0.7.6">
+  <link rel="stylesheet" href="newtab.css?v=0.7.7">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -17,7 +17,7 @@
       <span id="w-city" class="w-city"></span>
     </a>
     <form id="search" role="search" autocomplete="off">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="mi" data-mi="search" data-size="20"></span>
       <input id="q" type="search" placeholder="Шукати в інтернеті" aria-label="Шукати в інтернеті" data-i18n-attr="placeholder:search.placeholder; aria-label:search.placeholder">
     </form>
     </div>
@@ -27,25 +27,25 @@
     <p id="edit-hint" hidden data-i18n="edit.hint">Перетягуйте плитки або переставляйте стрілками, щоб змінити порядок · натисніть на плитку, щоб змінити назву, адресу чи значок</p>
   </div>
 
-  <footer class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine</footer>
+  <footer class="sign">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with <span class="mi heart" data-mi="heart" data-size="14" role="img" aria-label="love"></span> to Ukraine</footer>
 
   <nav id="controls" aria-label="Меню Tabix" data-i18n-attr="aria-label:menu.label">
     <button type="button" id="btn-done" class="ctl done" hidden data-i18n="edit.done">Готово</button>
     <div class="appmenu" id="appmenu">
       <button type="button" id="app-btn" class="app-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="app-menu" title="Tabix">
-        <img src="icons/icon32.png" alt="Меню Tabix" data-i18n-attr="alt:menu.label" width="28" height="28">
+        <span class="mi" data-mi="menu" data-size="24"></span>
       </button>
       <div class="menu" id="app-menu" role="menu">
         <button type="button" role="menuitem" id="m-add" hidden>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="mi" data-mi="add" data-size="20"></span>
           <span data-i18n="menu.add">Додати плитку</span>
         </button>
         <button type="button" role="menuitem" id="m-edit">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+          <span class="mi" data-mi="edit" data-size="20"></span>
           <span data-i18n="menu.edit">Редагувати плитки</span>
         </button>
         <button type="button" role="menuitem" id="m-settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="mi" data-mi="settings" data-size="20"></span>
           <span data-i18n="menu.settings">Налаштування</span>
         </button>
       </div>
@@ -57,7 +57,7 @@
     <form method="dialog" class="sheet">
       <header class="sheet-head">
         <h2 id="settings-title" data-i18n="settings.title">Налаштування</h2>
-        <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
       </header>
 
       <section>
@@ -123,13 +123,13 @@
           </div>
           <div class="row tall"><span class="two"><span data-i18n="settings.support">Підтримати автора</span><small data-i18n="settings.supportNote">Зірка на GitHub, відгук або посилання друзям — найкраща підтримка</small></span>
             <span class="btns">
-              <a class="soft btn-link" href="https://github.com/Shkrabaliuk/tabix" target="_blank" rel="noopener">★ GitHub</a>
+              <a class="soft btn-link" href="https://github.com/Shkrabaliuk/tabix" target="_blank" rel="noopener"><span class="mi" data-mi="star" data-size="16"></span> GitHub</a>
               <button type="button" class="soft" id="b-share" data-i18n="settings.share">Поділитися</button>
             </span>
           </div>
           <label class="row"><span data-i18n="settings.signature">Підпис автора внизу сторінки</span><input id="s-sign" type="checkbox" class="switch"></label>
         </div>
-        <p class="credit">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with ❤ to Ukraine · <a href="https://github.com/Shkrabaliuk/tabix/issues" target="_blank" rel="noopener" data-i18n="settings.feedback">Написати відгук</a></p>
+        <p class="credit">Created by <a href="https://github.com/Shkrabaliuk" target="_blank" rel="noopener">Shkrabaliuk</a> with <span class="mi heart" data-mi="heart" data-size="14" role="img" aria-label="love"></span> to Ukraine · <a href="https://github.com/Shkrabaliuk/tabix/issues" target="_blank" rel="noopener" data-i18n="settings.feedback">Написати відгук</a></p>
       </section>
     </form>
   </dialog>
@@ -139,7 +139,7 @@
     <form class="sheet" id="editor-form">
       <header class="sheet-head">
         <h2 id="editor-title">Редагувати плитку</h2>
-        <button type="button" class="x" id="e-close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="x" id="e-close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
       </header>
 
       <div id="e-gallery" hidden>
@@ -170,7 +170,7 @@
         </div>
         <div id="e-custom" hidden>
           <label class="drop" id="e-drop">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+            <span class="mi" data-mi="upload" data-size="28"></span>
             <b data-i18n="editor.drop">Перетягніть зображення або натисніть, щоб вибрати</b>
             <small data-i18n="editor.dropHint">PNG, JPG, SVG, WebP · найкраще 1000×600 (5:3)</small>
             <input id="e-file" type="file" accept="image/*" hidden>
@@ -191,15 +191,16 @@
   <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo" data-i18n="common.undo">Повернути</button></div>
 
-  <script src="platform.js?v=0.7.6"></script>
-  <script src="i18n.js?v=0.7.6"></script>
-  <script src="util.js?v=0.7.6"></script>
-  <script src="presets.js?v=0.7.6"></script>
-  <script src="storage.js?v=0.7.6"></script>
-  <script src="settings.js?v=0.7.6"></script>
-  <script src="icons.js?v=0.7.6"></script>
-  <script src="weather.js?v=0.7.6"></script>
-  <script src="cloud.js?v=0.7.6" data-firebase="firebase.js?v=0.7.6"></script>
-  <script src="newtab.js?v=0.7.6"></script>
+  <script src="platform.js?v=0.7.7"></script>
+  <script src="material.js?v=0.7.7"></script>
+  <script src="i18n.js?v=0.7.7"></script>
+  <script src="util.js?v=0.7.7"></script>
+  <script src="presets.js?v=0.7.7"></script>
+  <script src="storage.js?v=0.7.7"></script>
+  <script src="settings.js?v=0.7.7"></script>
+  <script src="icons.js?v=0.7.7"></script>
+  <script src="weather.js?v=0.7.7"></script>
+  <script src="cloud.js?v=0.7.7" data-firebase="firebase.js?v=0.7.7"></script>
+  <script src="newtab.js?v=0.7.7"></script>
 </body>
 </html>

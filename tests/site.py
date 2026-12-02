@@ -15,5 +15,9 @@ for p in [p for p in root.rglob('*.html') if 'app' not in p.parts]:
     for a in re.findall(r'href="#([^"]+)"', s):
         if f'id="{a}"' not in s: bad.append(f'{p}: немає якоря #{a}')
     if '{{' in s: bad.append(f'{p}: непідставлений шаблон')
+# вебверсія: кожен скрипт і стиль, на які посилається app/index.html, є в збірці
+app = root / 'app' / 'index.html'
+for src in re.findall(r'(?:src|href)="([a-z0-9_./-]+\.(?:js|css))(?:\?[^"]*)?"', app.read_text()):
+    if not (app.parent / src).exists(): bad.append(f'{app}: немає {src}')
 print('\n'.join(bad) or 'сайт: усе гаразд')
 sys.exit(1 if bad else 0)

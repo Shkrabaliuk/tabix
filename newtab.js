@@ -7,6 +7,8 @@
 
 
 const tr = TabixI18n.t; // переклад рядка: tr('ключ', { змінні })
+// Значки в розмітці: <span class="mi" data-mi="назва" data-size="20"> → SVG з material.js
+document.querySelectorAll('[data-mi]').forEach((el) => { el.innerHTML = TabixMaterial.svg(el.dataset.mi, Number(el.dataset.size) || 20); });
 
 // Стартовий набір плиток для нового користувача — під мову інтерфейсу.
 function defaultBookmarks() {
@@ -75,7 +77,7 @@ function render() {
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'del';
     del.setAttribute('aria-label', tr('tile.delete', { name: b.name || hostOf(b.url) }));
-    del.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+    del.innerHTML = TabixMaterial.svg('remove', 16);
     del.addEventListener('click', () => removeBookmark(b.id));
 
     cell.addEventListener('pointerdown', (e) => startDrag(e, cell, b));
@@ -88,7 +90,7 @@ function render() {
   const add = document.createElement('button');
   add.type = 'button'; add.className = 'add';
   add.setAttribute('aria-label', tr('menu.add'));
-  add.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  add.innerHTML = TabixMaterial.svg('add', 40);
   add.addEventListener('click', () => openEditor(null));
   if (settings.addAt === 'grid' || !bookmarks.length) grid.append(add); // порожня сітка завжди має «+»
   $('#m-add').hidden = settings.addAt !== 'menu';
@@ -423,7 +425,7 @@ function syncSettingsUi() {
     if (k === 'none') t.style.background = 'var(--bg)';
     else if (k === 'custom') {
       if (customWallpaper) t.style.background = `center / cover no-repeat url("${customWallpaper}")`;
-      else t.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
+      else t.innerHTML = TabixMaterial.svg('upload', 28);
     } else t.style.background = w.css;
     const n = document.createElement('span');
     n.textContent = tr(k === 'custom' && customWallpaper ? 'wall.customChange' : w.name);
