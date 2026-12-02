@@ -19,7 +19,7 @@
   "lookLight": "Light",
   "lookDark": "Dark",
   "lookSettings": "Settings",
-  "altHero": "Tabix sketch: weather, search and a grid of tiles; the cursor adds a new tile",
+  "altHero": "Tabix new tab: weather, search and tiles of popular sites; the cursor adds a new tile",
   "altEdit": "Edit mode sketch: tiles wiggle, each with a delete button",
   "statPresets": "ready-made tiles for popular sites",
   "statCols": "tiles per row, as many as suit you",
@@ -59,5 +59,18 @@
   "newsDesc": "The main changes in each version of Tabix.",
   "contactTitle": "Write to us — Tabix",
   "contactDesc": "A question, an idea or a problem with Tabix: write, and we’ll reply by email.",
-  "lookWall": "Wallpaper"
+  "lookWall": "Wallpaper",
+  "mDrive": "Google Drive",
+  "mDiia": "Diia",
+  "mNP": "Nova Poshta",
+  "mWiki": "Wikipedia",
+  "mCity": "Kyiv",
+  "mSearch": "Search the web",
+  "mTab": "New Tab",
+  "mDone": "Done",
+  "mS1": "Theme",
+  "mS2": "Tiles per row",
+  "mS3": "Weather",
+  "mS4": "Names under tiles",
+  "mS5": "Open sites"
 }
