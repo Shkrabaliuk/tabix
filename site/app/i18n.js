@@ -72,7 +72,7 @@ const TabixI18n = (() => {
       'opt.none': 'Немає', 'opt.light': 'Легке', 'opt.strong': 'Сильне',
       'opt.compact': 'Щільно', 'opt.normalN': 'Звичайно', 'opt.wide': 'Просторо',
       'opt.auto': 'Авто', 'opt.themeLight': 'Світла', 'opt.themeDark': 'Темна',
-      'opt.addGrid': 'В кінці сітки', 'opt.addMenu': 'У меню Tabix',
+      'opt.addGrid': 'В кінці сітки', 'opt.addMenu': 'На панелі Tabix',
       'opt.openSame': 'У цій вкладці', 'opt.openNew': 'У новій вкладці',
 
       'corner.tl': 'верхній лівий кут', 'corner.tr': 'верхній правий кут',
@@ -211,7 +211,7 @@ const TabixI18n = (() => {
       'opt.none': 'None', 'opt.light': 'Light', 'opt.strong': 'Strong',
       'opt.compact': 'Compact', 'opt.normalN': 'Normal', 'opt.wide': 'Roomy',
       'opt.auto': 'Auto', 'opt.themeLight': 'Light', 'opt.themeDark': 'Dark',
-      'opt.addGrid': 'End of grid', 'opt.addMenu': 'Tabix menu',
+      'opt.addGrid': 'End of grid', 'opt.addMenu': 'Tabix panel',
       'opt.openSame': 'In this tab', 'opt.openNew': 'In a new tab',
 
       'corner.tl': 'top left corner', 'corner.tr': 'top right corner',

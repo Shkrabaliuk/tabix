@@ -95,7 +95,7 @@ function render() {
   add.innerHTML = TabixMaterial.svg('add', 40);
   add.addEventListener('click', () => openEditor(null));
   if (settings.addAt === 'grid' || !bookmarks.length) grid.append(add); // порожня сітка завжди має «+»
-  $('#m-add').hidden = settings.addAt !== 'menu';
+  $('#t-add').hidden = settings.addAt !== 'menu';
 }
 
 /* ---------- Перетягування плиток: мишка, палець, клавіатура ---------- */
@@ -565,60 +565,40 @@ $('#search').addEventListener('submit', (e) => {
 /* ---------- Кнопки й клавіші ---------- */
 $('#btn-done').addEventListener('click', () => setEditing(false));
 
-/* Меню застосунку в куті: відкривається наведенням або кліком */
-const appMenu = $('#appmenu'), appBtn = $('#app-btn');
-let menuCloseTimer = null, menuOpenedAt = 0;
-function setMenu(open) {
-  clearTimeout(menuCloseTimer);
-  if (open && !appMenu.classList.contains('open')) menuOpenedAt = Date.now();
-  appMenu.classList.toggle('open', open);
-  appBtn.setAttribute('aria-expanded', open);
-}
-// Меню висувається з-за краю: наведення на стрілку показує, відведення мишею ховає через мить
-const handle = $('#menu-handle'), controls = $('#controls');
+/* Панель Tabix: схована за краєм, стрілка біля краю висуває її при наведенні.
+   Значки: налаштування, шпалери (окреме меню), редагування, додавання (лише коли «+» не в сітці). */
+const handle = $('#menu-handle'), controls = $('#controls'), wallPop = $('#wall-pop'), wallBtn = $('#t-wall');
 let hideTimer = null;
 function showControls(on) {
   clearTimeout(hideTimer);
   document.body.classList.toggle('menu-shown', on);
+  if (!on) setWallPop(false);
 }
-const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (!appMenu.classList.contains('open')) showControls(false); }, 700); };
+function setWallPop(open) {
+  wallPop.hidden = !open;
+  wallBtn.setAttribute('aria-expanded', open);
+  wallBtn.classList.toggle('on', open);
+  if (open) syncSettingsUi();
+}
+const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (wallPop.hidden) showControls(false); }, 700); };
 handle.addEventListener('pointerenter', () => showControls(true));
-handle.addEventListener('click', () => { showControls(true); appBtn.focus(); });
+handle.addEventListener('click', () => { showControls(true); $('#t-settings').focus(); });
 controls.addEventListener('pointerenter', () => clearTimeout(hideTimer));
 controls.addEventListener('focusin', () => showControls(true));
 controls.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget)) hideSoon(); });
 controls.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideSoon(); });
-document.addEventListener('pointerdown', (e) => { if (!controls.contains(e.target) && e.target !== handle && !handle.contains(e.target)) showControls(false); });
-
-// наведення — лише для миші; на дотик меню відкривається й закривається натисканням
-appMenu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setMenu(true); });
-appMenu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') menuCloseTimer = setTimeout(() => setMenu(false), 180); });
-// клік одразу після наведення не має закривати щойно відкрите меню
-appBtn.addEventListener('click', (e) => {
-  setMenu(!appMenu.classList.contains('open') || Date.now() - menuOpenedAt < 600);
-  if (e.detail === 0 && appMenu.classList.contains('open')) menuItems()[0].focus(); // відкрито з клавіатури
+document.addEventListener('pointerdown', (e) => {
+  if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open) return;
+  showControls(false);
 });
-const menuItems = () => [...appMenu.querySelectorAll('[role="menuitem"]:not([hidden])')];
-appBtn.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setMenu(true); const it = menuItems(); (e.key === 'ArrowUp' ? it[it.length - 1] : it[0]).focus(); }
-});
-appMenu.querySelector('.menu').addEventListener('keydown', (e) => {
-  const it = menuItems(), i = it.indexOf(document.activeElement);
-  const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: it.length - 1 }[e.key];
-  if (go === undefined) return;
-  e.preventDefault();
-  it[(go + it.length) % it.length].focus();
-});
-appMenu.addEventListener('focusout', (e) => { if (!appMenu.contains(e.relatedTarget)) setMenu(false); });
-document.addEventListener('click', (e) => { if (!appMenu.contains(e.target)) setMenu(false); });
-const menuAction = (fn) => () => { setMenu(false); fn(); };
-$('#m-add').addEventListener('click', menuAction(() => openEditor(null)));
-$('#m-edit').addEventListener('click', menuAction(() => setEditing(true)));
-$('#m-settings').addEventListener('click', menuAction(() => { TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); }));
+wallBtn.addEventListener('click', () => setWallPop(wallPop.hidden));
+$('#t-add').addEventListener('click', () => { showControls(false); openEditor(null); });
+$('#t-edit').addEventListener('click', () => { setWallPop(false); setEditing(true); });
+$('#t-settings').addEventListener('click', () => { showControls(false); TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); });
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
-  if (e.key === 'Escape' && appMenu.classList.contains('open')) { setMenu(false); appBtn.focus(); }
+  if (e.key === 'Escape' && !wallPop.hidden) { setWallPop(false); wallBtn.focus(); return; }
   if (e.key === 'Escape' && drag) { endDrag(false); return; }
   if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open) setEditing(false);
   if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }

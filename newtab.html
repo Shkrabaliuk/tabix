@@ -29,28 +29,25 @@
   </div>
 
 
-  <!-- Меню Tabix сховане за краєм екрана; стрілка біля краю висуває його при наведенні -->
+  <!-- Панель Tabix схована за краєм екрана; стрілка біля краю висуває її при наведенні.
+       Значки від краю: налаштування, шпалери, редагування, додавання (останнє — якщо «+» не в сітці) -->
   <button type="button" id="menu-handle" aria-label="Показати меню Tabix" data-i18n-attr="aria-label:menu.show" aria-controls="controls"><span class="mi" data-mi="chev-left" data-size="18"></span></button>
   <nav id="controls" aria-label="Меню Tabix" data-i18n-attr="aria-label:menu.label">
     <button type="button" id="btn-done" class="ctl done" hidden data-i18n="edit.done">Готово</button>
-    <div class="appmenu" id="appmenu">
-      <button type="button" id="app-btn" class="app-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="app-menu" title="Tabix">
-        <span class="mi" data-mi="menu" data-size="24"></span>
-      </button>
-      <div class="menu" id="app-menu" role="menu">
-        <button type="button" role="menuitem" id="m-add" hidden>
-          <span class="mi" data-mi="add" data-size="20"></span>
-          <span data-i18n="menu.add">Додати плитку</span>
-        </button>
-        <button type="button" role="menuitem" id="m-edit">
-          <span class="mi" data-mi="edit" data-size="20"></span>
-          <span data-i18n="menu.edit">Редагувати плитки</span>
-        </button>
-        <button type="button" role="menuitem" id="m-settings">
-          <span class="mi" data-mi="settings" data-size="20"></span>
-          <span data-i18n="menu.settings">Налаштування</span>
-        </button>
-      </div>
+    <div class="tools" id="tools">
+      <button type="button" class="ctl tool" id="t-add" title="Додати плитку" aria-label="Додати плитку" data-i18n-attr="title:menu.add; aria-label:menu.add"><span class="mi" data-mi="add" data-size="22"></span></button>
+      <button type="button" class="ctl tool" id="t-edit" title="Редагувати плитки" aria-label="Редагувати плитки" data-i18n-attr="title:menu.edit; aria-label:menu.edit"><span class="mi" data-mi="edit" data-size="22"></span></button>
+      <button type="button" class="ctl tool" id="t-wall" aria-haspopup="dialog" aria-expanded="false" aria-controls="wall-pop" title="Шпалери" aria-label="Шпалери" data-i18n-attr="title:settings.wallpaper; aria-label:settings.wallpaper"><span class="mi" data-mi="photo" data-size="22"></span></button>
+      <button type="button" class="ctl tool" id="t-settings" title="Налаштування" aria-label="Налаштування" data-i18n-attr="title:menu.settings; aria-label:menu.settings"><span class="mi" data-mi="settings" data-size="22"></span></button>
+    </div>
+    <div class="wall-pop" id="wall-pop" role="dialog" aria-label="Шпалери" data-i18n-attr="aria-label:settings.wallpaper" hidden>
+        <h3 data-i18n="settings.wallpaper">Шпалери</h3>
+        <div id="walls" class="walls"></div>
+        <input id="wall-file" type="file" accept="image/*" hidden>
+        <div class="group">
+          <div class="row"><span data-i18n="settings.blur">Розмиття</span><div class="seg" id="s-blur" data-key="blur"></div></div>
+          <div class="row"><span data-i18n="settings.dim">Затемнення</span><div class="seg" id="s-dim" data-key="dim"></div></div>
+        </div>
     </div>
   </nav>
 
@@ -67,15 +64,6 @@
         <div class="group" id="account"></div>
       </section>
 
-      <section>
-        <h3 data-i18n="settings.wallpaper">Шпалери</h3>
-        <div id="walls" class="walls"></div>
-        <input id="wall-file" type="file" accept="image/*" hidden>
-        <div class="group">
-          <div class="row"><span data-i18n="settings.blur">Розмиття</span><div class="seg" id="s-blur" data-key="blur"></div></div>
-          <div class="row"><span data-i18n="settings.dim">Затемнення</span><div class="seg" id="s-dim" data-key="dim"></div></div>
-        </div>
-      </section>
 
       <section>
         <h3 data-i18n="settings.weather">Погода</h3>

@@ -214,40 +214,35 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 .ctl.done { background: var(--accent); color: #fff; padding: 0 20px; font-weight: 600; }
 .ctl[hidden] { display: none; }
 
-/* ---------- Меню застосунку ---------- */
-.appmenu { position: relative; }
-.app-btn {
-  width: 44px; height: 44px; border: 0; border-radius: 22px; padding: 0; background: transparent; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; transition: background .15s, transform .2s;
-}
-.app-btn { background: var(--glass); color: var(--text); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
-.app-btn .mi svg { display: block; transition: transform .35s ease; }
-.appmenu.open .app-btn .mi svg { transform: rotate(60deg); }
-.app-btn:hover, .appmenu.open .app-btn { background: var(--fill); }
-.menu {
-  position: absolute; z-index: 6; min-width: 220px; padding: 6px; border-radius: 16px;
+/* ---------- Панель Tabix: значки в один ряд ---------- */
+.tools { display: flex; gap: 4px; }
+#controls[data-corner$="l"] .tools { flex-direction: row-reverse; }
+.tool { width: 44px; padding: 0; color: var(--text-2); transition: background .15s, color .15s; }
+.tool:hover, .tool.on { background: var(--fill); color: var(--text); }
+.tool[hidden] { display: none; }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#t-settings .mi svg { transition: transform .35s ease; }
+#t-settings:hover .mi svg { transform: rotate(60deg); }
+body.editing .tools { display: none; }
+body.has-wall .tool { color: rgba(255, 255, 255, .85); }
+body.has-wall .tool:hover, body.has-wall .tool.on { color: #fff; background: rgba(255, 255, 255, .16); }
+
+/* Меню шпалер над (або під) панеллю, вирівняне по її краю біля стіни */
+.wall-pop {
+  position: absolute; z-index: 6; width: 340px; max-width: calc(100vw - 32px); padding: 16px; border-radius: 18px;
   background: var(--sheet); color: var(--text);
-  box-shadow: 0 0 0 1px var(--glass-ring), 0 16px 40px rgba(0, 0, 0, .18);
-  display: flex; flex-direction: column;
-  opacity: 0; visibility: hidden; transform: translateY(var(--menu-shift, 6px)) scale(.97);
-  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  box-shadow: 0 0 0 1px var(--glass-ring), 0 20px 48px rgba(0, 0, 0, .22);
+  display: flex; flex-direction: column; gap: 14px;
+  animation: pop-in .2s cubic-bezier(.16, 1, .3, 1);
 }
-.appmenu.open .menu { opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease; }
-/* напрямок випадання залежить від кута */
-#controls[data-corner^="t"] .menu { top: calc(100% + 12px); --menu-shift: -6px; }
-#controls[data-corner^="b"] .menu { bottom: calc(100% + 12px); --menu-shift: 6px; }
-#controls[data-corner$="l"] .menu { left: -6px; transform-origin: left; }
-#controls[data-corner$="r"] .menu { right: -6px; transform-origin: right; }
-#controls[data-corner^="t"] .menu::before, #controls[data-corner^="b"] .menu::before { content: ""; position: absolute; left: 0; right: 0; height: 14px; }
-#controls[data-corner^="t"] .menu::before { top: -14px; }
-#controls[data-corner^="b"] .menu::before { bottom: -14px; }
-.menu button {
-  display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
-  background: transparent; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; color: var(--text);
-}
-.menu button svg { color: var(--muted); flex: none; }
-.menu button:hover, .menu button:focus-visible { background: var(--fill); outline: none; }
-.menu button[hidden] { display: none; }
+.wall-pop[hidden] { display: none; }
+.wall-pop h3 { margin: 0; font-size: 15px; font-weight: 600; }
+#controls[data-corner^="b"] .wall-pop { bottom: calc(100% + 12px); }
+#controls[data-corner^="t"] .wall-pop { top: calc(100% + 12px); }
+#controls[data-corner$="r"] .wall-pop { right: 0; }
+#controls[data-corner$="l"] .wall-pop { left: 0; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .wall-pop { animation: none; } }
 #controls { align-items: center; }
 #controls[data-corner$="l"] { flex-direction: row-reverse; }
 
@@ -438,7 +433,6 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
   #menu-handle[data-corner^="b"] { bottom: calc(16px + env(safe-area-inset-bottom)); }
   #menu-handle[data-corner^="t"] { top: calc(16px + env(safe-area-inset-top)); }
   .page { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
-  .menu button { height: 48px; font-size: 16px; }
 
   dialog { margin: auto 0 0; max-width: 100vw; width: 100vw; max-height: 92dvh; }
   dialog[open] { animation: sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
@@ -459,11 +453,12 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
 @media (prefers-reduced-motion: reduce) {
   body.editing .cell, body.editing .cell:nth-child(2n) { animation: none; }
   body.editing .cell .icon { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; }
-  .icon, .menu, .switch, .switch::after, .field { transition: none; }
+  .icon, .switch, .switch::after, .field { transition: none; }
   body:not(.editing) .tile:hover .icon, .tile:focus-visible .icon { transform: none; }
   .gitem:hover .icon.mini, .drag-ghost .icon { transform: none; }
-  .menu { transform: none !important; }
   dialog[open] { animation: fade .12s linear; }
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 #b-update[hidden] { display: none; }
+/* На шпалерах панель і стрілка — темне скло з розмиттям, крізь яке видно шпалери */
+body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 28, .42); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .25); }
