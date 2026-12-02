@@ -279,7 +279,17 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 
 /* Вигляди: ті самі кольори, що в розширенні */
 .mock[data-look="dark"], .mock[data-look="wall"] { --m-tile: #2c2c2e; --m-mark: #e5e5ea; --m-bg: #111113; --m-text: #f5f5f7; --m-muted: #98989d; --m-label: #c7c7cc; --m-glass: rgba(44,44,46,.72); --m-ring: rgba(255,255,255,.08); --m-dash: #48484a; }
-.mock[data-look="wall"] .m-screen { background: radial-gradient(70% 60% at 15% 0%, #5d6c80 0%, transparent 62%), linear-gradient(165deg, #3a4656, #151b24); }
+/* Шпалери: тонка сітка-«клітинка» поверх глибокого синьо-сірого, із м'яким світлом згори і віньєткою */
+.mock[data-look="wall"] .m-screen {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(120,150,200,.35) 0%, transparent 70%),
+    radial-gradient(120% 90% at 50% 110%, rgba(0,0,0,.55) 0%, transparent 60%),
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 3cqi 3cqi,
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 3cqi 3cqi,
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 15cqi 15cqi,
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 15cqi 15cqi,
+    linear-gradient(170deg, #2a3446, #141a24 70%);
+}
 .mock[data-look="wall"] { --m-label: rgba(255,255,255,.92); --m-dash: rgba(255,255,255,.5); --m-tile: rgba(255,255,255,.14); --m-mark: #fff; }
 .mock[data-look="wall"] .m-name { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 .mock[data-look="settings"] .m-sheet { opacity: 1; transform: translate(-50%, 0); }
