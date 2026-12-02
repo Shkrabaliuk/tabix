@@ -157,7 +157,8 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelector('#about').open"), 'вікно «Про Tabix» відкривається значком «і»')
     check(await page.evaluate("document.querySelector('#about .about-note a[href*=\"open-meteo\"]') !== null"), 'джерело погоди вказано в «Про Tabix»')
     check(await page.evaluate("!document.querySelector('.sign') && !document.querySelector('#s-sign')"), 'підпису автора немає')
-    check(await page.evaluate("document.querySelector('.row.links a[href^=\"https://tabix.web.app\"]') !== null"), 'посилання на сайт у «Про Tabix»')
+    check(await page.evaluate("[...document.querySelectorAll('#about .link-row')].map(a => a.href.replace(/^https:\\/\\/tabix\\.web\\.app\\/(en\\/)?/, '')).join(',')") == ',news,contact,privacy', '«Про Tabix»: сайт, що нового, написати нам, приватність')
+    check(await page.evaluate("getComputedStyle(document.querySelector('#update-status')).display") == 'none', '«Про Tabix»: порожній статус оновлення не займає місця')
     if await page.evaluate("TabixPlatform.kind") == 'extension':
         await page.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
             headers={'access-control-allow-origin': '*'}, body=json.dumps({'version': '9.9.9'})))

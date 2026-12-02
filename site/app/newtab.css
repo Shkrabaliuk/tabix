@@ -338,7 +338,6 @@ h3 { margin: 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); text
 .corners button.on::after { background: var(--accent); }
 
 .btns { display: flex; gap: 8px; }
-.row.links { justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
 #update-status a { color: var(--accent-text); }
 .soft { border: 0; background: rgba(0, 113, 227, .12); color: var(--accent-text); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
 .soft.gray { background: var(--fill); color: var(--text); font-size: 15px; padding: 11px 20px; border-radius: 12px; }
@@ -468,3 +467,22 @@ body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 2
 .weather-only[hidden] { display: none; }
 .about-note { margin: 0 4px; font-size: 13px; color: var(--muted); }
 .about-note a { color: var(--accent-text); }
+
+/* «Про Tabix»: знак і слоган угорі, далі версія, посилання списком, підтримка */
+.about-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: -6px; text-align: center; }
+.about-hero img { width: 72px; height: 72px; margin-bottom: 8px; border-radius: 18px; }
+.about-hero b { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.about-hero span { font-size: 15px; color: var(--text-2); }
+.about-hero small { font-size: 13px; color: var(--muted); }
+#update-status:empty { display: none; }
+.group.links { padding: 0; }
+.link-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; color: var(--text); text-decoration: none; }
+.link-row + .link-row { box-shadow: inset 0 1px 0 var(--line); }
+.link-row .mi:first-child { color: var(--accent-text); display: flex; }
+.link-row span:nth-child(2) { flex: 1; }
+.link-row .chev { color: var(--muted); display: flex; }
+.link-row:hover { background: var(--fill); }
+.link-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.group.links .link-row:first-child { border-radius: 14px 14px 0 0; }
+.group.links .link-row:last-child { border-radius: 0 0 14px 14px; }
+.support-note { flex: 1; color: var(--muted); font-size: 13px; }

@@ -540,7 +540,7 @@ const UPDATE_URL = 'https://raw.githubusercontent.com/Shkrabaliuk/tabix/main/man
 $('#b-update').hidden = TabixPlatform.kind !== 'extension';
 $('#b-update').addEventListener('click', async () => {
   const btn = $('#b-update'), status = $('#update-status');
-  btn.disabled = true; status.removeAttribute('data-i18n'); status.textContent = tr('update.checking');
+  btn.disabled = true; status.textContent = tr('update.checking');
   try {
     const r = await fetch(UPDATE_URL, { cache: 'no-store' });
     if (!r.ok) throw new Error(r.status);

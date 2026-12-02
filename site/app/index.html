@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon192.png">
   <meta name="theme-color" content="#f5f5f7">
-  <link rel="stylesheet" href="newtab.css?v=0.8.16">
+  <link rel="stylesheet" href="newtab.css?v=0.8.17">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -70,30 +70,49 @@
 
   <!-- Про Tabix -->
   <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog" class="sheet">
+    <form method="dialog" class="sheet about">
       <header class="sheet-head">
         <h2 id="about-title" data-i18n="settings.about">Про Tabix</h2>
         <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
       </header>
+
+      <div class="about-hero">
+        <img src="icons/icon128.png" width="72" height="72" alt="">
+        <b>Tabix</b>
+        <span data-i18n="about.tagline">Під рукою лише потрібне.</span>
+        <small data-i18n="settings.free">Безкоштовно, без реклами й трекерів</small>
+      </div>
+
       <section>
         <div class="group">
-          <div class="row tall"><span class="two"><span>Tabix <span id="about-ver"></span></span><small id="update-status" data-i18n="settings.free" aria-live="polite">Безкоштовно, без реклами й трекерів</small></span>
+          <div class="row tall"><span class="two"><span><span data-i18n="about.version">Версія</span> <span id="about-ver"></span></span><small id="update-status" aria-live="polite"></small></span>
             <button type="button" class="soft" id="b-update" data-i18n="update.check">Перевірити оновлення</button>
           </div>
-          <div class="row tall"><span class="two"><span data-i18n="settings.support">Підтримати автора</span><small data-i18n="settings.supportNote">Зірка на GitHub, відгук або посилання друзям — найкраща підтримка</small></span>
+        </div>
+      </section>
+
+      <section>
+        <div class="group links">
+          <a class="link-row" href="https://tabix.web.app/" target="_blank" rel="noopener" data-i18n-attr="href:link.site"><span class="mi" data-mi="globe" data-size="20"></span><span data-i18n="settings.site">Сайт Tabix</span><span class="mi chev" data-mi="chev-right" data-size="18"></span></a>
+          <a class="link-row" href="https://tabix.web.app/news" target="_blank" rel="noopener" data-i18n-attr="href:link.news"><span class="mi" data-mi="news" data-size="20"></span><span data-i18n="about.news">Що нового</span><span class="mi chev" data-mi="chev-right" data-size="18"></span></a>
+          <a class="link-row" href="https://tabix.web.app/contact" target="_blank" rel="noopener" data-i18n-attr="href:link.contact"><span class="mi" data-mi="mail" data-size="20"></span><span data-i18n="settings.feedback">Написати нам</span><span class="mi chev" data-mi="chev-right" data-size="18"></span></a>
+          <a class="link-row" href="https://tabix.web.app/privacy" target="_blank" rel="noopener" data-i18n-attr="href:link.privacy"><span class="mi" data-mi="lock" data-size="20"></span><span data-i18n="settings.privacy">Приватність</span><span class="mi chev" data-mi="chev-right" data-size="18"></span></a>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-i18n="settings.support">Підтримати автора</h3>
+        <div class="group">
+          <div class="row tall"><small class="support-note" data-i18n="settings.supportNote">Найкраща підтримка: зірка на GitHub, відгук або посилання друзям</small>
             <span class="btns">
               <a class="soft btn-link" href="https://github.com/Shkrabaliuk/tabix" target="_blank" rel="noopener"><span class="mi" data-mi="star" data-size="16"></span> GitHub</a>
               <button type="button" class="soft" id="b-share" data-i18n="settings.share">Поділитися</button>
             </span>
           </div>
-          <div class="row links">
-            <a class="soft btn-link" href="https://tabix.web.app/" target="_blank" rel="noopener" data-i18n="settings.site" data-i18n-attr="href:link.site">Сайт Tabix</a>
-            <a class="soft btn-link" href="https://tabix.web.app/privacy" target="_blank" rel="noopener" data-i18n="settings.privacy" data-i18n-attr="href:link.privacy">Приватність</a>
-            <a class="soft btn-link" href="https://tabix.web.app/contact" target="_blank" rel="noopener" data-i18n="settings.feedback" data-i18n-attr="href:link.contact">Написати відгук</a>
-          </div>
         </div>
       </section>
-        <p class="about-note"><span data-i18n="settings.weatherCredit">Дані про погоду:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p>
+
+      <p class="about-note"><span data-i18n="settings.weatherCredit">Дані про погоду:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p>
     </form>
   </dialog>
 
@@ -210,18 +229,18 @@
   <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo" data-i18n="common.undo">Повернути</button></div>
 
-  <script src="platform.js?v=0.8.16"></script>
-  <script src="material.js?v=0.8.16"></script>
-  <script src="i18n.js?v=0.8.16"></script>
-  <script src="util.js?v=0.8.16"></script>
-  <script src="presets.js?v=0.8.16"></script>
-  <script src="storage.js?v=0.8.16"></script>
-  <script src="settings.js?v=0.8.16"></script>
-  <script src="wallpaper.js?v=0.8.16"></script>
-  <script src="icons.js?v=0.8.16"></script>
-  <script src="weather.js?v=0.8.16"></script>
-  <script src="potd.js?v=0.8.16"></script>
-  <script src="cloud.js?v=0.8.16" data-firebase="firebase.js?v=0.8.16"></script>
-  <script src="newtab.js?v=0.8.16"></script>
+  <script src="platform.js?v=0.8.17"></script>
+  <script src="material.js?v=0.8.17"></script>
+  <script src="i18n.js?v=0.8.17"></script>
+  <script src="util.js?v=0.8.17"></script>
+  <script src="presets.js?v=0.8.17"></script>
+  <script src="storage.js?v=0.8.17"></script>
+  <script src="settings.js?v=0.8.17"></script>
+  <script src="wallpaper.js?v=0.8.17"></script>
+  <script src="icons.js?v=0.8.17"></script>
+  <script src="weather.js?v=0.8.17"></script>
+  <script src="potd.js?v=0.8.17"></script>
+  <script src="cloud.js?v=0.8.17" data-firebase="firebase.js?v=0.8.17"></script>
+  <script src="newtab.js?v=0.8.17"></script>
 </body>
 </html>

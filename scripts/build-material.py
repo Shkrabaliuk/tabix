@@ -9,7 +9,7 @@ NAMES = {
   # інтерфейс
   'menu': 'settings', 'add': 'add', 'edit': 'edit', 'settings': 'settings', 'search': 'search',
   'close': 'close', 'remove': 'remove', 'upload': 'upload', 'star': 'star-fill', 'heart': 'favorite-fill',
-  'share': 'share', 'refresh': 'refresh', 'photo': 'image', 'chev-left': 'chevron_left', 'chev-right': 'chevron_right', 'info': 'info',
+  'share': 'share', 'refresh': 'refresh', 'photo': 'image', 'chev-left': 'chevron_left', 'chev-right': 'chevron_right', 'info': 'info', 'globe': 'language', 'news': 'article', 'mail': 'mail',
   # сайт
   'download': 'download', 'person': 'person', 'sync': 'sync', 'lock': 'lock',
   # погода
