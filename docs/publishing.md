@@ -30,8 +30,8 @@
    - Chrome: від 1 до 5 знімків 1280×800 (або 640×400), без рамок і заокруглень;
    - Edge: до 6 знімків 1280×800 або 640×480.
 
-   Що зняти: сітку на шпалерах «Фото дня», світлу тему, режим редагування, налаштування, вікно додавання плитки. Для них можна взяти `scripts/shots.py`, задавши в ньому розмір вікна 1280×800.
-4. **Рекламні зображення** (необов'язково, але без них магазин не покаже розширення в добірках): малий банер 440×280, великий 1400×560.
+   Готові знімки 1280×800 дає `python3 scripts/build-site.py && python3 scripts/shots.py` (у `dist/shots/<мова>/`): рельєф у темній темі, світла тема, режим редагування, вікно шпалер, налаштування.
+4. **Рекламні зображення** (необов'язково, але без них магазин не покаже розширення в добірках): малий банер 440×280, великий 1400×560. Їх робить `python3 scripts/store-art.py` (у `dist/store/`).
 5. **Логотип для Edge:** 300×300 PNG. Зробити з `icons/src/tabix.svg`:
    ```
    rsvg-convert -w 300 -h 300 icons/src/tabix.svg -o dist/logo-300.png
@@ -98,7 +98,7 @@
 > • Готові плитки з фірмовим кольором і знаком для понад 250 популярних сайтів. Для решти беремо значок із самого сайту й підбираємо під нього колір.
 > • Додавайте сайт кнопкою на панелі, правим кліком або клавішами Alt+Shift+D.
 > • Режим редагування: перетягуйте плитки, змінюйте назву, адресу й значок.
-> • Шпалери: фото дня, спокійні градієнти або своє фото.
+> • Шпалери: фото дня, спокійні кольори, текстури, рельєф або своє фото. Кольори й текстури підлаштовуються під світлу й темну тему.
 > • Погода для вибраного міста, пошук через ваш пошуковик.
 > • Синхронізація плиток, картинок і шпалер між комп'ютерами через вхід Google. Без входу все працює на одному пристрої.
 > • Українська й англійська мови.
@@ -112,7 +112,7 @@
 > • Ready tiles with brand colours and marks for 250+ popular sites. For the rest we take the icon from the site itself and match the tile colour to it.
 > • Add a site with the toolbar button, a right-click or Alt+Shift+D.
 > • Edit mode: drag tiles around, change their name, address and icon.
-> • Wallpaper: photo of the day, calm gradients or your own photo.
+> • Wallpaper: photo of the day, calm colours, textures, topography or your own photo. Colours and textures follow the light and dark theme.
 > • Weather for the city you choose, search through your default search engine.
 > • Sign in with Google to sync tiles, images and wallpaper across computers. Without signing in everything works on one device.
 > • Ukrainian and English.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Знімки для сайту Tabix з поточної вебверсії, для кожної мови.
 Запуск: python3 scripts/build-site.py && python3 scripts/shots.py
-Результат: dist/shots/<мова>/*.webp — справжні знімки для магазинів розширень.
+Результат: dist/shots/<мова>/*.png — справжні знімки 1280×800 для магазинів розширень.
 На сайті їх не показуємо: там схеми (site-src/mock-*.html), а картинку для соцмереж
 site/img/og-<мова>.jpg знімаємо з першого екрана сайту."""
 import asyncio, io, json, pathlib, subprocess, sys
@@ -22,17 +22,16 @@ SITES = {
            ('Notion', 'https://notion.so'), ('Figma', 'https://figma.com'), ('Netflix', 'https://netflix.com'),
            ('Telegram', 'https://web.telegram.org'), ('Claude', 'https://claude.ai'), ('Wikipedia', 'https://www.wikipedia.org')],
 }
-CITY = {'uk': {'name': 'Вінниця', 'region': '', 'lat': 49.2328, 'lon': 28.481},
+CITY = {'uk': {'name': 'Київ', 'region': '', 'lat': 50.4501, 'lon': 30.5234},
         'en': {'name': 'Kyiv', 'region': '', 'lat': 50.4501, 'lon': 30.5234}}
 
 # назва → (розмір вікна, налаштування, дія перед знімком)
 SHOTS = {
-    'hero':     ((1440, 900), {'wallpaper': 'graphite'}, None),
-    'slate':    ((1440, 900), {'wallpaper': 'slate', 'columns': 5}, None),
-    'light':    ((1440, 900), {'theme': 'light'}, None),
-    'dark':     ((1440, 900), {'theme': 'dark'}, None),
-    'settings': ((1440, 900), {'theme': 'light'}, "syncSettingsUi(); document.querySelector('#settings').showModal(); document.querySelector('#s-cols').scrollIntoView({block:'center'})"),
-    'edit':     ((1440, 900), {'wallpaper': 'graphite'}, "setEditing(true)"),
+    '1-topo':     ((1280, 800), {'wallpaper': 'topo', 'theme': 'dark'}, None),
+    '2-light':    ((1280, 800), {'wallpaper': 'grid', 'theme': 'light'}, None),
+    '3-edit':     ((1280, 800), {'wallpaper': 'slate', 'theme': 'dark'}, "setEditing(true)"),
+    '4-walls':    ((1280, 800), {'wallpaper': 'diamonds', 'theme': 'light'}, "wallTab = 'texture'; syncSettingsUi(); document.querySelector('#wallpapers').showModal(); fitWallDialog()"),
+    '5-settings': ((1280, 800), {'wallpaper': 'graphite', 'theme': 'dark'}, "syncSettingsUi(); document.querySelector('#settings').showModal()"),
 }
 
 async def shoot(browser, lang, name):
@@ -67,7 +66,7 @@ async def main():
                 out.mkdir(parents=True, exist_ok=True)
                 for name in SHOTS:
                     im = await shoot(b, lang, name)
-                    im.save(out / f'{name}.webp', 'WEBP', quality=86, method=6)
+                    im.save(out / f'{name}.png', 'PNG', optimize=True)
                 print(lang, 'готово')
             await b.close()
     finally:
