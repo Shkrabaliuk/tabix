@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Знімки для сайту Tabix з поточної вебверсії, для кожної мови.
 Запуск: python3 scripts/build-site.py && python3 scripts/shots.py
-Результат: site/img/<мова>/*.webp і site/img/og-<мова>.jpg"""
+Результат: dist/shots/<мова>/*.webp — справжні знімки для магазинів розширень.
+На сайті їх не показуємо: там схеми (site-src/mock-*.html), а картинку для соцмереж
+site/img/og-<мова>.jpg знімаємо з першого екрана сайту."""
 import asyncio, io, json, pathlib, subprocess, sys
 from PIL import Image
 from playwright.async_api import async_playwright
@@ -61,14 +63,11 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch()
             for lang in SITES:
-                out = ROOT / 'site' / 'img' / lang
+                out = ROOT / 'dist' / 'shots' / lang
                 out.mkdir(parents=True, exist_ok=True)
                 for name in SHOTS:
                     im = await shoot(b, lang, name)
                     im.save(out / f'{name}.webp', 'WEBP', quality=86, method=6)
-                    if name == 'hero':  # картинка для соцмереж 1200×630
-                        og = im.resize((1200, 750), Image.LANCZOS).crop((0, 40, 1200, 670))
-                        og.save(ROOT / 'site' / 'img' / f'og-{lang}.jpg', 'JPEG', quality=86)
                 print(lang, 'готово')
             await b.close()
     finally:

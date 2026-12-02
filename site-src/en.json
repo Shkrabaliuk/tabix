@@ -19,8 +19,8 @@
   "lookLight": "Light",
   "lookDark": "Dark",
   "lookSettings": "Settings",
-  "altHero": "Tabix: weather, search and site tiles on the Graphite wallpaper",
-  "altEdit": "Edit mode: tiles with delete buttons",
+  "altHero": "Tabix sketch: weather, search and a grid of tiles; the cursor adds a new tile",
+  "altEdit": "Edit mode sketch: tiles wiggle, each with a delete button",
   "statPresets": "ready-made tiles for popular sites",
   "statCols": "tiles per row, as many as suit you",
   "statNote": "Theme, wallpaper, grid width and spacing: three well-tuned options each.",
@@ -57,8 +57,7 @@
   "docsDesc": "How to use Tabix: tiles, editing, search, weather, settings, sync and keyboard shortcuts.",
   "newsTitle": "What’s new — Tabix",
   "newsDesc": "The main changes in each version of Tabix.",
-  "lookGraphite": "Graphite",
-  "lookSlate": "Slate",
   "contactTitle": "Write to us — Tabix",
-  "contactDesc": "A question, an idea or a problem with Tabix: write, and we’ll reply by email."
+  "contactDesc": "A question, an idea or a problem with Tabix: write, and we’ll reply by email.",
+  "lookWall": "Wallpaper"
 }

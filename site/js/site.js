@@ -1,8 +1,8 @@
-// перемикач вигляду (чіпи)
-  const look = document.getElementById('look');
-  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-selected', x === c); });
-    look.src = c.dataset.img; look.alt = c.dataset.alt;
+// перемикач вигляду схеми (чіпи під першим екраном)
+  const mock = document.getElementById('mock');
+  document.querySelectorAll('.chip[data-look]').forEach((c) => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-look]').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
+    if (mock) mock.dataset.look = c.dataset.look;
   }));
   // лінія під навбаром під час прокрутки
   const nav = document.querySelector('.nav');

@@ -72,7 +72,7 @@ def render(name, lang, page):
     html = (SRC / f'{name}.html').read_text()
     html = html.replace('{{page}}', page).replace('{{lang}}', lang)  # спершу — бо входять в імена include і ключів
     for _ in range(3):  # вкладені include
-        html = re.sub(r'\{\{include ([\w.]+)\}\}', lambda m: (SRC / (m.group(1) + '.html')).read_text().rstrip('\n'), html)
+        html = re.sub(r'\{\{include ([\w.-]+)\}\}', lambda m: (SRC / (m.group(1) + '.html')).read_text().rstrip('\n'), html)
         html = html.replace('{{page}}', page).replace('{{lang}}', lang)
     html = re.sub(r'\{\{t\.(\w+)\}\}', lambda m: t[m.group(1)], html)
     # {{mi:назва:розмір}} — значок Google Material Symbols з material.js, вбудований у сторінку
