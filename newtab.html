@@ -37,19 +37,28 @@
     <div class="tools" id="tools">
       <button type="button" class="ctl tool" id="t-add" title="Додати плитку" aria-label="Додати плитку" data-i18n-attr="title:menu.add; aria-label:menu.add"><span class="mi" data-mi="add" data-size="22"></span></button>
       <button type="button" class="ctl tool" id="t-edit" title="Редагувати плитки" aria-label="Редагувати плитки" data-i18n-attr="title:menu.edit; aria-label:menu.edit"><span class="mi" data-mi="edit" data-size="22"></span></button>
-      <button type="button" class="ctl tool" id="t-wall" aria-haspopup="dialog" aria-expanded="false" aria-controls="wall-pop" title="Шпалери" aria-label="Шпалери" data-i18n-attr="title:settings.wallpaper; aria-label:settings.wallpaper"><span class="mi" data-mi="photo" data-size="22"></span></button>
+      <button type="button" class="ctl tool" id="t-wall" aria-haspopup="dialog" aria-controls="wallpapers" title="Шпалери" aria-label="Шпалери" data-i18n-attr="title:settings.wallpaper; aria-label:settings.wallpaper"><span class="mi" data-mi="photo" data-size="22"></span></button>
       <button type="button" class="ctl tool" id="t-settings" title="Налаштування" aria-label="Налаштування" data-i18n-attr="title:menu.settings; aria-label:menu.settings"><span class="mi" data-mi="settings" data-size="22"></span></button>
     </div>
-    <div class="wall-pop" id="wall-pop" role="dialog" aria-label="Шпалери" data-i18n-attr="aria-label:settings.wallpaper" hidden>
-        <h3 data-i18n="settings.wallpaper">Шпалери</h3>
+  </nav>
+
+  <!-- Шпалери -->
+  <dialog id="wallpapers" aria-labelledby="wall-title">
+    <form method="dialog" class="sheet">
+      <header class="sheet-head">
+        <h2 id="wall-title" data-i18n="settings.wallpaper">Шпалери</h2>
+        <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
+      </header>
+      <section>
         <div id="walls" class="walls"></div>
         <input id="wall-file" type="file" accept="image/*" hidden>
         <div class="group">
           <div class="row"><span data-i18n="settings.blur">Розмиття</span><div class="seg" id="s-blur" data-key="blur"></div></div>
           <div class="row"><span data-i18n="settings.dim">Затемнення</span><div class="seg" id="s-dim" data-key="dim"></div></div>
         </div>
-    </div>
-  </nav>
+      </section>
+    </form>
+  </dialog>
 
   <!-- Налаштування -->
   <dialog id="settings" aria-labelledby="settings-title">
@@ -63,7 +72,6 @@
         <h3 data-i18n="settings.account">Акаунт і синхронізація</h3>
         <div class="group" id="account"></div>
       </section>
-
 
       <section>
         <h3 data-i18n="settings.weather">Погода</h3>

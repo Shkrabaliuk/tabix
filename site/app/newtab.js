@@ -567,20 +567,13 @@ $('#btn-done').addEventListener('click', () => setEditing(false));
 
 /* Панель Tabix: схована за краєм, стрілка біля краю висуває її при наведенні.
    Значки: налаштування, шпалери (окреме меню), редагування, додавання (лише коли «+» не в сітці). */
-const handle = $('#menu-handle'), controls = $('#controls'), wallPop = $('#wall-pop'), wallBtn = $('#t-wall');
+const handle = $('#menu-handle'), controls = $('#controls'), wallDlg = $('#wallpapers');
 let hideTimer = null;
 function showControls(on) {
   clearTimeout(hideTimer);
   document.body.classList.toggle('menu-shown', on);
-  if (!on) setWallPop(false);
 }
-function setWallPop(open) {
-  wallPop.hidden = !open;
-  wallBtn.setAttribute('aria-expanded', open);
-  wallBtn.classList.toggle('on', open);
-  if (open) syncSettingsUi();
-}
-const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (wallPop.hidden) showControls(false); }, 700); };
+const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => showControls(false), 700); };
 handle.addEventListener('pointerenter', () => showControls(true));
 handle.addEventListener('click', () => { showControls(true); $('#t-settings').focus(); });
 controls.addEventListener('pointerenter', () => clearTimeout(hideTimer));
@@ -588,20 +581,20 @@ controls.addEventListener('focusin', () => showControls(true));
 controls.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget)) hideSoon(); });
 controls.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideSoon(); });
 document.addEventListener('pointerdown', (e) => {
-  if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open) return;
+  if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open || wallDlg.open) return;
   showControls(false);
 });
-wallBtn.addEventListener('click', () => setWallPop(wallPop.hidden));
+$('#t-wall').addEventListener('click', () => { showControls(false); syncSettingsUi(); wallDlg.showModal(); });
+wallDlg.addEventListener('click', (e) => { if (e.target === wallDlg) wallDlg.close(); });
 $('#t-add').addEventListener('click', () => { showControls(false); openEditor(null); });
-$('#t-edit').addEventListener('click', () => { setWallPop(false); setEditing(true); });
+$('#t-edit').addEventListener('click', () => setEditing(true));
 $('#t-settings').addEventListener('click', () => { showControls(false); TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); });
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
-  if (e.key === 'Escape' && !wallPop.hidden) { setWallPop(false); wallBtn.focus(); return; }
   if (e.key === 'Escape' && drag) { endDrag(false); return; }
-  if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open) setEditing(false);
-  if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
+  if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open && !wallDlg.open) setEditing(false);
+  if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && !wallDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
 });
 
 /* ---------- Акаунт ---------- */
