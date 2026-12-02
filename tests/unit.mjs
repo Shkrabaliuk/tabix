@@ -156,24 +156,35 @@ test('налаштування: часті зміни зливаються в о
   assert.equal(JSON.parse(run(c, `localStorage.getItem('tabix:sync:settings')`)).a, 3);
 });
 
-test('фото дня: відбір горизонтальних фото, запасні дні, кеш на добу', async () => {
+test('фото дня: Bing, запасне дзеркало, перевірка не частіше ніж раз на 3 години', async () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync(ROOT + 'potd.js', 'utf8'), ctx, { filename: 'potd.js' });
-  const img = (w, h, name = 'A.jpg') => ({ image: {
-    title: 'File:' + name, file_page: 'https://commons.wikimedia.org/wiki/File:' + name,
-    image: { source: 'https://upload.wikimedia.org/x/' + name, width: w, height: h },
-    thumbnail: { source: `https://upload.wikimedia.org/x/thumb/960px-${name}`, width: 960, height: 600 },
-    artist: { text: 'Автор' }, license: { type: 'CC BY-SA 4.0' } } });
+  const bing = { images: [{ startdate: '20261202', urlbase: '/th?id=OHR.Valletta_EN-US1', title: 'Dawn', copyright: 'Valletta, Malta (© A/Getty Images)', copyrightlink: 'https://www.bing.com/search?q=valletta' }] };
+  const mirror = [{ title: 'Penguins', copyright: '© B', fullUrl: 'https://img.peapix.com/abc_1920.jpg', thumbUrl: 'https://img.peapix.com/abc_640.jpg', pageUrl: 'https://peapix.com/bing/1', date: '2026-12-01' }];
   const calls = [];
-  const feed = { '2026/12/02': img(1200, 1800, 'Tall.jpg'), '2026/12/01': img(4000, 2500, 'Wide.jpg') };
-  const fetchFn = async (u) => { calls.push(u); const d = u.split('/featured/')[1]; return { ok: true, json: async () => feed[d] || {} }; };
+  let bingWorks = true;
+  const fetchFn = async (u) => { calls.push(u);
+    if (u.includes('bing.com')) { if (!bingWorks) throw new TypeError('Failed to fetch'); return { ok: true, json: async () => bing }; }
+    return { ok: true, json: async () => mirror }; };
   const now = new Date('2026-12-02T10:00:00Z');
   const p = await ctx.TabixPhoto.get(fetchFn, now);
-  assert.equal(p.day, '2026/12/01', 'вертикальне фото пропущено, взято вчорашнє');
-  assert.ok(p.url.includes('/1920px-Wide.jpg'), 'прев’ю 1920 px');
-  assert.equal(p.artist, 'Автор');
-  assert.equal(calls.length, 2);
-  await ctx.TabixPhoto.get(fetchFn, now);
-  assert.equal(calls.length, 2, 'повторно в той самий день — без мережі');
-  assert.equal(ctx.TabixPhoto._pick({ image: { width: 4000, height: 2500, source: 'https://evil.example/a.jpg' }, thumbnail: { source: 'https://evil.example/t.jpg' } }, 'x'), null, 'чужі адреси відкидаються');
+  assert.equal(p.url, 'https://www.bing.com/th?id=OHR.Valletta_EN-US1_1920x1080.jpg');
+  assert.equal(p.thumb, 'https://www.bing.com/th?id=OHR.Valletta_EN-US1_400x240.jpg');
+  assert.equal(p.day, '2026-12-02'); assert.ok(p.caption.includes('Valletta'));
+  assert.equal(calls.length, 1);
+  await ctx.TabixPhoto.get(fetchFn, new Date('2026-12-02T23:00:00Z'));
+  assert.equal(calls.length, 1, 'сьогоднішнє фото вже є — без мережі');
+  // вебверсія: Bing не пускає — беремо дзеркало
+  const ctx2 = context();
+  vm.runInContext(fs.readFileSync(ROOT + 'potd.js', 'utf8'), ctx2, { filename: 'potd.js' });
+  bingWorks = false;
+  const m = await ctx2.TabixPhoto.get(fetchFn, now);
+  assert.equal(m.url, 'https://img.peapix.com/abc_1920.jpg');
+  const n = calls.length;
+  await ctx2.TabixPhoto.get(fetchFn, new Date('2026-12-02T11:00:00Z'));
+  assert.equal(calls.length, n, 'вчорашнє з дзеркала: повторна перевірка лише через 3 години');
+  await ctx2.TabixPhoto.get(fetchFn, new Date('2026-12-02T14:00:00Z'));
+  assert.ok(calls.length > n, 'через 3 години перевіряє знову');
+  assert.equal(ctx.TabixPhoto._fromBing({ images: [{ startdate: '20261202', urlbase: '//evil.example/x' }] }), null, 'чужі адреси відкидаються');
+  assert.equal(ctx.TabixPhoto._fromMirror([{ fullUrl: 'https://evil.example/a.jpg', thumbUrl: 'https://evil.example/t.jpg', date: '2026-12-01' }]), null);
 });

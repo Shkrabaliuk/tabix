@@ -72,7 +72,7 @@ const TabixI18n = (() => {
       'corner.bl': 'нижній лівий кут', 'corner.br': 'нижній правий кут',
 
       'wall.none': 'Без шпалер', 'wall.potd': 'Фото дня', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець',
-      'wall.credit': 'Фото: {artist} · {license} · Wikimedia Commons',
+      
       'wall.forest': 'Ліс', 'wall.custom': 'Своє фото', 'wall.customChange': 'Своє фото · змінити',
 
       'editor.new': 'Нова плитка',
@@ -204,7 +204,7 @@ const TabixI18n = (() => {
       'corner.bl': 'bottom left corner', 'corner.br': 'bottom right corner',
 
       'wall.none': 'None', 'wall.potd': 'Photo of the day', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate',
-      'wall.credit': 'Photo: {artist} · {license} · Wikimedia Commons',
+      
       'wall.forest': 'Forest', 'wall.custom': 'Your photo', 'wall.customChange': 'Your photo · change',
 
       'editor.new': 'New tile',

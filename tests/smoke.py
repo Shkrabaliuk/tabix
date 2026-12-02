@@ -21,13 +21,11 @@ async def exercise(page, label):
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'current': {'temperature_2m': -3, 'apparent_temperature': -7, 'weather_code': 2, 'is_day': 1}})))
     await page.route('https://geocoding-api.open-meteo.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'results': [{'name': 'Київ', 'admin1': 'Київ', 'country': 'Україна', 'latitude': 50.45, 'longitude': 30.52}]})))
-    potd = {'image': {'title': 'File:Wide.jpg', 'file_page': 'https://commons.wikimedia.org/wiki/File:Wide.jpg',
-        'image': {'source': 'https://upload.wikimedia.org/x/Wide.jpg', 'width': 4000, 'height': 2500},
-        'thumbnail': {'source': 'https://upload.wikimedia.org/x/thumb/960px-Wide.jpg', 'width': 960, 'height': 600},
-        'artist': {'text': 'Тест Автор'}, 'license': {'type': 'CC BY 4.0'}}}
-    await page.route('https://api.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='application/json',
-        headers={'access-control-allow-origin': '*'}, body=json.dumps(potd)))
-    await page.route('https://upload.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='image/webp',
+    bing = {'images': [{'startdate': '20261202', 'urlbase': '/th?id=OHR.TestWide_EN-US1', 'title': 'Тест',
+        'copyright': 'Тестове місце (© Тест Автор/Getty Images)', 'copyrightlink': 'https://www.bing.com/search?q=test'}]}
+    await page.route('https://www.bing.com/HPImageArchive.aspx*', lambda r: r.fulfill(status=200, content_type='application/json',
+        headers={'access-control-allow-origin': '*'}, body=json.dumps(bing)))
+    await page.route('https://www.bing.com/th*', lambda r: r.fulfill(status=200, content_type='image/webp',
         body=(ROOT / 'site' / 'img' / 'uk' / 'hero.webp').read_bytes()))
     await page.reload(); await asyncio.sleep(1.2)
     bm = [{'id': f't{i}', 'name': '', 'url': u, 'icon': 'site', 'bg': 'auto'} for i, u in enumerate(SITES)]
@@ -107,8 +105,8 @@ async def exercise(page, label):
     await page.click('#s-lang button[data-v="uk"]'); await asyncio.sleep(.6)
     check(await page.evaluate("document.querySelector('#settings-title').textContent") == 'Налаштування', 'мова: повернення на українську')
     await page.click('.wall-opt:nth-child(2)'); await asyncio.sleep(1.2)
-    check(await page.evaluate("document.querySelector('#wall-img').style.background.includes('1920px-Wide.jpg')"), 'фото дня: шпалери з Wikimedia Commons')
-    check('Тест Автор' in await page.evaluate("document.querySelector('#wall-credit').hidden ? '' : document.querySelector('#wall-credit').textContent"), 'фото дня: підпис автора й ліцензії')
+    check(await page.evaluate("document.querySelector('#wall-img').style.background.includes('OHR.TestWide_EN-US1_1920x1080.jpg')"), 'фото дня: шпалери з Bing')
+    check('Тест Автор' in await page.evaluate("document.querySelector('#wall-credit').hidden ? '' : document.querySelector('#wall-credit').textContent"), 'фото дня: підпис місця й автора')
     await page.click('.wall-opt:nth-child(1)'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#wall-credit').hidden"), 'фото дня: підпис зникає з іншими шпалерами')
     check(await page.evaluate("getComputedStyle(document.querySelector('.sign')).display") == 'none', 'підпис автора прихований за замовчуванням')
@@ -131,7 +129,7 @@ async def offline(ctx, page):
     await asyncio.sleep(.6)
     await page.reload(); await asyncio.sleep(1.5)
     before = await page.evaluate("[document.querySelectorAll('.cell').length, document.querySelectorAll('.icon.preset').length]")
-    await page.unroute('https://api.open-meteo.com/**'); await page.unroute('https://api.wikimedia.org/**'); await page.unroute('https://upload.wikimedia.org/**')
+    await page.unroute('https://api.open-meteo.com/**'); await page.unroute('https://www.bing.com/HPImageArchive.aspx*'); await page.unroute('https://www.bing.com/th*')
     await ctx.set_offline(True)
     # кеш погоди застарів, а сайти недоступні: так буває, коли ноутбук відкрили без мережі
     await page.evaluate("TabixPlatform.storage.local.set({ weatherCache: null })")

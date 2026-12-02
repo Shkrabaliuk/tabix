@@ -32,7 +32,7 @@ const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c',
 let settings = { ...DEFAULT_SETTINGS };
 let bookmarks = [];
 let customWallpaper = null;
-let photo = null; // фото дня: { url, thumb, artist, license, page, ... } з potd.js
+let photo = null; // фото дня: { url, thumb, title, caption, page, day } з potd.js
 let editing = false;
 
 const $ = (s) => document.querySelector(s);
@@ -401,7 +401,7 @@ function applySettings() {
   credit.hidden = !(has && w === 'potd');
   if (!credit.hidden) {
     credit.href = photo.page;
-    credit.textContent = tr('wall.credit', { artist: photo.artist || 'Wikimedia Commons', license: photo.license || 'Wikimedia Commons' });
+    credit.textContent = photo.caption || photo.title || 'Bing';
     credit.title = photo.title;
   }
   document.body.classList.toggle('credit-right', settings.corner === 'bl');
