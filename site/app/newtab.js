@@ -601,20 +601,23 @@ controls.addEventListener('focusin', () => showControls(true));
 controls.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget)) hideSoon(); });
 controls.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideSoon(); });
 document.addEventListener('pointerdown', (e) => {
-  if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open || wallDlg.open) return;
+  if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open || wallDlg.open || aboutDlg.open) return;
   showControls(false);
 });
 $('#t-wall').addEventListener('click', () => { showControls(false); wallTab = null; syncSettingsUi(); wallDlg.showModal(); });
 wallDlg.addEventListener('click', (e) => { if (e.target === wallDlg) wallDlg.close(); });
 $('#t-add').addEventListener('click', () => { showControls(false); openEditor(null); });
 $('#t-edit').addEventListener('click', () => setEditing(true));
+const aboutDlg = $('#about');
+$('#t-about').addEventListener('click', () => { showControls(false); aboutDlg.showModal(); });
+aboutDlg.addEventListener('click', (e) => { if (e.target === aboutDlg) aboutDlg.close(); });
 $('#t-settings').addEventListener('click', () => { showControls(false); TabixCloud.warmup(); syncSettingsUi(); settingsDlg.showModal(); });
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
   if (e.key === 'Escape' && drag) { endDrag(false); return; }
-  if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open && !wallDlg.open) setEditing(false);
-  if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && !wallDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
+  if (e.key === 'Escape' && editing && !editor.open && !settingsDlg.open && !wallDlg.open && !aboutDlg.open) setEditing(false);
+  if (e.key === '/' && !typing && !editor.open && !settingsDlg.open && !wallDlg.open && !aboutDlg.open && settings.search) { e.preventDefault(); $('#q').focus(); }
 });
 
 /* ---------- Акаунт ---------- */

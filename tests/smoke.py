@@ -63,7 +63,7 @@ async def exercise(page, label):
     check(await page.evaluate("getComputedStyle(document.querySelector('#controls')).opacity") == '1', 'стрілка біля краю висуває меню')
     order_ok = await page.evaluate("""(() => { const ids = [...document.querySelectorAll('#tools .tool')].filter(b => !b.hidden).map(b => [b.id, b.getBoundingClientRect().x]);
       ids.sort((a, b) => a[1] - b[1]); return ids.map(x => x[0]).join(','); })()""")
-    check(order_ok == 't-edit,t-wall,t-settings', f'панель: значки по порядку, шестерня біля краю ({order_ok})')
+    check(order_ok == 't-edit,t-wall,t-about,t-settings', f'панель: значки по порядку, шестерня біля краю ({order_ok})')
     check(await page.evaluate("[...document.querySelectorAll('#tools .tool')].every(b => b.title && b.getAttribute('aria-label'))"), 'панель: у значків є підказки')
     await page.click('#t-edit'); await asyncio.sleep(.2)
     check(await page.evaluate("document.body.classList.contains('editing')"), 'режим редагування')
@@ -141,6 +141,10 @@ async def exercise(page, label):
     await page.keyboard.press('Escape'); await asyncio.sleep(.2)
     check(await page.evaluate("!document.querySelector('#wallpapers').open"), 'вікно шпалер закривається Esc')
     await reveal(page); await page.click('#t-settings'); await asyncio.sleep(.3)
+    check(await page.evaluate("!document.querySelector('#settings #about-ver')"), '«Про Tabix» винесено з налаштувань')
+    await page.keyboard.press('Escape'); await asyncio.sleep(.3)
+    await reveal(page); await page.click('#t-about'); await asyncio.sleep(.3)
+    check(await page.evaluate("document.querySelector('#about').open"), 'вікно «Про Tabix» відкривається значком «і»')
     check(await page.evaluate("!document.querySelector('.sign') && !document.querySelector('#s-sign')"), 'підпису автора немає')
     check(await page.evaluate("document.querySelector('.row.links a[href^=\"https://tabix.web.app\"]') !== null"), 'посилання на сайт у «Про Tabix»')
     if await page.evaluate("TabixPlatform.kind") == 'extension':
@@ -156,6 +160,8 @@ async def exercise(page, label):
     else:
         check(await page.evaluate("document.querySelector('#b-update').hidden"), 'вебверсія: кнопки оновлення немає')
     check(await page.evaluate("/^0\\.\\d+\\.\\d+$/.test(document.querySelector('#about-ver').textContent)"), 'версія в «Про Tabix»')
+    await page.keyboard.press('Escape'); await asyncio.sleep(.3)
+    await reveal(page); await page.click('#t-settings'); await asyncio.sleep(.3)
     await asyncio.sleep(.8)
     check(await page.evaluate("!!window.TabixFirebase"), 'Firebase підвантажується при відкритті налаштувань')
     await page.fill('#s-city', 'Киї'); await asyncio.sleep(.8); await page.keyboard.press('Enter'); await asyncio.sleep(.5)

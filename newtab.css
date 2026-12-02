@@ -268,7 +268,7 @@ dialog[open] { animation: pop .22s cubic-bezier(.2, .8, .2, 1); }
   padding: 24px 32px 28px; display: flex; flex-direction: column; gap: 22px;
 }
 #editor .sheet { width: min(580px, calc(100vw - 32px)); }
-#wallpapers .sheet { width: min(480px, calc(100vw - 32px)); }
+#wallpapers .sheet, #about .sheet { width: min(480px, calc(100vw - 32px)); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; }
 .sheet-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
 .x { width: 32px; height: 32px; border-radius: 16px; border: 0; background: var(--fill); color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -451,3 +451,16 @@ body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 2
 .wall-note { margin: -4px 2px 0; font-size: 13px; color: var(--muted); }
 .wall-note[hidden], #wall-adjust[hidden] { display: none; }
 #wallpapers .sheet section { display: flex; flex-direction: column; gap: 14px; }
+
+/* Прокрутка у вікнах: тонка, у кольорах теми, не залазить на заокруглені кути */
+.sheet::-webkit-scrollbar, .ggrid::-webkit-scrollbar, .city-list::-webkit-scrollbar { width: 12px; }
+.sheet::-webkit-scrollbar-track, .ggrid::-webkit-scrollbar-track, .city-list::-webkit-scrollbar-track { background: transparent; margin: 22px 0; }
+.sheet::-webkit-scrollbar-thumb, .ggrid::-webkit-scrollbar-thumb, .city-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 8px;
+  border: 4px solid transparent; background-clip: padding-box;
+}
+.sheet::-webkit-scrollbar-thumb:hover, .ggrid::-webkit-scrollbar-thumb:hover, .city-list::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--muted) 75%, transparent); }
+.ggrid::-webkit-scrollbar-track, .city-list::-webkit-scrollbar-track { margin: 6px 0; }
+@supports not selector(::-webkit-scrollbar) {
+  .sheet, .ggrid, .city-list { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+}

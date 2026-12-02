@@ -93,7 +93,7 @@
 
 **Повний опис, українською:**
 
-> Змінюємо нову вкладку браузера на сітку великих плиток з вашими сайтами. Поруч лише потрібне: пошук, погода й синхронізація між пристроями.
+> Змінюємо нову вкладку браузера на сітку великих плиток з вашими сайтами. Під рукою лише потрібне.
 >
 > • Готові плитки з фірмовим кольором і знаком для понад 250 популярних сайтів. Для решти беремо значок із самого сайту й підбираємо під нього колір.
 > • Додавайте сайт кнопкою на панелі, правим кліком або клавішами Alt+Shift+D.
@@ -107,7 +107,7 @@
 
 **Повний опис, англійською:**
 
-> We turn your browser's new tab into a grid of big tiles for your sites. Only what you need next to them: search, weather and sync across devices.
+> We turn your browser's new tab into a grid of big tiles for your sites. Only what you need, right at hand.
 >
 > • Ready tiles with brand colours and marks for 250+ popular sites. For the rest we take the icon from the site itself and match the tile colour to it.
 > • Add a site with the toolbar button, a right-click or Alt+Shift+D.
