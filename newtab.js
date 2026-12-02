@@ -402,7 +402,7 @@ function applySettings() {
     img.style.filter = isImage && settings.blur ? `blur(${settings.blur}px)` : 'none';
     $('#wall-dim').style.opacity = isImage ? settings.dim / 100 : 0;
   }
-  // підпис автора фото дня (вимога ліцензій Commons)
+  // підпис фото дня: місце й автор, посилання на сторінку Bing
   const credit = $('#wall-credit');
   credit.hidden = !(has && w === 'potd');
   if (!credit.hidden) {

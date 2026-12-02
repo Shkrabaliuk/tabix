@@ -102,7 +102,6 @@ body.no-search.no-weather .topbar { display: none; }
 .w-icon[data-kind="drizzle"], .w-icon[data-kind="rain"], .w-icon[data-kind="thunder"] { color: #3b8cff; }
 .w-icon[data-kind="snow"], .w-icon[data-kind="sleet"] { color: #6fb8ff; }
 .mi { display: inline-flex; line-height: 0; }
-.mi.heart { color: #e5484d; vertical-align: -2px; }
 .w-temp, .w-city { line-height: 1; text-box: trim-both cap alphabetic; } /* центр по висоті великих літер, а не по рядку */
 .w-temp { font-size: calc(var(--bar-h) * .34); font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .w-city { margin-left: calc(var(--bar-h) * .12); font-size: calc(var(--bar-h) * .27); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

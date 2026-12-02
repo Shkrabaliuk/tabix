@@ -82,11 +82,6 @@ p { margin: 0; }
 .btn.secondary { background: var(--alternate-background); color: var(--text); }
 .btn:hover { filter: brightness(1.06); }
 .meta { margin-top: 16px; font-size: 14px; color: var(--secondary-text); }
-.shot {
-  border-radius: var(--medium-radius);
-  box-shadow: 0 0 0 1px rgba(100,100,110,.1), 0 24px 48px -12px rgba(0,0,0,.08);
-}
-.hero-shot { margin-top: 64px; width: 100%; }
 
 /* ---------- Дві колонки ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
@@ -95,8 +90,7 @@ p { margin: 0; }
 .more { display: inline-block; margin-top: 16px; font-size: 17px; }
 .card { background: var(--alternate-background); border-radius: var(--card-radius); padding: 40px; }
 .card.media { padding: 40px 32px; }
-.card.media .shot { width: 100%; }
-
+.card.media 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; text-align: center; padding: 56px 40px; }
 .num { font-family: var(--serif); font-size: 64px; line-height: 1.1; letter-spacing: -1.28px; color: var(--text); }
 .cap { font-size: 17px; color: var(--secondary-text); margin-top: 8px; }
