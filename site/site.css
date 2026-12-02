@@ -199,3 +199,16 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 }
 
 .heart { color: #e5484d; display: inline-flex; vertical-align: -2px; }
+
+/* Форма «Написати нам» */
+.contact { display: grid; gap: 20px; max-width: 560px; margin-top: 32px; }
+.contact label { display: grid; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.contact .opt { font-weight: 400; color: var(--secondary-text); }
+.contact input, .contact textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--alternate-background); padding: 12px 14px; border-radius: var(--medium-radius); border: 0; box-shadow: inset 0 0 0 1px var(--separator); resize: vertical; }
+.contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--highlight); outline-offset: 1px; }
+.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact button { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+.contact button:disabled { opacity: .6; cursor: default; }
+.form-status { min-height: 1.5em; margin: 0; color: var(--secondary-text); }
+.form-status[data-kind="ok"] { color: #1f8f4e; }
+.form-status[data-kind="error"] { color: #c62828; }

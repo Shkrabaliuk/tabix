@@ -58,5 +58,7 @@
   "newsTitle": "What’s new — Tabix",
   "newsDesc": "The main changes in each version of Tabix.",
   "lookGraphite": "Graphite",
-  "lookSlate": "Slate"
+  "lookSlate": "Slate",
+  "contactTitle": "Write to us — Tabix",
+  "contactDesc": "A question, an idea or a problem with Tabix: write, and we’ll reply by email."
 }

@@ -60,6 +60,7 @@ const TabixI18n = (() => {
       'settings.signature': 'Підпис автора внизу сторінки',
       'settings.feedback': 'Написати відгук',
       'link.privacy': 'https://tabix.web.app/privacy',
+      'link.contact': 'https://tabix.web.app/contact',
       'link.site': 'https://tabix.web.app/',
 
       'opt.narrow': 'Вузька', 'opt.normal': 'Звичайна', 'opt.wideF': 'Широка',
@@ -192,6 +193,7 @@ const TabixI18n = (() => {
       'settings.signature': 'Author credit at the bottom',
       'settings.feedback': 'Send feedback',
       'link.privacy': 'https://tabix.web.app/en/privacy',
+      'link.contact': 'https://tabix.web.app/en/contact',
       'link.site': 'https://tabix.web.app/en/',
 
       'opt.narrow': 'Narrow', 'opt.normal': 'Normal', 'opt.wideF': 'Wide',

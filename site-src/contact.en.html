@@ -1,0 +1,23 @@
+<main>
+  <section class="doc">
+    <h1>Write to us</h1>
+    <p class="lead">A question, an idea or something not working? Write, and we’ll reply to your email.</p>
+
+    <form id="contact" class="contact" data-key="{{contactKey}}" data-lang="en" novalidate>
+      <label><span class="lbl">Your name <span class="opt">(optional)</span></span>
+        <input name="name" type="text" autocomplete="name" maxlength="80">
+      </label>
+      <label><span class="lbl">Email for the reply</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="120">
+      </label>
+      <label><span class="lbl">Message</span>
+        <textarea name="message" rows="7" required maxlength="5000"></textarea>
+      </label>
+      <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit">Send</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="meta">Your message reaches the author of Tabix as an email through the Web3Forms service. See <a href="{{base}}/privacy">Privacy</a> for details.</p>
+  </section>
+</main>

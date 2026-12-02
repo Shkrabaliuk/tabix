@@ -58,12 +58,17 @@ _mat = _json.loads(re.search(r'const P = (\{.*?\});', (root / 'material.js').rea
 MATERIAL_SVG = lambda name, size: (f'<svg width="{size}" height="{size}" viewBox="0 -960 960 960" fill="currentColor" '
                                    f'aria-hidden="true"><path d="{_mat[name]}"/></svg>')
 LANGS = {'uk': '', 'en': '/en'}  # мова → префікс адреси
+# Ключ доступу Web3Forms для форми «Написати нам». Він публічний за задумом сервісу (лише дозволяє
+# надсилати листи на пошту власника), тому лежить у site-src/config.json, а не в секретах.
+CONFIG = _json.loads((SRC / 'config.json').read_text())
+if not CONFIG.get('web3formsKey'):
+    print('УВАГА: site-src/config.json → web3formsKey порожній, форма «Написати нам» не надсилатиме листів')
 
 def render(name, lang, page):
     t = _json.loads((SRC / f'{lang}.json').read_text())
     other = 'en' if lang == 'uk' else 'uk'
     vars_ = {'lang': lang, 'base': LANGS[lang], 'version': ver, 'page': page,
-             'otherLang': other, 'otherBase': LANGS[other]}
+             'otherLang': other, 'otherBase': LANGS[other], 'contactKey': CONFIG.get('web3formsKey', '')}
     html = (SRC / f'{name}.html').read_text()
     html = html.replace('{{page}}', page).replace('{{lang}}', lang)  # спершу — бо входять в імена include і ключів
     for _ in range(3):  # вкладені include
@@ -81,6 +86,6 @@ for lang, base in LANGS.items():
     out = root / 'site' / base.strip('/')
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(render('index', lang, ''))
-    for page in ('install', 'docs', 'news', 'privacy'):
+    for page in ('install', 'docs', 'news', 'privacy', 'contact'):
         (out / f'{page}.html').write_text(render('page', lang, page))
 print('сторінки сайту зібрано:', ', '.join(LANGS))
