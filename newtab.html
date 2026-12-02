@@ -120,48 +120,48 @@
       </header>
 
       <section>
-        <h3 data-i18n="settings.account">Акаунт і синхронізація</h3>
-        <div class="group" id="account"></div>
+        <h3 data-i18n="settings.look">Вигляд</h3>
+        <div class="group">
+          <div class="row"><span data-i18n="settings.theme">Тема</span><div class="seg" id="s-theme" data-key="theme"></div></div>
+          <div class="row"><span data-i18n="settings.lang">Мова</span><div class="seg" id="s-lang" data-key="lang"></div></div>
+        </div>
       </section>
 
       <section>
-        <h3 data-i18n="settings.weather">Погода</h3>
+        <h3 data-i18n="settings.tiles">Плитки</h3>
         <div class="group">
-          <label class="row"><span data-i18n="settings.showWeather">Показувати погоду</span><input id="s-weather" type="checkbox" class="switch"></label>
-          <div class="row city-row weather-only">
+          <div class="row"><span data-i18n="settings.columns">Плиток у ряд</span><div class="seg" id="s-cols" data-key="columns"></div></div>
+          <div class="row"><span data-i18n="settings.width">Ширина сітки</span><div class="seg" id="s-width" data-key="width"></div></div>
+          <div class="row"><span data-i18n="settings.gap">Відступи між плитками</span><div class="seg" id="s-gap" data-key="gap"></div></div>
+          <label class="row"><span data-i18n="settings.labels">Назви під плитками</span><input id="s-labels" type="checkbox" class="switch"></label>
+          <div class="row"><span data-i18n="settings.openIn">Відкривати сайт</span><div class="seg" id="s-openin" data-key="openIn"></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-i18n="settings.screen">На екрані</h3>
+        <div class="group">
+          <label class="row"><span data-i18n="settings.search">Рядок пошуку</span><input id="s-search" type="checkbox" class="switch"></label>
+          <label class="row"><span data-i18n="settings.weather">Погода</span><input id="s-weather" type="checkbox" class="switch"></label>
+          <div class="row city-row weather-only sub">
             <span data-i18n="settings.city">Місто</span>
             <div class="city-box">
               <input id="s-city" type="text" placeholder="Почніть вводити назву" autocomplete="off" aria-label="Місто для погоди" data-i18n-attr="placeholder:settings.cityPlaceholder; aria-label:settings.cityLabel">
               <ul id="s-city-list" class="city-list" hidden></ul>
             </div>
           </div>
-          <label class="row weather-only"><span data-i18n="settings.cityName">Назва міста поруч із температурою</span><input id="s-city-name" type="checkbox" class="switch"></label>
-        </div>
-      </section>
-
-      <section>
-        <h3 data-i18n="settings.grid">Сітка</h3>
-        <div class="group">
-          <div class="row"><span data-i18n="settings.columns">Плиток у ряд</span><div class="seg" id="s-cols" data-key="columns"></div></div>
-          <div class="row"><span data-i18n="settings.width">Ширина сітки</span><div class="seg" id="s-width" data-key="width"></div></div>
-          <div class="row"><span data-i18n="settings.gap">Відступи між плитками</span><div class="seg" id="s-gap" data-key="gap"></div></div>
-          <label class="row"><span data-i18n="settings.labels">Назви під плитками</span><input id="s-labels" type="checkbox" class="switch"></label>
+          <label class="row weather-only sub"><span data-i18n="settings.cityName">Назва міста поруч із температурою</span><input id="s-city-name" type="checkbox" class="switch"></label>
           <div class="row"><span data-i18n="settings.addAt">Кнопка «Додати плитку»</span><div class="seg" id="s-addat" data-key="addAt"></div></div>
-          <div class="row"><span data-i18n="settings.openIn">Відкривати сайт</span><div class="seg" id="s-openin" data-key="openIn"></div></div>
-        </div>
-      </section>
-
-      <section>
-        <h3 data-i18n="settings.look">Вигляд</h3>
-        <div class="group">
-          <div class="row"><span data-i18n="settings.lang">Мова</span><div class="seg" id="s-lang" data-key="lang"></div></div>
-          <div class="row"><span data-i18n="settings.theme">Тема</span><div class="seg" id="s-theme" data-key="theme"></div></div>
           <div class="row tall">
             <span class="two"><span data-i18n="settings.menu">Панель Tabix</span><small id="corner-name"></small></span>
             <div id="s-corner" class="corners"></div>
           </div>
-          <label class="row"><span data-i18n="settings.search">Рядок пошуку</span><input id="s-search" type="checkbox" class="switch"></label>
         </div>
+      </section>
+
+      <section>
+        <h3 data-i18n="settings.account">Акаунт і синхронізація</h3>
+        <div class="group" id="account"></div>
       </section>
 
     </form>

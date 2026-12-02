@@ -488,3 +488,6 @@ body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 2
 .group.links .link-row:first-child { border-radius: 14px 14px 0 0; }
 .group.links .link-row:last-child { border-radius: 0 0 14px 14px; }
 .support-note { flex: 1; color: var(--muted); font-size: 13px; }
+/* Підпорядковані рядки (місто й назва міста під «Погода») трохи зсунуті: видно, до чого вони належать */
+.row.sub { padding-left: 32px; }
+.row.sub > span:first-child { color: var(--text-2); }

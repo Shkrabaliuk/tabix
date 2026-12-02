@@ -505,7 +505,8 @@ function syncSettingsUi() {
     b.addEventListener('click', () => { settings.corner = v; saveSettings(); applySettings(); syncSettingsUi(); });
     cs.append(b);
   }
-  $('#corner-name').textContent = tr('settings.menuCorner', { corner: tr('corner.' + settings.corner) });
+  const cn = tr('corner.' + settings.corner);
+  $('#corner-name').textContent = cn.charAt(0).toUpperCase() + cn.slice(1); // «Нижній правий кут»
 }
 
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
