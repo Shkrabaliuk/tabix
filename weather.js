@@ -37,14 +37,20 @@ async function fetchWeather(c) {
   const cached = (await TabixPlatform.storage.local.get('weatherCache')).weatherCache;
   if (cached && cached.key === key && Date.now() - cached.t < WEATHER_TTL) return cached.data;
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day&timezone=auto`;
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('weather ' + r.status);
+  let r;
+  try { r = await fetch(url); } catch (e) { r = null; }
+  if (!r || !r.ok) {
+    // немає мережі: показуємо останні відомі дані, якщо їм не більше 6 годин
+    if (cached && cached.key === key && Date.now() - cached.t < 6 * 3600 * 1000) return cached.data;
+    throw new Error('weather ' + (r ? r.status : 'offline'));
+  }
   const data = (await r.json()).current;
   const entry = { key, t: Date.now(), data };
   TabixPlatform.storage.local.set({ weatherCache: entry });
   return data;
 }
 async function update(settings) {
+  lastSettings = settings;
   const el = $('#weather');
   clearTimeout(weatherTimer);
   if (!settings.weather || !settings.city) { el.hidden = true; return; }
@@ -69,6 +75,9 @@ async function update(settings) {
   }
   weatherTimer = setTimeout(() => update(settings), WEATHER_TTL);
 }
+// мережа повернулась — оновлюємо погоду одразу, не чекаючи 20 хвилин
+let lastSettings = null;
+if (typeof window !== 'undefined') window.addEventListener('online', () => { if (lastSettings) update(lastSettings); });
 
 
 /* Пошук міста в налаштуваннях */

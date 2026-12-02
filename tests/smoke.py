@@ -122,6 +122,38 @@ async def exercise(page, label):
     await page.keyboard.press('Escape')
     check(not errs, 'без помилок JS' + ('' if not errs else ': ' + errs[0]))
 
+async def offline(ctx, page):
+    """Без інтернету розширення мусить показати свої плитки, а не помилку."""
+    print('Розширення без інтернету')
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)))
+    await page.evaluate("(async () => TabixStore.saveSettings({ ...(await TabixStore.loadSettings()), wallpaper: 'potd', lang: 'uk' }))()")
+    await asyncio.sleep(.6)
+    await page.reload(); await asyncio.sleep(1.5)
+    before = await page.evaluate("[document.querySelectorAll('.cell').length, document.querySelectorAll('.icon.preset').length]")
+    await page.unroute('https://api.open-meteo.com/**'); await page.unroute('https://api.wikimedia.org/**'); await page.unroute('https://upload.wikimedia.org/**')
+    await ctx.set_offline(True)
+    # кеш погоди застарів, а сайти недоступні: так буває, коли ноутбук відкрили без мережі
+    await page.evaluate("TabixPlatform.storage.local.set({ weatherCache: null })")
+    await page.reload(); await asyncio.sleep(2)
+    after = await page.evaluate("[document.querySelectorAll('.cell').length, document.querySelectorAll('.icon.preset').length]")
+    check(after[0] == before[0] and after[0] > 0, f'офлайн: усі плитки на місці ({after[0]} з {before[0]})')
+    check(await page.evaluate("[...document.querySelectorAll('.cell .label')].every((l) => l.textContent.trim().length > 0)"), 'офлайн: назви плиток є')
+    check(after[1] == before[1], 'офлайн: готові плитки зі своїми знаками')
+    check(await page.evaluate("document.querySelector('#w-temp').textContent") == '—', 'офлайн без даних погоди: тире замість температури')
+    check(await page.evaluate("document.body.classList.contains('has-wall')"), 'офлайн: фото дня з кешу')
+    await page.evaluate("""(async () => { const s = await TabixStore.loadSettings(); const c = s.city;
+      await TabixPlatform.storage.local.set({ weatherCache: { key: c.lat.toFixed(3) + ',' + c.lon.toFixed(3), t: Date.now() - 3600e3,
+        data: { temperature_2m: 7, apparent_temperature: 5, weather_code: 3, is_day: 1 } } }); })()""")
+    await page.reload(); await asyncio.sleep(1.5)
+    check(await page.evaluate("document.querySelector('#w-temp').textContent") == '7°', 'офлайн: остання відома погода (годину тому)')
+    await page.click('#app-btn'); await asyncio.sleep(.3)
+    check(await page.evaluate("document.querySelector('.appmenu').classList.contains('open')"), 'офлайн: меню працює')
+    await page.keyboard.press('Escape'); await asyncio.sleep(.2)
+    await page.screenshot(path=str(ROOT / '.shots' / 'offline.png'))
+    check(not errs, 'офлайн: без помилок JS' + ('' if not errs else ': ' + errs[0]))
+    await ctx.set_offline(False)
+
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8790', '-d', str(ROOT / 'site')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build-site.py')], check=True, stdout=subprocess.DEVNULL)
@@ -134,6 +166,7 @@ async def main():
                 await ctx.route('**/*', lambda r: r.abort() if any(h in r.request.url.split('/')[2] for h in ('googleapis', 'firebaseapp', 'firebaseio', 'gstatic', 'google.com')) else r.continue_())
                 page = await ctx.new_page(); await page.goto('chrome://newtab')
                 await exercise(page, 'Розширення')
+                await offline(ctx, page)
                 await ctx.close()
             b = await p.chromium.launch(executable_path=CHROME, args=['--headless=new'])
             page = await b.new_page(viewport={'width': 1280, 'height': 900})
