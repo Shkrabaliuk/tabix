@@ -13,6 +13,8 @@ for f in ['newtab.css', 'platform.js', 'material.js', 'i18n.js', 'util.js', 'sto
 svg_out = app / 'presets' / 'svg'
 shutil.rmtree(svg_out, ignore_errors=True)
 shutil.copytree(root / 'presets' / 'svg', svg_out)
+shutil.rmtree(app / 'wallpapers', ignore_errors=True)
+shutil.copytree(root / 'wallpapers', app / 'wallpapers')  # «Рельєф»: світла й темна версії
 (app / 'icons').mkdir(exist_ok=True)
 for f in (root / 'icons').glob('*.png'):
     shutil.copy(f, app / 'icons' / f.name)

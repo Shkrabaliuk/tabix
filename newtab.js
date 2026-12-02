@@ -393,9 +393,11 @@ function applySettings() {
   // фон
   const w = settings.wallpaper;
   const assets = { photo, custom: customWallpaper, texture: customTexture };
-  const ws = TabixWallpaper.style(w, assets);
+  const ws = TabixWallpaper.style(w, assets, dark);
   const has = ws.has;
   document.body.classList.toggle('has-wall', has);
+  // світлий текст і темне скло — лише на темних шпалерах; на світлих усе як у звичайній світлій темі
+  document.body.classList.toggle('wall-dark', has && ws.dark);
   if (has) {
     $('#wall-img').style.background = ws.background;
     $('#wall-img').style.filter = ws.adjustable && settings.blur ? `blur(${settings.blur}px)` : 'none';
@@ -454,7 +456,8 @@ function syncSettingsUi() {
     kinds.append(b);
   }
   $('#wall-note').hidden = wallTab !== 'texture';
-  $('#wall-adjust').hidden = wallTab !== 'image';
+  // розмиття й затемнення — лише коли вибрано фото (фото дня або своє)
+  $('#wall-adjust').hidden = !(wallTab === 'image' && WALLPAPERS[settings.wallpaper].photo);
   const walls = $('#walls');
   walls.textContent = '';
   for (const [k, w] of Object.entries(WALLPAPERS)) {
@@ -466,7 +469,7 @@ function syncSettingsUi() {
     b.className = 'wall-opt' + (upload ? ' upload' : '') + (settings.wallpaper === k ? ' on' : '');
     const t = document.createElement('span');
     t.className = 'thumb';
-    const th = TabixWallpaper.thumb(k, { photo, custom: customWallpaper, texture: customTexture });
+    const th = TabixWallpaper.thumb(k, { photo, custom: customWallpaper, texture: customTexture }, document.documentElement.dataset.theme === 'dark');
     if (th.icon) t.innerHTML = TabixMaterial.svg(th.icon, 28); else t.style.background = th.background;
     if (k === 'potd') { t.dataset.potd = '1'; if (!photo) loadPhoto(); }
     const n = document.createElement('span');

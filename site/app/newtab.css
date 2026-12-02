@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Фон ---------- */
 #wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
-body.has-wall #wall { display: block; }
+body.has-wall #wall { display: block; } /* інші body.wall-dark правила — лише для темних шпалер */
 #wall-img { position: absolute; inset: -60px; background-size: cover; background-position: center; }
 #wall-dim { position: absolute; inset: 0; background: #000; opacity: .2; }
 #wall-credit {
@@ -168,8 +168,8 @@ body:not(.editing) .tile:hover .icon,
 /* при наведенні назва лише трохи змінює відтінок, у бік основного тексту теми */
 .tile:hover .label { color: color-mix(in srgb, var(--text-2) 55%, var(--text)); }
 body.no-labels .label { display: none; }
-body.has-wall .label { color: rgba(255, 255, 255, .88); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
-body.has-wall .tile:hover .label { color: #fff; }
+body.wall-dark .label { color: rgba(255, 255, 255, .88); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+body.wall-dark .tile:hover .label { color: #fff; }
 
 .add {
   container-type: inline-size;
@@ -179,7 +179,7 @@ body.has-wall .tile:hover .label { color: #fff; }
 }
 .add svg { width: 22cqw; height: auto; }
 .add:hover { background: var(--fill); }
-body.has-wall .add { border-color: rgba(255, 255, 255, .5); color: rgba(255, 255, 255, .85); }
+body.wall-dark .add { border-color: rgba(255, 255, 255, .5); color: rgba(255, 255, 255, .85); }
 
 /* ---------- Режим редагування ---------- */
 @keyframes jig { 0% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } 100% { transform: rotate(-1deg); } }
@@ -195,7 +195,7 @@ body.editing .cell:nth-child(2n) { animation-delay: -.15s; }
 }
 body.editing .del { display: flex; }
 #edit-hint { margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
-body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
+body.wall-dark #edit-hint { color: rgba(255, 255, 255, .85); }
 
 /* ---------- Кнопки керування ---------- */
 #controls {
@@ -226,8 +226,8 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 #t-settings .mi svg { transition: transform .35s ease; }
 #t-settings:hover .mi svg { transform: rotate(60deg); }
 body.editing .tools { display: none; }
-body.has-wall .tool { color: rgba(255, 255, 255, .85); }
-body.has-wall .tool:hover, body.has-wall .tool.on { color: #fff; background: rgba(255, 255, 255, .16); }
+body.wall-dark .tool { color: rgba(255, 255, 255, .85); }
+body.wall-dark .tool:hover, body.wall-dark .tool.on { color: #fff; background: rgba(255, 255, 255, .16); }
 
 #controls { align-items: center; }
 #controls[data-corner$="l"] { flex-direction: row-reverse; }
@@ -251,7 +251,7 @@ body:not(.menu-shown):not(.editing) #controls:not(:focus-within)[data-corner$="l
 #menu-handle[data-corner^="b"] { bottom: 24px; }
 #menu-handle[data-corner^="t"] { top: 24px; }
 body.menu-shown #menu-handle, body.editing #menu-handle { opacity: 0; pointer-events: none; }
-body.has-wall #menu-handle { color: rgba(255, 255, 255, .8); }
+body.wall-dark #menu-handle { color: rgba(255, 255, 255, .8); }
 @media (prefers-reduced-motion: reduce) { #controls, #menu-handle { transition: none; } }
 
 .btn-link { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
@@ -447,7 +447,7 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 #b-update[hidden] { display: none; }
 /* На шпалерах панель і стрілка — темне скло з розмиттям, крізь яке видно шпалери */
-body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 28, .42); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .25); }
+body.wall-dark #controls, body.wall-dark #menu-handle { background: rgba(24, 24, 28, .42); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .25); }
 /* У вікні шпалер фон не розмиваємо: зміни видно одразу за вікном */
 #wallpapers::backdrop { background: rgba(0, 0, 0, .12); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .wall-note { margin: -4px 2px 0; font-size: 13px; color: var(--muted); }

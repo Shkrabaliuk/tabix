@@ -50,7 +50,7 @@ test('isNewerVersion порівнює числа, а не рядки', () => {
 
 test('шпалери: колір, текстура, зображення; без картинки шпалер немає', () => {
   const c = context();
-  const st = (id, a) => JSON.parse(run(c, `JSON.stringify(TabixWallpaper.style(${JSON.stringify(id)}, ${JSON.stringify(a || {})}))`));
+  const st = (id, a, dark = true) => JSON.parse(run(c, `JSON.stringify(TabixWallpaper.style(${JSON.stringify(id)}, ${JSON.stringify(a || {})}, ${dark}))`));
   assert.equal(st('none').has, false);
   assert.deepEqual([st('graphite').has, st('graphite').kind, st('graphite').adjustable], [true, 'color', false]);
   assert.equal(st('grid').kind, 'texture');
@@ -62,6 +62,14 @@ test('шпалери: колір, текстура, зображення; без
   assert.ok(t.has && t.background.includes('repeat') && !t.adjustable);
   assert.equal(st('custom', { custom: 'javascript:alert(1)' }).has, false, 'лише data-URL картинок');
   assert.equal(JSON.parse(run(c, `JSON.stringify(TabixWallpaper.thumb('custom', {}))`)).icon, 'upload');
+  // колір, текстура й «Рельєф» підлаштовуються під тему; фото завжди «темні»
+  assert.notEqual(st('graphite', {}, true).background, st('graphite', {}, false).background);
+  assert.equal(st('graphite', {}, false).dark, false, 'світла тема — світлі шпалери');
+  assert.ok(st('topo', {}, false).background.includes('topo-light') && st('topo', {}, true).background.includes('topo-dark'));
+  assert.equal(st('potd', { photo: { url: 'https://www.bing.com/x.jpg' } }, false).dark, true, 'на фото текст завжди світлий');
+  for (const [id, w] of Object.entries(JSON.parse(run(c, 'JSON.stringify(TabixSettings.WALLPAPERS)')))) {
+    if (!w.photo && id !== 'none' && id !== 'texture') assert.ok(w.dark && w.light, id + ': є обидві версії');
+  }
 });
 
 test('isDataImage пропускає лише base64-картинки', () => {

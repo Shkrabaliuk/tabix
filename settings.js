@@ -26,25 +26,30 @@ const DEFAULTS = {
 };
 
 /* Шпалери трьох видів (ADR 0013): колір, текстура (маленький візерунок, що повторюється), зображення.
-   Усі кольори й текстури темні: на них білі підписи плиток читаються однаково добре. */
-const tex = (base, layer) => `${layer}, ${base}`;
+   Колір, текстури й «Рельєф» мають дві версії — під світлу й темну тему (dark / light);
+   фото (фото дня, своє) однакові в обох темах. */
+const grid = (line) => `linear-gradient(${line} 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, ${line} 1px, transparent 1px) 0 0 / 28px 28px`;
+const dots = (dot) => `radial-gradient(${dot} 1.2px, transparent 1.6px) 0 0 / 22px 22px`;
+const lines = (line) => `repeating-linear-gradient(135deg, ${line} 0 1px, transparent 1px 14px)`;
+const checks = (c) => `conic-gradient(${c} 25%, transparent 0 50%, ${c} 0 75%, transparent 0) 0 0 / 40px 40px`;
 const WALLPAPERS = {
   // Колір: суцільний фон
-  none:     { kind: 'color', name: 'wall.none', css: '' },
-  graphite: { kind: 'color', name: 'wall.graphite', css: '#1c1c1f' },
-  slate:    { kind: 'color', name: 'wall.slate', css: '#27303c' },
-  navy:     { kind: 'color', name: 'wall.navy', css: '#172a45' },
-  forest:   { kind: 'color', name: 'wall.forest', css: '#1d3328' },
-  plum:     { kind: 'color', name: 'wall.plum', css: '#30243a' },
+  none:     { kind: 'color', name: 'wall.none', dark: '', light: '' },
+  graphite: { kind: 'color', name: 'wall.graphite', dark: '#1c1c1f', light: '#e8e8eb' },
+  slate:    { kind: 'color', name: 'wall.slate', dark: '#27303c', light: '#e1e6ec' },
+  navy:     { kind: 'color', name: 'wall.navy', dark: '#172a45', light: '#dce5f1' },
+  forest:   { kind: 'color', name: 'wall.forest', dark: '#1d3328', light: '#dfeae2' },
+  plum:     { kind: 'color', name: 'wall.plum', dark: '#30243a', light: '#ebe2ef' },
   // Текстура: візерунок повторюється по всьому екрану
-  grid:     { kind: 'texture', name: 'wall.grid', css: tex('#1f2631', 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px') },
-  dots:     { kind: 'texture', name: 'wall.dots', css: tex('#1c1c1f', 'radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.6px) 0 0 / 22px 22px') },
-  lines:    { kind: 'texture', name: 'wall.lines', css: tex('#22262e', 'repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 14px)') },
-  checks:   { kind: 'texture', name: 'wall.checks', css: tex('#262b33', 'conic-gradient(rgba(255,255,255,.045) 25%, transparent 0 50%, rgba(255,255,255,.045) 0 75%, transparent 0) 0 0 / 40px 40px') },
-  texture:  { kind: 'texture', name: 'wall.texture', css: '' }, // своя текстура (storage.local 'texture')
+  grid:     { kind: 'texture', name: 'wall.grid', dark: `${grid('rgba(255,255,255,.06)')}, #1f2631`, light: `${grid('rgba(0,0,0,.06)')}, #eef1f5` },
+  dots:     { kind: 'texture', name: 'wall.dots', dark: `${dots('rgba(255,255,255,.14)')}, #1c1c1f`, light: `${dots('rgba(0,0,0,.14)')}, #f1f1f3` },
+  lines:    { kind: 'texture', name: 'wall.lines', dark: `${lines('rgba(255,255,255,.05)')}, #22262e`, light: `${lines('rgba(0,0,0,.05)')}, #eff0f3` },
+  checks:   { kind: 'texture', name: 'wall.checks', dark: `${checks('rgba(255,255,255,.045)')}, #262b33`, light: `${checks('rgba(0,0,0,.035)')}, #f0f1f4` },
+  texture:  { kind: 'texture', name: 'wall.texture', dark: '', light: '' }, // своя текстура (storage.local 'texture')
   // Зображення: на весь екран
-  potd:     { kind: 'image', name: 'wall.potd', css: '' },     // фото дня Bing (potd.js)
-  custom:   { kind: 'image', name: 'wall.custom', css: '' }    // своє фото (storage.local 'wallpaper')
+  potd:     { kind: 'image', name: 'wall.potd', photo: true },     // фото дня Bing (potd.js)
+  topo:     { kind: 'image', name: 'wall.topo', dark: '#060607 center / cover no-repeat url("wallpapers/topo-dark.svg")', light: '#f4f4f6 center / cover no-repeat url("wallpapers/topo-light.svg")' },
+  custom:   { kind: 'image', name: 'wall.custom', photo: true }    // своє фото (storage.local 'wallpaper')
 };
 const WALL_KINDS = [['color', 'wall.kindColor'], ['texture', 'wall.kindTexture'], ['image', 'wall.kindImage']];
 const RENAMED_WALLPAPERS = { aurora: 'graphite', ocean: 'slate', sand: 'graphite' }; // до 0.7.3 / 0.8.0

@@ -22,7 +22,7 @@ dist.mkdir(exist_ok=True)
 FILES = ['newtab.html', 'newtab.css', 'background.js', 'platform.js', 'material.js', 'i18n.js', 'util.js',
          'presets.js', 'storage.js', 'settings.js', 'wallpaper.js', 'icons.js', 'weather.js', 'potd.js', 'cloud.js', 'newtab.js',
          'vendor/firebase.js', 'vendor/firebase.LICENSES.txt']
-DIRS = ['_locales', 'presets/svg']
+DIRS = ['_locales', 'presets/svg', 'wallpapers']
 ICONS = ['icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png']
 
 manifest = json.loads((root / 'manifest.json').read_text())
