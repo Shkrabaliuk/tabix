@@ -25,13 +25,17 @@ async def exercise(page, label):
         'copyright': 'Тестове місце (© Тест Автор/Getty Images)', 'copyrightlink': 'https://www.bing.com/search?q=test'}]}
     await page.route('https://www.bing.com/HPImageArchive.aspx*', lambda r: r.fulfill(status=200, content_type='application/json',
         headers={'access-control-allow-origin': '*'}, body=json.dumps(bing)))
-    await page.route('https://www.bing.com/th*', lambda r: r.fulfill(status=200, content_type='image/webp',
-        body=(ROOT / 'site' / 'img' / 'uk' / 'hero.webp').read_bytes()))
+    await page.route('https://www.bing.com/th*', lambda r: r.fulfill(status=200, content_type='image/jpeg',
+        body=(ROOT / 'site' / 'img' / 'og-uk.jpg').read_bytes()))
     await page.reload(); await asyncio.sleep(1.2)
     bm = [{'id': f't{i}', 'name': '', 'url': u, 'icon': 'site', 'bg': 'auto'} for i, u in enumerate(SITES)]
     await page.evaluate("""async (bm) => { await TabixStore.saveBookmarks(bm); await TabixStore.saveSettings({ weather: true, columns: 6, width: 73, dim: 33, lang: 'uk' }); }""", bm)
     await page.reload(); await asyncio.sleep(1.5)
     print(label)
+    await page.evaluate("(async () => TabixStore.saveSettings({ ...(await TabixStore.loadSettings()), openIn: 'new' }))()"); await asyncio.sleep(.8)
+    check(await page.evaluate("[...document.querySelectorAll('a.tile')].every(a => a.target === '_blank')"), 'плитки відкриваються в новій вкладці, якщо так вибрано')
+    await page.evaluate("(async () => TabixStore.saveSettings({ ...(await TabixStore.loadSettings()), openIn: 'same' }))()"); await asyncio.sleep(.8)
+    check(await page.evaluate("[...document.querySelectorAll('a.tile')].every(a => !a.target)"), 'за замовчуванням плитки відкриваються в цій вкладці')
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES), 'плитки намальовано')
     check(await page.evaluate("document.querySelectorAll('.icon.preset').length") == 3, 'заготовки для 3 відомих сайтів')
     check(await page.evaluate("""(async () => {

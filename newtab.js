@@ -59,6 +59,7 @@ function render() {
     a.href = /^https?:\/\//i.test(b.url) ? b.url : '#';
     a.draggable = false;
     a.title = b.name ? `${b.name} — ${hostOf(b.url)}` : b.url;
+    if (settings.openIn === 'new') { a.target = '_blank'; a.rel = 'noopener'; }
 
     const icon = document.createElement('span');
     icon.className = 'icon';
@@ -430,7 +431,7 @@ function buildSeg(el, options, key) {
     b.addEventListener('click', () => {
       settings[key] = typeof DEFAULT_SETTINGS[key] === 'number' ? Number(v) : v;
       saveSettings(); applySettings(); syncSettingsUi();
-      if (key === 'addAt' || key === 'lang') render();
+      if (key === 'addAt' || key === 'openIn' || key === 'lang') render();
     });
     el.append(b);
   }
@@ -475,6 +476,7 @@ function syncSettingsUi() {
   buildSeg($('#s-width'), CHOICES.width, 'width');
   buildSeg($('#s-gap'), CHOICES.gap, 'gap');
   buildSeg($('#s-addat'), CHOICES.addAt, 'addAt');
+  buildSeg($('#s-openin'), CHOICES.openIn, 'openIn');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
   $('#s-sign').checked = settings.signature;

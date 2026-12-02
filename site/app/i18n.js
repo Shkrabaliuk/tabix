@@ -45,6 +45,7 @@ const TabixI18n = (() => {
       'settings.gap': 'Відступи між плитками',
       'settings.labels': 'Назви під плитками',
       'settings.addAt': 'Кнопка «Додати плитку»',
+      'settings.openIn': 'Відкривати сайт',
       'settings.look': 'Вигляд',
       'settings.lang': 'Мова',
       'settings.theme': 'Тема',
@@ -68,6 +69,7 @@ const TabixI18n = (() => {
       'opt.compact': 'Щільно', 'opt.normalN': 'Звичайно', 'opt.wide': 'Просторо',
       'opt.auto': 'Авто', 'opt.themeLight': 'Світла', 'opt.themeDark': 'Темна',
       'opt.addGrid': 'В кінці сітки', 'opt.addMenu': 'У меню Tabix',
+      'opt.openSame': 'У цій вкладці', 'opt.openNew': 'У новій вкладці',
 
       'corner.tl': 'верхній лівий кут', 'corner.tr': 'верхній правий кут',
       'corner.bl': 'нижній лівий кут', 'corner.br': 'нижній правий кут',
@@ -178,6 +180,7 @@ const TabixI18n = (() => {
       'settings.gap': 'Spacing',
       'settings.labels': 'Names under tiles',
       'settings.addAt': '“Add tile” button',
+      'settings.openIn': 'Open sites',
       'settings.look': 'Appearance',
       'settings.lang': 'Language',
       'settings.theme': 'Theme',
@@ -201,6 +204,7 @@ const TabixI18n = (() => {
       'opt.compact': 'Compact', 'opt.normalN': 'Normal', 'opt.wide': 'Roomy',
       'opt.auto': 'Auto', 'opt.themeLight': 'Light', 'opt.themeDark': 'Dark',
       'opt.addGrid': 'End of grid', 'opt.addMenu': 'Tabix menu',
+      'opt.openSame': 'In this tab', 'opt.openNew': 'In a new tab',
 
       'corner.tl': 'top left corner', 'corner.tr': 'top right corner',
       'corner.bl': 'bottom left corner', 'corner.br': 'bottom right corner',
