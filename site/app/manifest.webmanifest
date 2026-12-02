@@ -5,7 +5,10 @@
   "display": "standalone",
   "background_color": "#f5f5f7",
   "theme_color": "#f5f5f7",
-  "icons": [{ "src": "icons/icon128.png", "sizes": "128x128", "type": "image/png" }],
+  "icons": [
+    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
   "share_target": {
     "action": "/app/",
     "method": "GET",

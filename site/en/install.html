@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install — Tabix</title>
-  <meta name="description" content="How to install Tabix in Chrome, Edge, Brave, Opera or Vivaldi on Windows, macOS and Linux, and how to update or remove it.">
-  <link rel="icon" href="/icon.png?v=0.8.3">
+  <meta name="description" content="How to install Tabix in Chrome, Edge, Brave or Vivaldi on Windows, macOS and Linux, and how to update or remove it.">
+  <link rel="icon" href="/icon.png?v=0.8.4">
   <link rel="alternate" hreflang="uk" href="https://tabix.web.app/install">
   <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/install">
-  <link rel="stylesheet" href="/site.css?v=0.8.3">
+  <link rel="stylesheet" href="/site.css?v=0.8.4">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="/en/"><img src="/icon.png?v=0.8.3" alt="" width="28" height="28"><span>Tabix</span></a>
+    <a class="brand" href="/en/"><img src="/icon.png?v=0.8.4" alt="" width="28" height="28"><span>Tabix</span></a>
     <nav class="links" aria-label="Sections">
       <a href="/en/install">Install</a>
       <a href="/en/docs">Guide</a>
@@ -52,8 +52,8 @@
         <tr><td>Google Chrome</td><td><code>chrome://extensions</code></td></tr>
         <tr><td>Microsoft Edge</td><td><code>edge://extensions</code></td></tr>
         <tr><td>Brave</td><td><code>brave://extensions</code></td></tr>
-        <tr><td>Opera</td><td><code>opera://extensions</code></td></tr>
-        <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code></td></tr>
+        <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code>; after installing, set the new tab to “Controlled by extension” in <code>vivaldi://settings/tabs</code></td></tr>
+        <tr><td>Opera</td><td>Doesn’t let extensions replace the new tab, so use the <a href="#web">web version</a></td></tr>
         <tr><td>Firefox, Safari</td><td>No extension yet, use the <a href="#web">web version</a></td></tr>
       </tbody>
     </table>
@@ -73,7 +73,7 @@
         </table>
       </li>
       <li><b>Open your browser’s extensions page</b>: paste the address into the address bar (see the table above).</li>
-      <li><b>Turn on Developer mode.</b> In Chrome, Brave, Opera and Vivaldi the switch is in the top right; in Edge it’s at the bottom of the left panel.</li>
+      <li><b>Turn on Developer mode.</b> In Chrome, Brave and Vivaldi the switch is in the top right; in Edge it’s at the bottom of the left panel.</li>
       <li><b>Click “Load unpacked”</b> and choose the folder that contains <code>manifest.json</code> (usually <code>tabix-main</code>).</li>
       <li><b>Open a new tab.</b> The browser asks whether to keep the new tab change: click <b>Keep it</b>.</li>
     </ol>
@@ -106,7 +106,7 @@
         <tr><td>No “Load unpacked” button</td><td>Developer mode isn’t on (step 4).</td></tr>
         <tr><td>“Manifest file is missing”</td><td>Wrong folder: choose the one that directly contains <code>manifest.json</code>.</td></tr>
         <tr><td>Tabix disappeared after a restart</td><td>The folder was moved or deleted. Put it back or install again.</td></tr>
-        <tr><td>A browser bar at the bottom of the new tab</td><td>Newer Chrome versions show it for any extension’s new tab page. Right-click it and choose to hide it.</td></tr>
+        <tr><td>A browser bar at the bottom of the new tab</td><td>Since version 138 Chrome shows it under any extension’s new tab page. Right-click it and choose Hide footer on New Tab page, or turn it off in the Customize Chrome panel.</td></tr>
         <tr><td>Something else</td><td>Write to <a href="https://github.com/Shkrabaliuk/tabix/issues">GitHub Issues</a>.</td></tr>
       </tbody>
     </table>
@@ -138,6 +138,6 @@
   <p class="copy">© 2026 Tabix · Free, no ads, no trackers</p>
 </footer>
 
-<script src="/js/site.js?v=0.8.3"></script>
+<script src="/js/site.js?v=0.8.4"></script>
 </body>
 </html>

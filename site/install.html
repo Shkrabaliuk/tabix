@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Встановлення — Tabix</title>
-  <meta name="description" content="Як встановити Tabix у Chrome, Edge, Brave, Opera чи Vivaldi на Windows, macOS і Linux, як оновити й видалити.">
-  <link rel="icon" href="/icon.png?v=0.8.3">
+  <meta name="description" content="Як встановити Tabix у Chrome, Edge, Brave чи Vivaldi на Windows, macOS і Linux, як оновити й видалити.">
+  <link rel="icon" href="/icon.png?v=0.8.4">
   <link rel="alternate" hreflang="uk" href="https://tabix.web.app/install">
   <link rel="alternate" hreflang="en" href="https://tabix.web.app/en/install">
-  <link rel="stylesheet" href="/site.css?v=0.8.3">
+  <link rel="stylesheet" href="/site.css?v=0.8.4">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="/"><img src="/icon.png?v=0.8.3" alt="" width="28" height="28"><span>Tabix</span></a>
+    <a class="brand" href="/"><img src="/icon.png?v=0.8.4" alt="" width="28" height="28"><span>Tabix</span></a>
     <nav class="links" aria-label="Розділи">
       <a href="/install">Встановлення</a>
       <a href="/docs">Довідка</a>
@@ -52,8 +52,8 @@
         <tr><td>Google Chrome</td><td><code>chrome://extensions</code></td></tr>
         <tr><td>Microsoft Edge</td><td><code>edge://extensions</code></td></tr>
         <tr><td>Brave</td><td><code>brave://extensions</code></td></tr>
-        <tr><td>Opera</td><td><code>opera://extensions</code></td></tr>
-        <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code></td></tr>
+        <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code>; після встановлення в <code>vivaldi://settings/tabs</code> для нової вкладки виберіть «Керується розширенням»</td></tr>
+        <tr><td>Opera</td><td>Не дозволяє розширенням замінювати нову вкладку, тож користуйтеся <a href="#web">вебверсією</a></td></tr>
         <tr><td>Firefox, Safari</td><td>Розширення поки немає, користуйтеся <a href="#web">вебверсією</a></td></tr>
       </tbody>
     </table>
@@ -75,8 +75,8 @@
         </table>
       </li>
       <li><b>Відкрийте сторінку розширень</b> свого браузера: адресу вставте в адресний рядок (див. таблицю вище).</li>
-      <li><b>Увімкніть «Режим розробника».</b> У Chrome, Brave, Opera й Vivaldi перемикач праворуч угорі; в Edge він у лівій панелі внизу.</li>
-      <li><b>Натисніть «Завантажити розпаковане»</b> (Edge: «Завантажити розпаковане розширення») і виберіть папку, у якій лежить файл <code>manifest.json</code> (зазвичай це <code>tabix-main</code>).</li>
+      <li><b>Увімкніть «Режим розробника».</b> У Chrome, Brave і Vivaldi перемикач праворуч угорі; в Edge він у лівій панелі внизу.</li>
+      <li><b>Натисніть «Завантажити розпаковане розширення»</b> (в англійському інтерфейсі Load unpacked) і виберіть папку, у якій лежить файл <code>manifest.json</code> (зазвичай це <code>tabix-main</code>).</li>
       <li><b>Відкрийте нову вкладку.</b> Браузер спитає, чи залишити зміни нової вкладки: натисніть <b>Залишити</b>.</li>
     </ol>
 
@@ -108,7 +108,7 @@
         <tr><td>Немає кнопки «Завантажити розпаковане»</td><td>Не увімкнено «Режим розробника» (крок 4).</td></tr>
         <tr><td>«Маніфест не знайдено»</td><td>Вибрано не ту папку: потрібна та, де безпосередньо лежить <code>manifest.json</code>.</td></tr>
         <tr><td>Після перезапуску Tabix зник</td><td>Папку перенесли чи видалили. Поверніть її на місце або встановіть знову.</td></tr>
-        <tr><td>Внизу нової вкладки смуга браузера</td><td>Новіші версії Chrome показують її для будь-якої сторінки нової вкладки від розширення. Клацніть по ній правою кнопкою й виберіть приховати.</td></tr>
+        <tr><td>Внизу нової вкладки смуга браузера</td><td>Chrome з версії 138 показує її під будь-якою новою вкладкою від розширення. Клацніть по ній правою кнопкою й виберіть пункт про приховування (англійською Hide footer on New Tab page) або вимкніть її в панелі «Налаштувати Chrome».</td></tr>
         <tr><td>Інше</td><td>Напишіть у <a href="https://github.com/Shkrabaliuk/tabix/issues">GitHub Issues</a>.</td></tr>
       </tbody>
     </table>
@@ -140,6 +140,6 @@
   <p class="copy">© 2026 Tabix · Безкоштовно, без реклами й трекерів</p>
 </footer>
 
-<script src="/js/site.js?v=0.8.3"></script>
+<script src="/js/site.js?v=0.8.4"></script>
 </body>
 </html>

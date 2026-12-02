@@ -248,7 +248,6 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 .menu button svg { color: var(--muted); flex: none; }
 .menu button:hover, .menu button:focus-visible { background: var(--fill); outline: none; }
 .menu button[hidden] { display: none; }
-.menu .sep { height: 1px; margin: 4px 8px; background: var(--line); }
 #controls { align-items: center; }
 #controls[data-corner$="l"] { flex-direction: row-reverse; }
 

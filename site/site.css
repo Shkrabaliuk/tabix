@@ -68,12 +68,6 @@ p { margin: 0; }
 
 /* ---------- Герой ---------- */
 .hero { text-align: center; padding-top: 56px !important; }
-.announce {
-  display: inline-flex; align-items: center; gap: 8px; padding: 2px 14px; border-radius: 999px;
-  background: var(--alternate-background); color: var(--secondary-text); font-size: 14px; margin-bottom: 40px;
-}
-.announce b { color: var(--highlight); font-weight: 600; }
-.announce:hover { color: var(--text); }
 .hero h1 {
   font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 75px; letter-spacing: -1.2px;
   max-width: 760px; margin: 0 auto 24px;
@@ -98,7 +92,6 @@ p { margin: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .split.rev .text { order: 0; }
 .text p { font-size: 17px; color: var(--secondary-text); }
-.text .small { font-size: 14px; margin-top: 16px; }
 .more { display: inline-block; margin-top: 16px; font-size: 17px; }
 .card { background: var(--alternate-background); border-radius: var(--card-radius); padding: 40px; }
 .card.media { padding: 40px 32px; }

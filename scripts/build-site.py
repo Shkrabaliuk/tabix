@@ -16,9 +16,14 @@ shutil.copytree(root / 'presets' / 'svg', svg_out)
 (app / 'icons').mkdir(exist_ok=True)
 for f in (root / 'icons').glob('*.png'):
     shutil.copy(f, app / 'icons' / f.name)
+# 192 і 512 px потрібні браузерам, щоб вебверсію можна було встановити як застосунок
+for f in (root / 'site-src' / 'app-icons').glob('*.png'):
+    shutil.copy(f, app / 'icons' / f.name)
 html = (root / 'newtab.html').read_text()
-html = html.replace('<title>Нова вкладка</title>',
-    '<title>Tabix</title>\n  <link rel="icon" href="icons/icon32.png">\n  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#f5f5f7">')
+HEAD_LINKS = ('\n  <link rel="icon" href="icons/icon32.png">\n  <link rel="manifest" href="manifest.webmanifest">'
+              '\n  <link rel="apple-touch-icon" href="icons/icon192.png">\n  <meta name="theme-color" content="#f5f5f7">')
+assert html.count('</title>') == 1, 'newtab.html: очікується рівно один <title>'
+html = html.replace('</title>', '</title>' + HEAD_LINKS)
 import json as _json
 ver = _json.loads((root / 'manifest.json').read_text())['version']
 html = re.sub(r'(src|href)="((?:[a-z0-9-]+/)?[a-z0-9-]+\.(?:js|css))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
@@ -31,7 +36,10 @@ html = html.replace('data-firebase="vendor/firebase.js"', f'data-firebase="fireb
   "display": "standalone",
   "background_color": "#f5f5f7",
   "theme_color": "#f5f5f7",
-  "icons": [{ "src": "icons/icon128.png", "sizes": "128x128", "type": "image/png" }],
+  "icons": [
+    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
   "share_target": {
     "action": "/app/",
     "method": "GET",

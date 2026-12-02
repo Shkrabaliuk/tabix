@@ -19,5 +19,11 @@ for p in [p for p in root.rglob('*.html') if 'app' not in p.parts]:
 app = root / 'app' / 'index.html'
 for src in re.findall(r'(?:src|href)="([a-z0-9_./-]+\.(?:js|css))(?:\?[^"]*)?"', app.read_text()):
     if not (app.parent / src).exists(): bad.append(f'{app}: немає {src}')
+# вебверсію можна встановити як застосунок: є маніфест і значки 192 й 512 px
+import json
+if 'rel="manifest"' not in app.read_text(): bad.append(f'{app}: немає посилання на маніфест')
+mf = json.loads((app.parent / 'manifest.webmanifest').read_text())
+sizes = {i['sizes'] for i in mf['icons'] if (app.parent / i['src']).exists()}
+if not {'192x192', '512x512'} <= sizes: bad.append(f'маніфест вебверсії: потрібні значки 192 і 512, є {sizes}')
 print('\n'.join(bad) or 'сайт: усе гаразд')
 sys.exit(1 if bad else 0)
