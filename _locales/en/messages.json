@@ -1,6 +1,6 @@
 {
   "name": { "message": "Tabix — New Tab" },
-  "description": { "message": "A handy start page: big tiles for your sites, search and weather." },
+  "description": { "message": "A start page with handy tiles for your sites, search and weather." },
   "actionTitle": { "message": "Add this page to Tabix" },
   "commandAdd": { "message": "Add the current page to Tabix" }
 }

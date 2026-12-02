@@ -88,8 +88,8 @@
 ## 5. Тексти для магазинів
 
 **Коротко** (уже є в `_locales/*/messages.json`, магазин бере звідти):
-- uk: Зручна стартова сторінка: великі плитки ваших сайтів, пошук і погода.
-- en: A handy start page: big tiles for your sites, search and weather.
+- uk: Стартова сторінка зі зручними плитками ваших сайтів, пошуком і погодою.
+- en: A start page with handy tiles for your sites, search and weather.
 
 **Повний опис, українською:**
 
