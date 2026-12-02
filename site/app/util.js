@@ -20,6 +20,16 @@ function normalizeUrl(u) {
   } catch { return ''; }
 }
 
+/* Чи версія a новіша за b: '0.10.0' > '0.9.3' (порівнюємо числа, а не рядки) */
+function isNewerVersion(a, b) {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
 /* Чи це картинка у вигляді base64 data-URL (те, що Tabix сам створює з файлів) */
 function isDataImage(s) {
   return typeof s === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);

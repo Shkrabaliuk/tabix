@@ -22,7 +22,7 @@ const DEFAULTS = {
   city: TabixI18n.lang === 'uk'
     ? { name: 'Вінниця', region: 'Вінницька область', lat: 49.2328, lon: 28.481 }
     : { name: 'Kyiv', region: 'Kyiv', lat: 50.4501, lon: 30.5234 },
-  theme: 'auto', search: true, corner: 'br', addAt: 'grid', openIn: 'same', signature: false, lang: 'auto'
+  theme: 'auto', search: true, corner: 'br', addAt: 'grid', openIn: 'same', lang: 'auto'
 };
 
 // Спокійні шпалери без «неонових» градієнтів (див. аудит 0.7.3).
@@ -63,6 +63,7 @@ function normalize(s) {
   out.wallpaper = RENAMED_WALLPAPERS[out.wallpaper] || out.wallpaper;
   if (!Object.prototype.hasOwnProperty.call(WALLPAPERS, out.wallpaper)) out.wallpaper = DEFAULTS.wallpaper;
   delete out.weatherLink; // прибрано в 0.7.0 (ADR 0010)
+  delete out.signature;   // підпис автора прибрано в 0.9.0
   return out;
 }
 

@@ -379,7 +379,6 @@ function applySettings() {
   document.documentElement.style.setProperty('--w', settings.width);
   document.body.dataset.gap = settings.gap;
   document.body.classList.toggle('no-labels', !settings.labels);
-  document.body.classList.toggle('no-sign', !settings.signature);
   document.body.classList.toggle('no-search', !settings.search);
   document.body.classList.toggle('no-weather', !settings.weather || !settings.city);
   document.body.classList.toggle('no-city', !settings.showCity);
@@ -479,7 +478,6 @@ function syncSettingsUi() {
   buildSeg($('#s-openin'), CHOICES.openIn, 'openIn');
   $('#s-labels').checked = settings.labels;
   $('#s-search').checked = settings.search;
-  $('#s-sign').checked = settings.signature;
   // кути
   const cs = $('#s-corner');
   cs.textContent = '';
@@ -496,7 +494,6 @@ function syncSettingsUi() {
 
 $('#s-labels').addEventListener('change', (e) => { settings.labels = e.target.checked; saveSettings(); applySettings(); });
 $('#s-search').addEventListener('change', (e) => { settings.search = e.target.checked; saveSettings(); applySettings(); });
-$('#s-sign').addEventListener('change', (e) => { settings.signature = e.target.checked; saveSettings(); applySettings(); });
 
 $('#wall-file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
@@ -510,6 +507,28 @@ $('#wall-file').addEventListener('change', async (e) => {
 
 /* ---------- Про Tabix ---------- */
 $('#about-ver').textContent = TabixPlatform.version;
+
+// Перевірка оновлення: порівнюємо свою версію з manifest.json у репозиторії (звідти береться архів для встановлення).
+// Вебверсія завжди найновіша, тож кнопка там не потрібна.
+const UPDATE_URL = 'https://raw.githubusercontent.com/Shkrabaliuk/tabix/main/manifest.json';
+$('#b-update').hidden = TabixPlatform.kind !== 'extension';
+$('#b-update').addEventListener('click', async () => {
+  const btn = $('#b-update'), status = $('#update-status');
+  btn.disabled = true; status.removeAttribute('data-i18n'); status.textContent = tr('update.checking');
+  try {
+    const r = await fetch(UPDATE_URL, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const latest = String((await r.json()).version || '');
+    if (!/^\d+(\.\d+)*$/.test(latest)) throw new Error('bad version');
+    if (isNewerVersion(latest, TabixPlatform.version)) {
+      status.textContent = tr('update.available', { v: latest }) + ' ';
+      const a = document.createElement('a');
+      a.href = tr('link.update'); a.target = '_blank'; a.rel = 'noopener'; a.textContent = tr('update.how');
+      status.append(a);
+    } else status.textContent = tr('update.latest');
+  } catch { status.textContent = tr('update.failed'); }
+  finally { btn.disabled = false; }
+});
 $('#b-share').addEventListener('click', async () => {
   const data = { title: 'Tabix', text: tr('share.text'), url: tr('link.site') };
   try {

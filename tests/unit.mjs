@@ -39,6 +39,15 @@ test('hostOf і normalizeUrl', () => {
   assert.equal(run(c, "normalizeUrl('file:///etc/passwd')"), '', 'file: заборонено');
 });
 
+test('isNewerVersion порівнює числа, а не рядки', () => {
+  const c = context();
+  assert.equal(run(c, "isNewerVersion('0.10.0', '0.9.3')"), true);
+  assert.equal(run(c, "isNewerVersion('0.9.0', '0.9.0')"), false);
+  assert.equal(run(c, "isNewerVersion('0.9', '0.9.0')"), false);
+  assert.equal(run(c, "isNewerVersion('0.8.9', '0.9.0')"), false);
+  assert.equal(run(c, "isNewerVersion('1.0.0', '0.99.99')"), true);
+});
+
 test('isDataImage пропускає лише base64-картинки', () => {
   const c = context();
   assert.equal(run(c, "isDataImage('data:image/webp;base64,QUJD')"), true);

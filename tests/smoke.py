@@ -113,9 +113,20 @@ async def exercise(page, label):
     check('Тест Автор' in await page.evaluate("document.querySelector('#wall-credit').hidden ? '' : document.querySelector('#wall-credit').textContent"), 'фото дня: підпис місця й автора')
     await page.click('.wall-opt:nth-child(1)'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#wall-credit').hidden"), 'фото дня: підпис зникає з іншими шпалерами')
-    check(await page.evaluate("getComputedStyle(document.querySelector('.sign')).display") == 'none', 'підпис автора прихований за замовчуванням')
-    await page.click('#s-sign'); await asyncio.sleep(.2)
-    check(await page.evaluate("getComputedStyle(document.querySelector('.sign')).display") != 'none', 'підпис вмикається в «Про Tabix»')
+    check(await page.evaluate("!document.querySelector('.sign') && !document.querySelector('#s-sign')"), 'підпису автора немає')
+    check(await page.evaluate("document.querySelector('.row.links a[href^=\"https://tabix.web.app\"]') !== null"), 'посилання на сайт у «Про Tabix»')
+    if await page.evaluate("TabixPlatform.kind") == 'extension':
+        await page.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
+            headers={'access-control-allow-origin': '*'}, body=json.dumps({'version': '9.9.9'})))
+        await page.click('#b-update'); await asyncio.sleep(.8)
+        check('9.9.9' in await page.evaluate("document.querySelector('#update-status').textContent"), 'перевірка оновлення: є нова версія')
+        await page.unroute('https://raw.githubusercontent.com/**')
+        await page.route('https://raw.githubusercontent.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
+            headers={'access-control-allow-origin': '*'}, body=json.dumps({'version': '0.0.1'})))
+        await page.click('#b-update'); await asyncio.sleep(.8)
+        check(await page.evaluate("document.querySelector('#update-status').textContent") == 'У вас найновіша версія', 'перевірка оновлення: найновіша')
+    else:
+        check(await page.evaluate("document.querySelector('#b-update').hidden"), 'вебверсія: кнопки оновлення немає')
     check(await page.evaluate("/^0\\.\\d+\\.\\d+$/.test(document.querySelector('#about-ver').textContent)"), 'версія в «Про Tabix»')
     await asyncio.sleep(.8)
     check(await page.evaluate("!!window.TabixFirebase"), 'Firebase підвантажується при відкритті налаштувань')
