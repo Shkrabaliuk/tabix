@@ -139,6 +139,12 @@ async def exercise(page, label):
     await page.keyboard.press('Escape'); await asyncio.sleep(.3)
     check(await page.evaluate("!document.querySelector('#settings #walls')"), 'шпалери винесено з налаштувань')
     await reveal(page); await page.click('#t-wall'); await asyncio.sleep(.3)
+    hs = []
+    for i in range(3):
+        await page.click(f'#wall-kind button >> nth={i}'); await asyncio.sleep(.15)
+        hs.append(await page.evaluate("Math.round(document.querySelector('#wallpapers .sheet').getBoundingClientRect().height)"))
+    check(len(set(hs)) == 1, f'вікно шпалер однакової висоти в усіх розділах ({hs})')
+    await page.click('#wall-kind button >> nth=0'); await asyncio.sleep(.15)
     check(await page.evaluate("document.querySelector('#wallpapers').open && document.querySelectorAll('#wallpapers .wall-opt').length >= 5"), 'вікно шпалер відкривається з панелі')
     check(await page.evaluate("[...document.querySelectorAll('#wall-kind button')].map(b => b.textContent).join('|')") == 'Колір|Текстура|Зображення', 'шпалери: розділи колір, текстура, зображення')
     check(await page.evaluate("document.querySelector('#wall-adjust').hidden"), 'шпалери: розмиття й затемнення лише для зображень')

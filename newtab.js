@@ -613,7 +613,23 @@ document.addEventListener('pointerdown', (e) => {
   if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open || wallDlg.open || aboutDlg.open) return;
   showControls(false);
 });
-$('#t-wall').addEventListener('click', () => { showControls(false); wallTab = null; syncSettingsUi(); wallDlg.showModal(); });
+$('#t-wall').addEventListener('click', () => { showControls(false); wallTab = null; syncSettingsUi(); wallDlg.showModal(); fitWallDialog(); });
+
+// Вікно шпалер однакової висоти в усіх розділах: міряємо найвищий розділ
+// (з розмиттям і затемненням) і тримаємо цю висоту, щоб вікно не стрибало.
+function fitWallDialog() {
+  const sec = $('#wallpapers .sheet section'), keep = wallTab, adjust = $('#wall-adjust');
+  sec.style.minHeight = '';
+  let h = 0;
+  for (const [kind] of WALL_KINDS) {
+    wallTab = kind; syncSettingsUi();
+    if (kind === 'image') adjust.hidden = false;
+    h = Math.max(h, sec.offsetHeight);
+  }
+  wallTab = keep; syncSettingsUi();
+  sec.style.minHeight = h + 'px';
+}
+addEventListener('resize', () => { if (wallDlg.open) fitWallDialog(); });
 wallDlg.addEventListener('click', (e) => { if (e.target === wallDlg) wallDlg.close(); });
 $('#t-add').addEventListener('click', () => { showControls(false); openEditor(null); });
 $('#t-edit').addEventListener('click', () => setEditing(true));
