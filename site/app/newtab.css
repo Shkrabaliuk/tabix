@@ -164,10 +164,12 @@ body:not(.editing) .tile:hover .icon,
 .tile:focus-visible { outline: none; } /* кільце фокуса малює сама плитка, друга рамка браузера зайва */
 .tile:focus-visible .icon { outline: 3px solid var(--accent); outline-offset: 4px; }
 
-.label { font-size: var(--label); font-weight: 500; color: var(--text-2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile:hover .label { color: var(--text); }
+.label { font-size: var(--label); font-weight: 500; color: var(--text-2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s ease; }
+/* при наведенні назва лише трохи змінює відтінок, у бік основного тексту теми */
+.tile:hover .label { color: color-mix(in srgb, var(--text-2) 55%, var(--text)); }
 body.no-labels .label { display: none; }
-body.has-wall .label { color: rgba(255, 255, 255, .92); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+body.has-wall .label { color: rgba(255, 255, 255, .88); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+body.has-wall .tile:hover .label { color: #fff; }
 
 .add {
   container-type: inline-size;

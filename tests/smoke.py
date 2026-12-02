@@ -65,6 +65,12 @@ async def exercise(page, label):
       ids.sort((a, b) => a[1] - b[1]); return ids.map(x => x[0]).join(','); })()""")
     check(order_ok == 't-edit,t-wall,t-about,t-settings', f'панель: значки по порядку, шестерня біля краю ({order_ok})')
     check(await page.evaluate("[...document.querySelectorAll('#tools .tool')].every(b => b.title && b.getAttribute('aria-label'))"), 'панель: у значків є підказки')
+    # назва під плиткою при наведенні лишається читабельною на шпалерах (а не темніє до невидимості)
+    await page.evaluate("(async () => TabixStore.saveSettings({ ...(await TabixStore.loadSettings()), wallpaper: 'graphite' }))()"); await asyncio.sleep(.6)
+    lb = await page.locator('a.tile >> nth=0').bounding_box()
+    await page.mouse.move(lb['x'] + lb['width'] / 2, lb['y'] + 20); await asyncio.sleep(.4)
+    check(await page.evaluate("getComputedStyle(document.querySelector('a.tile .label')).color") == 'rgb(255, 255, 255)', 'назва плитки при наведенні на шпалерах світла')
+    await page.evaluate("(async () => TabixStore.saveSettings({ ...(await TabixStore.loadSettings()), wallpaper: 'none' }))()"); await asyncio.sleep(.6)
     await page.click('#t-edit'); await asyncio.sleep(.2)
     check(await page.evaluate("document.body.classList.contains('editing')"), 'режим редагування')
     order = "[...document.querySelectorAll('.cell')].map(c => c.dataset.id).join(',')"
