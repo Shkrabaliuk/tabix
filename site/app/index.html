@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon192.png">
   <meta name="theme-color" content="#f5f5f7">
-  <link rel="stylesheet" href="newtab.css?v=0.9.3">
+  <link rel="stylesheet" href="newtab.css?v=0.9.4">
 </head>
 <body>
   <div id="wall" aria-hidden="true"><div id="wall-img"></div><div id="wall-dim"></div></div>
@@ -54,9 +54,12 @@
         <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
       </header>
       <section>
+        <div class="seg wide three" id="wall-kind" role="tablist"></div>
+        <p class="wall-note" id="wall-note" data-i18n="wall.textureNote" hidden>Невелика картинка повторюється по всьому екрану, як плитка на підлозі.</p>
         <div id="walls" class="walls"></div>
         <input id="wall-file" type="file" accept="image/*" hidden>
-        <div class="group">
+        <input id="tex-file" type="file" accept="image/*" hidden>
+        <div class="group" id="wall-adjust">
           <div class="row"><span data-i18n="settings.blur">Розмиття</span><div class="seg" id="s-blur" data-key="blur"></div></div>
           <div class="row"><span data-i18n="settings.dim">Затемнення</span><div class="seg" id="s-dim" data-key="dim"></div></div>
         </div>
@@ -197,17 +200,17 @@
   <div id="sr-live" class="sr-only" aria-live="polite"></div>
   <div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo" data-i18n="common.undo">Повернути</button></div>
 
-  <script src="platform.js?v=0.9.3"></script>
-  <script src="material.js?v=0.9.3"></script>
-  <script src="i18n.js?v=0.9.3"></script>
-  <script src="util.js?v=0.9.3"></script>
-  <script src="presets.js?v=0.9.3"></script>
-  <script src="storage.js?v=0.9.3"></script>
-  <script src="settings.js?v=0.9.3"></script>
-  <script src="icons.js?v=0.9.3"></script>
-  <script src="weather.js?v=0.9.3"></script>
-  <script src="potd.js?v=0.9.3"></script>
-  <script src="cloud.js?v=0.9.3" data-firebase="firebase.js?v=0.9.3"></script>
-  <script src="newtab.js?v=0.9.3"></script>
+  <script src="platform.js?v=0.9.4"></script>
+  <script src="material.js?v=0.9.4"></script>
+  <script src="i18n.js?v=0.9.4"></script>
+  <script src="util.js?v=0.9.4"></script>
+  <script src="presets.js?v=0.9.4"></script>
+  <script src="storage.js?v=0.9.4"></script>
+  <script src="settings.js?v=0.9.4"></script>
+  <script src="icons.js?v=0.9.4"></script>
+  <script src="weather.js?v=0.9.4"></script>
+  <script src="potd.js?v=0.9.4"></script>
+  <script src="cloud.js?v=0.9.4" data-firebase="firebase.js?v=0.9.4"></script>
+  <script src="newtab.js?v=0.9.4"></script>
 </body>
 </html>

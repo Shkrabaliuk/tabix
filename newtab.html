@@ -50,9 +50,12 @@
         <button class="x" value="close" aria-label="Закрити" data-i18n-attr="aria-label:common.close"><span class="mi" data-mi="close" data-size="18"></span></button>
       </header>
       <section>
+        <div class="seg wide three" id="wall-kind" role="tablist"></div>
+        <p class="wall-note" id="wall-note" data-i18n="wall.textureNote" hidden>Невелика картинка повторюється по всьому екрану, як плитка на підлозі.</p>
         <div id="walls" class="walls"></div>
         <input id="wall-file" type="file" accept="image/*" hidden>
-        <div class="group">
+        <input id="tex-file" type="file" accept="image/*" hidden>
+        <div class="group" id="wall-adjust">
           <div class="row"><span data-i18n="settings.blur">Розмиття</span><div class="seg" id="s-blur" data-key="blur"></div></div>
           <div class="row"><span data-i18n="settings.dim">Затемнення</span><div class="seg" id="s-dim" data-key="dim"></div></div>
         </div>

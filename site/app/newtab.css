@@ -449,3 +449,6 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
 body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 28, .42); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .25); }
 /* У вікні шпалер фон не розмиваємо: зміни видно одразу за вікном */
 #wallpapers::backdrop { background: rgba(0, 0, 0, .12); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.wall-note { margin: -4px 2px 0; font-size: 13px; color: var(--muted); }
+.wall-note[hidden], #wall-adjust[hidden] { display: none; }
+#wallpapers .sheet section { display: flex; flex-direction: column; gap: 14px; }

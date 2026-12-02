@@ -151,6 +151,9 @@ test('налаштування: старі й чужі значення стаю
   assert.ok(!('weatherLink' in s));
   assert.equal(JSON.parse(run(c, `JSON.stringify(TabixSettings.normalize({ wallpaper: 'ocean' }))`)).wallpaper, 'slate');
   assert.equal(JSON.parse(run(c, `JSON.stringify(TabixSettings.normalize({ wallpaper: '__proto__' }))`)).wallpaper, 'none');
+  const kinds = JSON.parse(run(c, `JSON.stringify(Object.values(TabixSettings.WALLPAPERS).map(w => w.kind))`));
+  for (const k of ['color', 'texture', 'image']) assert.ok(kinds.includes(k), 'є шпалери виду ' + k);
+  assert.ok(kinds.every((k) => ['color', 'texture', 'image'].includes(k)), 'у кожних шпалер відомий вид');
   assert.equal(JSON.parse(run(c, `JSON.stringify(TabixSettings.normalize(null))`)).columns, 4);
 });
 

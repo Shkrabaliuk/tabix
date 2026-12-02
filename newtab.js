@@ -25,13 +25,15 @@ function defaultBookmarks() {
   ].map(([name, url]) => ({ id: uid(), name, url, icon: 'site', bg: 'auto', image: null, auto: null }));
 }
 
-const { DEFAULTS: DEFAULT_SETTINGS, CHOICES, WALLPAPERS } = TabixSettings;
+const { DEFAULTS: DEFAULT_SETTINGS, CHOICES, WALLPAPERS, WALL_KINDS } = TabixSettings;
 const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c', '#f76b15', '#e5484d'];
 
 /* ---------- Стан ---------- */
 let settings = { ...DEFAULT_SETTINGS };
 let bookmarks = [];
 let customWallpaper = null;
+let customTexture = null; // своя текстура: маленька картинка, що повторюється
+let wallTab = null;       // відкритий розділ у вікні шпалер: color · texture · image
 let photo = null; // фото дня: { url, thumb, title, caption, page, day } з potd.js
 let editing = false;
 
@@ -387,15 +389,18 @@ function applySettings() {
   $('#menu-handle').dataset.corner = settings.corner;
   // фон
   const w = settings.wallpaper;
-  const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper)) && (w !== 'potd' || !!photo);
+  const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper)) && (w !== 'potd' || !!photo) && (w !== 'texture' || isDataImage(customTexture));
   document.body.classList.toggle('has-wall', has);
   const img = $('#wall-img');
   if (has) {
-    if (w === 'custom') { img.style.background = `center / cover no-repeat url("${customWallpaper}")`; }
+    if (w === 'custom') img.style.background = `#1c1c1e center / cover no-repeat url("${customWallpaper}")`;
     else if (w === 'potd') img.style.background = `#1c1c1e center / cover no-repeat url("${photo.url}")`;
+    else if (w === 'texture') img.style.background = `#1c1c1e url("${customTexture}") 0 0 / auto repeat`;
     else img.style.background = WALLPAPERS[w].css;
-    img.style.filter = settings.blur ? `blur(${settings.blur}px)` : 'none';
-    $('#wall-dim').style.opacity = settings.dim / 100;
+    // розмиття й затемнення — лише для зображень: колір і текстура вже спокійні
+    const isImage = WALLPAPERS[w].kind === 'image';
+    img.style.filter = isImage && settings.blur ? `blur(${settings.blur}px)` : 'none';
+    $('#wall-dim').style.opacity = isImage ? settings.dim / 100 : 0;
   }
   // підпис автора фото дня (вимога ліцензій Commons)
   const credit = $('#wall-credit');
@@ -438,13 +443,28 @@ function buildSeg(el, options, key) {
 }
 
 function syncSettingsUi() {
-  // фони
+  // шпалери: розділи «Колір · Текстура · Зображення», у кожному свої варіанти
+  if (!wallTab) wallTab = WALLPAPERS[settings.wallpaper].kind;
+  const kinds = $('#wall-kind');
+  kinds.textContent = '';
+  for (const [kind, label] of WALL_KINDS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.role = 'tab'; b.textContent = tr(label);
+    b.classList.toggle('on', kind === wallTab); b.setAttribute('aria-selected', kind === wallTab);
+    b.addEventListener('click', () => { wallTab = kind; syncSettingsUi(); });
+    kinds.append(b);
+  }
+  $('#wall-note').hidden = wallTab !== 'texture';
+  $('#wall-adjust').hidden = wallTab !== 'image';
   const walls = $('#walls');
   walls.textContent = '';
   for (const [k, w] of Object.entries(WALLPAPERS)) {
+    if (w.kind !== wallTab) continue;
+    const own = k === 'custom' ? customWallpaper : k === 'texture' ? customTexture : null;
+    const upload = k === 'custom' || k === 'texture';
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'wall-opt' + (k === 'custom' ? ' upload' : '') + (settings.wallpaper === k ? ' on' : '');
+    b.className = 'wall-opt' + (upload ? ' upload' : '') + (settings.wallpaper === k ? ' on' : '');
     const t = document.createElement('span');
     t.className = 'thumb';
     if (k === 'none') t.style.background = 'var(--bg)';
@@ -452,15 +472,15 @@ function syncSettingsUi() {
       t.dataset.potd = '1';
       if (photo) t.style.background = `#1c1c1e center / cover no-repeat url("${photo.thumb}")`;
       else { t.innerHTML = TabixMaterial.svg('photo', 28); loadPhoto(); }
-    } else if (k === 'custom') {
-      if (customWallpaper) t.style.background = `center / cover no-repeat url("${customWallpaper}")`;
+    } else if (upload) {
+      if (own) t.style.background = k === 'texture' ? `url("${own}") 0 0 / auto repeat` : `center / cover no-repeat url("${own}")`;
       else t.innerHTML = TabixMaterial.svg('upload', 28);
     } else t.style.background = w.css;
     const n = document.createElement('span');
-    n.textContent = tr(k === 'custom' && customWallpaper ? 'wall.customChange' : w.name);
+    n.textContent = tr(own ? (k === 'texture' ? 'wall.textureChange' : 'wall.customChange') : w.name);
     b.append(t, n);
     b.addEventListener('click', () => {
-      if (k === 'custom' && (!customWallpaper || settings.wallpaper === 'custom')) { $('#wall-file').click(); return; }
+      if (upload && (!own || settings.wallpaper === k)) { $(k === 'texture' ? '#tex-file' : '#wall-file').click(); return; }
       settings.wallpaper = k; saveSettings(); applySettings(); syncSettingsUi();
     });
     walls.append(b);
@@ -503,6 +523,16 @@ $('#wall-file').addEventListener('change', async (e) => {
   customWallpaper = await fileToCover(f, 2560, 0, 'image/jpeg');
   settings.wallpaper = 'custom';
   await TabixStore.saveWallpaper(customWallpaper);
+  saveSettings(); applySettings(); syncSettingsUi();
+});
+// Своя текстура: зменшуємо до 512 px, щоб візерунок був дрібним і повторювався
+$('#tex-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f || !f.type.startsWith('image/')) return;
+  customTexture = await fileToCover(f, 512, 0, 'image/png');
+  settings.wallpaper = 'texture';
+  await TabixStore.saveTexture(customTexture);
   saveSettings(); applySettings(); syncSettingsUi();
 });
 
@@ -584,7 +614,7 @@ document.addEventListener('pointerdown', (e) => {
   if (controls.contains(e.target) || handle.contains(e.target) || settingsDlg.open || wallDlg.open) return;
   showControls(false);
 });
-$('#t-wall').addEventListener('click', () => { showControls(false); syncSettingsUi(); wallDlg.showModal(); });
+$('#t-wall').addEventListener('click', () => { showControls(false); wallTab = null; syncSettingsUi(); wallDlg.showModal(); });
 wallDlg.addEventListener('click', (e) => { if (e.target === wallDlg) wallDlg.close(); });
 $('#t-add').addEventListener('click', () => { showControls(false); openEditor(null); });
 $('#t-edit').addEventListener('click', () => setEditing(true));
@@ -655,9 +685,10 @@ setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus
 
 /* ---------- Старт ---------- */
 async function loadAll() {
-  const [bm, st, wall] = await Promise.all([TabixStore.loadBookmarks(), TabixSettings.load(), TabixStore.loadWallpaper()]);
+  const [bm, st, wall, texture] = await Promise.all([TabixStore.loadBookmarks(), TabixSettings.load(), TabixStore.loadWallpaper(), TabixStore.loadTexture()]);
   settings = st;
   customWallpaper = wall;
+  customTexture = texture;
   if (bm) bookmarks = bm;
   else { bookmarks = defaultBookmarks(); saveBookmarks(); }
 }
@@ -694,7 +725,7 @@ async function loadAll() {
         await loadAll();
         applySettings();
         render();
-        if (settingsDlg.open) syncSettingsUi();
+        if (settingsDlg.open || wallDlg.open) syncSettingsUi();
         TabixCloud.localChanged();
       }, 300);
     });

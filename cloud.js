@@ -93,24 +93,38 @@ const TabixCloud = (() => {
         if (remoteSigs[b.id] !== s) await FB.setDoc(imgDoc(b.id), { data: b.image });
       }
       for (const id of Object.keys(remoteSigs)) if (!imgSigs[id]) await FB.deleteDoc(imgDoc(id)).catch(() => {});
-      let wallSig = remote.wallSig || null;
-      const ws = (await P.storage.local.get('wallSync')).wallSync || {};
-      if (wallpaper && ws.localSig !== sig(wallpaper)) {
-        const small = await shrinkForCloud(wallpaper);
-        if (small) {
-          await FB.setDoc(imgDoc('wallpaper'), { data: small });
-          wallSig = sig(wallpaper);
-          await P.storage.local.set({ wallSync: { localSig: wallSig, cloudSig: wallSig } });
-        }
-      } else if (wallpaper && ws.cloudSig) wallSig = ws.cloudSig;
+      const wallSig = await pushPicture('wallpaper', wallpaper, remote.wallSig, 'wallSync');
+      const texSig = await pushPicture('texture', await TabixStore.loadTexture(), remote.texSig, 'texSync');
       const meta = (bookmarks || []).map(({ image, _auto, ...m }) => m);
-      await FB.setDoc(userDoc(), { bookmarks: meta, settings: settings || {}, rev, imgSigs, wallSig, updatedAt: FB.serverTimestamp() });
+      await FB.setDoc(userDoc(), { bookmarks: meta, settings: settings || {}, rev, imgSigs, wallSig, texSig, updatedAt: FB.serverTimestamp() });
       cloudRev = rev;
       setStatus({ state: 'synced', at: Date.now(), error: null });
     } catch (e) {
       setStatus({ state: 'error', error: String(e && e.message || e) });
     } finally {
       pushing = false;
+    }
+  }
+  /* Своє фото й своя текстура: у хмару лише коли змінились; повертає підпис для документа користувача */
+  async function pushPicture(name, dataUrl, remoteSig, syncKey) {
+    const st = (await P.storage.local.get(syncKey))[syncKey] || {};
+    if (!dataUrl) return remoteSig || null;
+    if (st.localSig === sig(dataUrl)) return st.cloudSig || remoteSig || null;
+    const small = await shrinkForCloud(dataUrl);
+    if (!small) return remoteSig || null;
+    await FB.setDoc(imgDoc(name), { data: small });
+    const s = sig(dataUrl);
+    await P.storage.local.set({ [syncKey]: { localSig: s, cloudSig: s } });
+    return s;
+  }
+  async function pullPicture(name, remoteSig, syncKey, save) {
+    if (!remoteSig) return;
+    const st = (await P.storage.local.get(syncKey))[syncKey] || {};
+    if (st.cloudSig === remoteSig) return;
+    const d = await FB.getDoc(imgDoc(name));
+    if (d.exists() && isDataImage(d.data().data)) {
+      await save(d.data().data);
+      await P.storage.local.set({ [syncKey]: { localSig: sig(d.data().data), cloudSig: remoteSig } });
     }
   }
   function schedulePush(delay = 1500) { clearTimeout(pushTimer); pushTimer = setTimeout(push, delay); }
@@ -134,16 +148,8 @@ const TabixCloud = (() => {
       }
       list.push(b);
     }
-    if (remote.wallSig) {
-      const ws = (await P.storage.local.get('wallSync')).wallSync || {};
-      if (ws.cloudSig !== remote.wallSig) {
-        const d = await FB.getDoc(imgDoc('wallpaper'));
-        if (d.exists() && isDataImage(d.data().data)) {
-          await TabixStore.saveWallpaper(d.data().data);
-          await P.storage.local.set({ wallSync: { localSig: sig(d.data().data), cloudSig: remote.wallSig } });
-        }
-      }
-    }
+    await pullPicture('wallpaper', remote.wallSig, 'wallSync', (d) => TabixStore.saveWallpaper(d));
+    await pullPicture('texture', remote.texSig, 'texSync', (d) => TabixStore.saveTexture(d));
     cloudRev = remote.rev;
     await TabixStore.saveBookmarks(list, remote.rev);
     if (remote.settings) await TabixStore.saveSettings(remote.settings, remote.rev);

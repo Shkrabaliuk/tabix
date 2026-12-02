@@ -3,7 +3,7 @@
    Tabix — налаштування
 
    Інтерфейс (TabixSettings):
-     DEFAULTS, CHOICES, WALLPAPERS — словник налаштувань
+     DEFAULTS, CHOICES, WALLPAPERS, WALL_KINDS — словник налаштувань
      normalize(s)   — будь-які збережені (старі, з хмари, з іншої версії) налаштування
                       → коректні: правило трьох, перейменовані шпалери, значення за замовчуванням
      load()         — прочитати зі сховища, нормалізувати, увімкнути мову інтерфейсу
@@ -25,15 +25,28 @@ const DEFAULTS = {
   theme: 'auto', search: true, corner: 'br', addAt: 'grid', openIn: 'same', lang: 'auto'
 };
 
-// Спокійні шпалери без «неонових» градієнтів (див. аудит 0.7.3).
+/* Шпалери трьох видів (ADR 0013): колір, текстура (маленький візерунок, що повторюється), зображення.
+   Усі кольори й текстури темні: на них білі підписи плиток читаються однаково добре. */
+const tex = (base, layer) => `${layer}, ${base}`;
 const WALLPAPERS = {
-  none:     { name: 'wall.none', css: '' },
-  potd:     { name: 'wall.potd', css: '' }, // фото дня Bing (potd.js)
-  graphite: { name: 'wall.graphite', css: 'radial-gradient(70% 60% at 20% 0%, #4a4a52 0%, transparent 62%), radial-gradient(60% 60% at 90% 100%, #2c2c31 0%, transparent 60%), #17171a' },
-  slate:    { name: 'wall.slate', css: 'radial-gradient(70% 60% at 15% 0%, #5d6c80 0%, transparent 62%), linear-gradient(165deg, #3a4656, #151b24)' },
-  forest:   { name: 'wall.forest', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
-  custom:   { name: 'wall.custom', css: '' }
+  // Колір: суцільний фон
+  none:     { kind: 'color', name: 'wall.none', css: '' },
+  graphite: { kind: 'color', name: 'wall.graphite', css: '#1c1c1f' },
+  slate:    { kind: 'color', name: 'wall.slate', css: '#27303c' },
+  navy:     { kind: 'color', name: 'wall.navy', css: '#172a45' },
+  forest:   { kind: 'color', name: 'wall.forest', css: '#1d3328' },
+  plum:     { kind: 'color', name: 'wall.plum', css: '#30243a' },
+  // Текстура: візерунок повторюється по всьому екрану
+  grid:     { kind: 'texture', name: 'wall.grid', css: tex('#1f2631', 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px') },
+  dots:     { kind: 'texture', name: 'wall.dots', css: tex('#1c1c1f', 'radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.6px) 0 0 / 22px 22px') },
+  lines:    { kind: 'texture', name: 'wall.lines', css: tex('#22262e', 'repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 14px)') },
+  checks:   { kind: 'texture', name: 'wall.checks', css: tex('#262b33', 'conic-gradient(rgba(255,255,255,.045) 25%, transparent 0 50%, rgba(255,255,255,.045) 0 75%, transparent 0) 0 0 / 40px 40px') },
+  texture:  { kind: 'texture', name: 'wall.texture', css: '' }, // своя текстура (storage.local 'texture')
+  // Зображення: на весь екран
+  potd:     { kind: 'image', name: 'wall.potd', css: '' },     // фото дня Bing (potd.js)
+  custom:   { kind: 'image', name: 'wall.custom', css: '' }    // своє фото (storage.local 'wallpaper')
 };
+const WALL_KINDS = [['color', 'wall.kindColor'], ['texture', 'wall.kindTexture'], ['image', 'wall.kindImage']];
 const RENAMED_WALLPAPERS = { aurora: 'graphite', ocean: 'slate', sand: 'graphite' }; // до 0.7.3 / 0.8.0
 
 /* Правило трьох (docs/adr/0006): кожне налаштування має три вивірені варіанти.
@@ -81,6 +94,6 @@ async function load() {
   return s;
 }
 
-return { DEFAULTS, CHOICES, WALLPAPERS, normalize, load, save, get pending() { return pending; }, onError(fn) { errorHandler = fn; } };
+return { DEFAULTS, CHOICES, WALLPAPERS, WALL_KINDS, normalize, load, save, get pending() { return pending; }, onError(fn) { errorHandler = fn; } };
 })();
 if (typeof window !== 'undefined') window.TabixSettings = TabixSettings;

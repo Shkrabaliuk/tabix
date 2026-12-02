@@ -72,6 +72,12 @@ const TabixStore = {
   async saveWallpaper(dataUrl) {
     await S.local.set({ wallpaper: dataUrl });
   },
+  async loadTexture() {
+    return (await S.local.get('texture')).texture || null;
+  },
+  async saveTexture(dataUrl) {
+    await S.local.set({ texture: dataUrl });
+  },
 
   /* Переносить дані з версії 1.0 (усе лежало в storage.local) */
   async migrateFromV1() {
