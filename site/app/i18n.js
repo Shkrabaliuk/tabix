@@ -77,9 +77,9 @@ const TabixI18n = (() => {
       'corner.tl': 'верхній лівий кут', 'corner.tr': 'верхній правий кут',
       'corner.bl': 'нижній лівий кут', 'corner.br': 'нижній правий кут',
 
-      'wall.none': 'Без шпалер', 'wall.potd': 'Фото дня', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець',
+      'wall.none': 'Стандартний', 'wall.potd': 'Фото дня', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець',
       'wall.forest': 'Ліс', 'wall.custom': 'Своє фото', 'wall.customChange': 'Своє фото · змінити',
-      'wall.navy': 'Синій', 'wall.plum': 'Слива', 'wall.grid': 'Клітинка', 'wall.dots': 'Крапки', 'wall.lines': 'Смужки', 'wall.checks': 'Шахи', 'wall.topo': 'Рельєф',
+      'wall.navy': 'Синій', 'wall.plum': 'Слива', 'wall.grid': 'Клітинка', 'wall.dots': 'Крапки', 'wall.lines': 'Смужки', 'wall.checks': 'Шахи', 'wall.diamonds': 'Ромби', 'wall.topo': 'Рельєф',
       'wall.texture': 'Своя текстура', 'wall.textureChange': 'Своя · змінити',
       'wall.kindColor': 'Колір', 'wall.kindTexture': 'Текстура', 'wall.kindImage': 'Зображення',
       'wall.textureNote': 'Невелика картинка повторюється по всьому екрану, як плитка на підлозі.',
@@ -218,9 +218,9 @@ const TabixI18n = (() => {
       'corner.tl': 'top left corner', 'corner.tr': 'top right corner',
       'corner.bl': 'bottom left corner', 'corner.br': 'bottom right corner',
 
-      'wall.none': 'None', 'wall.potd': 'Photo of the day', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate',
+      'wall.none': 'Default', 'wall.potd': 'Photo of the day', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate',
       'wall.forest': 'Forest', 'wall.custom': 'Your photo', 'wall.customChange': 'Your photo · change',
-      'wall.navy': 'Navy', 'wall.plum': 'Plum', 'wall.grid': 'Grid', 'wall.dots': 'Dots', 'wall.lines': 'Lines', 'wall.checks': 'Checks', 'wall.topo': 'Topography',
+      'wall.navy': 'Navy', 'wall.plum': 'Plum', 'wall.grid': 'Grid', 'wall.dots': 'Dots', 'wall.lines': 'Lines', 'wall.checks': 'Checks', 'wall.diamonds': 'Diamonds', 'wall.topo': 'Topography',
       'wall.texture': 'Your texture', 'wall.textureChange': 'Yours · change',
       'wall.kindColor': 'Colour', 'wall.kindTexture': 'Texture', 'wall.kindImage': 'Image',
       'wall.textureNote': 'A small picture repeats across the whole screen, like floor tiles.',

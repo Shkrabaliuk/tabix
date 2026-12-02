@@ -32,6 +32,7 @@ const grid = (line) => `linear-gradient(${line} 1px, transparent 1px) 0 0 / 28px
 const dots = (dot) => `radial-gradient(${dot} 1.2px, transparent 1.6px) 0 0 / 22px 22px`;
 const lines = (line) => `repeating-linear-gradient(135deg, ${line} 0 1px, transparent 1px 14px)`;
 const checks = (c) => `conic-gradient(${c} 25%, transparent 0 50%, ${c} 0 75%, transparent 0) 0 0 / 40px 40px`;
+const diamonds = (line) => `repeating-linear-gradient(45deg, ${line} 0 1px, transparent 1px 20px), repeating-linear-gradient(-45deg, ${line} 0 1px, transparent 1px 20px)`;
 const WALLPAPERS = {
   // Колір: суцільний фон
   none:     { kind: 'color', name: 'wall.none', dark: '', light: '' },
@@ -45,6 +46,7 @@ const WALLPAPERS = {
   dots:     { kind: 'texture', name: 'wall.dots', dark: `${dots('rgba(255,255,255,.14)')}, #1c1c1f`, light: `${dots('rgba(0,0,0,.14)')}, #f1f1f3` },
   lines:    { kind: 'texture', name: 'wall.lines', dark: `${lines('rgba(255,255,255,.05)')}, #22262e`, light: `${lines('rgba(0,0,0,.05)')}, #eff0f3` },
   checks:   { kind: 'texture', name: 'wall.checks', dark: `${checks('rgba(255,255,255,.045)')}, #262b33`, light: `${checks('rgba(0,0,0,.035)')}, #f0f1f4` },
+  diamonds: { kind: 'texture', name: 'wall.diamonds', dark: `${diamonds('rgba(255,255,255,.055)')}, #232831`, light: `${diamonds('rgba(0,0,0,.055)')}, #eff1f4` },
   texture:  { kind: 'texture', name: 'wall.texture', dark: '', light: '' }, // своя текстура (storage.local 'texture')
   // Зображення: на весь екран
   potd:     { kind: 'image', name: 'wall.potd', photo: true },     // фото дня Bing (potd.js)

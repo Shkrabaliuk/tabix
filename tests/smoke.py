@@ -143,7 +143,7 @@ async def exercise(page, label):
     check(await page.evaluate("[...document.querySelectorAll('#wall-kind button')].map(b => b.textContent).join('|')") == 'Колір|Текстура|Зображення', 'шпалери: розділи колір, текстура, зображення')
     check(await page.evaluate("document.querySelector('#wall-adjust').hidden"), 'шпалери: розмиття й затемнення лише для зображень')
     await page.click('#wall-kind button >> nth=1'); await asyncio.sleep(.2)
-    check(await page.evaluate("document.querySelectorAll('#walls .wall-opt').length") == 5, 'текстури: 4 готові й своя')
+    check(await page.evaluate("document.querySelectorAll('#walls .wall-opt').length") == 6, 'текстури: 5 готових і своя')
     await page.click('#walls .wall-opt >> nth=0'); await asyncio.sleep(.3)
     check(await page.evaluate("document.body.classList.contains('has-wall') && getComputedStyle(document.querySelector('#wall-img')).backgroundSize.includes('28px')"), 'текстура «Клітинка» повторюється')
     await page.click('#wall-kind button >> nth=2'); await asyncio.sleep(.2)
