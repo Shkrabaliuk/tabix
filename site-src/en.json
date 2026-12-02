@@ -41,7 +41,7 @@
   "installLead": "An extension for Chrome, Edge, Brave and Vivaldi on Windows, macOS and Linux. For now it’s installed by hand, which takes a minute.",
   "step1": "<a href=\"https://github.com/Shkrabaliuk/tabix/archive/refs/heads/main.zip\">Download the archive</a> and unzip it into a permanent folder",
   "step2": "Open the <a href=\"{{base}}/install#browsers\">extensions page</a> and turn on <b>Developer mode</b>",
-  "step3": "<b>Load unpacked</b> → choose the Tabix folder. <a href=\"{{base}}/install#steps\">Step by step in detail</a>",
+  "step3": "<b>Load unpacked</b> → choose the folder. <a href=\"{{base}}/install#steps\">Step by step in detail</a>",
   "footAbout": "A handy start page: tiles for your sites, search, weather and sync.",
   "footProject": "Project",
   "feedback": "Send feedback",
