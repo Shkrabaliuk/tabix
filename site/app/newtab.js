@@ -32,6 +32,7 @@ const SWATCHES = ['auto', '#ffffff', '#2c2c2e', '#3e63dd', '#8e4ec6', '#30a46c',
 let settings = { ...DEFAULT_SETTINGS };
 let bookmarks = [];
 let customWallpaper = null;
+let photo = null; // фото дня: { url, thumb, artist, license, page, ... } з potd.js
 let editing = false;
 
 const $ = (s) => document.querySelector(s);
@@ -385,15 +386,38 @@ function applySettings() {
   $('#controls').dataset.corner = settings.corner;
   // фон
   const w = settings.wallpaper;
-  const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper));
+  const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper)) && (w !== 'potd' || !!photo);
   document.body.classList.toggle('has-wall', has);
   const img = $('#wall-img');
   if (has) {
     if (w === 'custom') { img.style.background = `center / cover no-repeat url("${customWallpaper}")`; }
+    else if (w === 'potd') img.style.background = `#1c1c1e center / cover no-repeat url("${photo.url}")`;
     else img.style.background = WALLPAPERS[w].css;
     img.style.filter = settings.blur ? `blur(${settings.blur}px)` : 'none';
     $('#wall-dim').style.opacity = settings.dim / 100;
   }
+  // підпис автора фото дня (вимога ліцензій Commons)
+  const credit = $('#wall-credit');
+  credit.hidden = !(has && w === 'potd');
+  if (!credit.hidden) {
+    credit.href = photo.page;
+    credit.textContent = tr('wall.credit', { artist: photo.artist || 'Wikimedia Commons', license: photo.license || 'Wikimedia Commons' });
+    credit.title = photo.title;
+  }
+  document.body.classList.toggle('credit-right', settings.corner === 'bl');
+  if (w === 'potd' && !photo) loadPhoto();
+}
+// Фото дня: спершу з кешу (миттєво), потім перевірка, чи настав новий день
+let photoLoading = false;
+async function loadPhoto() {
+  if (photoLoading) return;
+  photoLoading = true;
+  try {
+    const cachedPhoto = await TabixPhoto.cached();
+    if (cachedPhoto && !photo) { photo = cachedPhoto; applySettings(); }
+    const fresh = await TabixPhoto.get();
+    if (fresh && (!photo || fresh.url !== photo.url)) { photo = fresh; applySettings(); syncWallThumbs(); }
+  } finally { photoLoading = false; }
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
 
@@ -423,7 +447,11 @@ function syncSettingsUi() {
     const t = document.createElement('span');
     t.className = 'thumb';
     if (k === 'none') t.style.background = 'var(--bg)';
-    else if (k === 'custom') {
+    else if (k === 'potd') {
+      t.dataset.potd = '1';
+      if (photo) t.style.background = `#1c1c1e center / cover no-repeat url("${photo.thumb}")`;
+      else { t.innerHTML = TabixMaterial.svg('photo', 28); loadPhoto(); }
+    } else if (k === 'custom') {
       if (customWallpaper) t.style.background = `center / cover no-repeat url("${customWallpaper}")`;
       else t.innerHTML = TabixMaterial.svg('upload', 28);
     } else t.style.background = w.css;
@@ -607,6 +635,10 @@ function renderAccount(st) {
   out.addEventListener('click', () => TabixCloud.signOut());
   row.append(who, out);
   box.append(row);
+}
+function syncWallThumbs() {
+  const t = document.querySelector('.thumb[data-potd]');
+  if (t && photo) { t.innerHTML = ''; t.style.background = `#1c1c1e center / cover no-repeat url("${photo.thumb}")`; }
 }
 setInterval(() => { if (lastStatus && settingsDlg.open) renderAccount(lastStatus); }, 30000);
 

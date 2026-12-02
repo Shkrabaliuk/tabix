@@ -65,6 +65,14 @@ button { font: inherit; color: inherit; }
 body.has-wall #wall { display: block; }
 #wall-img { position: absolute; inset: -60px; background-size: cover; background-position: center; }
 #wall-dim { position: absolute; inset: 0; background: #000; opacity: .2; }
+#wall-credit {
+  position: fixed; z-index: 2; left: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 40vw;
+  font-size: 12px; color: rgba(255, 255, 255, .72); text-decoration: none; text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#wall-credit:hover { color: #fff; text-decoration: underline; }
+#wall-credit[hidden] { display: none; }
+body.credit-right #wall-credit { left: auto; right: 16px; }
 
 /* ---------- Сторінка ---------- */
 .page {

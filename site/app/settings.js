@@ -28,13 +28,13 @@ const DEFAULTS = {
 // Спокійні шпалери без «неонових» градієнтів (див. аудит 0.7.3).
 const WALLPAPERS = {
   none:     { name: 'wall.none', css: '' },
+  potd:     { name: 'wall.potd', css: '' }, // фото дня з Wikimedia Commons (potd.js)
   graphite: { name: 'wall.graphite', css: 'radial-gradient(70% 60% at 20% 0%, #4a4a52 0%, transparent 62%), radial-gradient(60% 60% at 90% 100%, #2c2c31 0%, transparent 60%), #17171a' },
   slate:    { name: 'wall.slate', css: 'radial-gradient(70% 60% at 15% 0%, #5d6c80 0%, transparent 62%), linear-gradient(165deg, #3a4656, #151b24)' },
-  sand:     { name: 'wall.sand', css: 'linear-gradient(160deg, #d9c3a3, #9c7f5e)' },
   forest:   { name: 'wall.forest', css: 'linear-gradient(160deg, #3b5f4b, #12241b)' },
   custom:   { name: 'wall.custom', css: '' }
 };
-const RENAMED_WALLPAPERS = { aurora: 'graphite', ocean: 'slate' }; // до 0.7.3
+const RENAMED_WALLPAPERS = { aurora: 'graphite', ocean: 'slate', sand: 'graphite' }; // до 0.7.3 / 0.8.0
 
 /* Правило трьох (docs/adr/0006): кожне налаштування має три вивірені варіанти.
    Значення лишаються числами, щоб старі збереження й хмара залишались сумісними. */

@@ -155,3 +155,25 @@ test('налаштування: часті зміни зливаються в о
   assert.equal(run(c, 'TabixSettings.pending'), false);
   assert.equal(JSON.parse(run(c, `localStorage.getItem('tabix:sync:settings')`)).a, 3);
 });
+
+test('фото дня: відбір горизонтальних фото, запасні дні, кеш на добу', async () => {
+  const ctx = context();
+  vm.runInContext(fs.readFileSync(ROOT + 'potd.js', 'utf8'), ctx, { filename: 'potd.js' });
+  const img = (w, h, name = 'A.jpg') => ({ image: {
+    title: 'File:' + name, file_page: 'https://commons.wikimedia.org/wiki/File:' + name,
+    image: { source: 'https://upload.wikimedia.org/x/' + name, width: w, height: h },
+    thumbnail: { source: `https://upload.wikimedia.org/x/thumb/960px-${name}`, width: 960, height: 600 },
+    artist: { text: 'Автор' }, license: { type: 'CC BY-SA 4.0' } } });
+  const calls = [];
+  const feed = { '2026/12/02': img(1200, 1800, 'Tall.jpg'), '2026/12/01': img(4000, 2500, 'Wide.jpg') };
+  const fetchFn = async (u) => { calls.push(u); const d = u.split('/featured/')[1]; return { ok: true, json: async () => feed[d] || {} }; };
+  const now = new Date('2026-12-02T10:00:00Z');
+  const p = await ctx.TabixPhoto.get(fetchFn, now);
+  assert.equal(p.day, '2026/12/01', 'вертикальне фото пропущено, взято вчорашнє');
+  assert.ok(p.url.includes('/1920px-Wide.jpg'), 'прев’ю 1920 px');
+  assert.equal(p.artist, 'Автор');
+  assert.equal(calls.length, 2);
+  await ctx.TabixPhoto.get(fetchFn, now);
+  assert.equal(calls.length, 2, 'повторно в той самий день — без мережі');
+  assert.equal(ctx.TabixPhoto._pick({ image: { width: 4000, height: 2500, source: 'https://evil.example/a.jpg' }, thumbnail: { source: 'https://evil.example/t.jpg' } }, 'x'), null, 'чужі адреси відкидаються');
+});

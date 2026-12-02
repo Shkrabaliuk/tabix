@@ -21,6 +21,14 @@ async def exercise(page, label):
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'current': {'temperature_2m': -3, 'apparent_temperature': -7, 'weather_code': 2, 'is_day': 1}})))
     await page.route('https://geocoding-api.open-meteo.com/**', lambda r: r.fulfill(status=200, content_type='application/json',
         headers={'access-control-allow-origin': '*'}, body=json.dumps({'results': [{'name': 'Київ', 'admin1': 'Київ', 'country': 'Україна', 'latitude': 50.45, 'longitude': 30.52}]})))
+    potd = {'image': {'title': 'File:Wide.jpg', 'file_page': 'https://commons.wikimedia.org/wiki/File:Wide.jpg',
+        'image': {'source': 'https://upload.wikimedia.org/x/Wide.jpg', 'width': 4000, 'height': 2500},
+        'thumbnail': {'source': 'https://upload.wikimedia.org/x/thumb/960px-Wide.jpg', 'width': 960, 'height': 600},
+        'artist': {'text': 'Тест Автор'}, 'license': {'type': 'CC BY 4.0'}}}
+    await page.route('https://api.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='application/json',
+        headers={'access-control-allow-origin': '*'}, body=json.dumps(potd)))
+    await page.route('https://upload.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='image/webp',
+        body=(ROOT / 'site' / 'img' / 'uk' / 'hero.webp').read_bytes()))
     await page.reload(); await asyncio.sleep(1.2)
     bm = [{'id': f't{i}', 'name': '', 'url': u, 'icon': 'site', 'bg': 'auto'} for i, u in enumerate(SITES)]
     await page.evaluate("""async (bm) => { await TabixStore.saveBookmarks(bm); await TabixStore.saveSettings({ weather: true, columns: 6, width: 73, dim: 33, lang: 'uk' }); }""", bm)
@@ -98,6 +106,11 @@ async def exercise(page, label):
     check(await page.evaluate("document.querySelector('#q').placeholder") == 'Search the web', 'мова: атрибути теж перекладено')
     await page.click('#s-lang button[data-v="uk"]'); await asyncio.sleep(.6)
     check(await page.evaluate("document.querySelector('#settings-title').textContent") == 'Налаштування', 'мова: повернення на українську')
+    await page.click('.wall-opt:nth-child(2)'); await asyncio.sleep(1.2)
+    check(await page.evaluate("document.querySelector('#wall-img').style.background.includes('1920px-Wide.jpg')"), 'фото дня: шпалери з Wikimedia Commons')
+    check('Тест Автор' in await page.evaluate("document.querySelector('#wall-credit').hidden ? '' : document.querySelector('#wall-credit').textContent"), 'фото дня: підпис автора й ліцензії')
+    await page.click('.wall-opt:nth-child(1)'); await asyncio.sleep(.3)
+    check(await page.evaluate("document.querySelector('#wall-credit').hidden"), 'фото дня: підпис зникає з іншими шпалерами')
     check(await page.evaluate("getComputedStyle(document.querySelector('.sign')).display") == 'none', 'підпис автора прихований за замовчуванням')
     await page.click('#s-sign'); await asyncio.sleep(.2)
     check(await page.evaluate("getComputedStyle(document.querySelector('.sign')).display") != 'none', 'підпис вмикається в «Про Tabix»')

@@ -71,7 +71,8 @@ const TabixI18n = (() => {
       'corner.tl': 'верхній лівий кут', 'corner.tr': 'верхній правий кут',
       'corner.bl': 'нижній лівий кут', 'corner.br': 'нижній правий кут',
 
-      'wall.none': 'Без шпалер', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець', 'wall.sand': 'Пісок',
+      'wall.none': 'Без шпалер', 'wall.potd': 'Фото дня', 'wall.graphite': 'Графіт', 'wall.slate': 'Сланець',
+      'wall.credit': 'Фото: {artist} · {license} · Wikimedia Commons',
       'wall.forest': 'Ліс', 'wall.custom': 'Своє фото', 'wall.customChange': 'Своє фото · змінити',
 
       'editor.new': 'Нова плитка',
@@ -202,7 +203,8 @@ const TabixI18n = (() => {
       'corner.tl': 'top left corner', 'corner.tr': 'top right corner',
       'corner.bl': 'bottom left corner', 'corner.br': 'bottom right corner',
 
-      'wall.none': 'None', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate', 'wall.sand': 'Sand',
+      'wall.none': 'None', 'wall.potd': 'Photo of the day', 'wall.graphite': 'Graphite', 'wall.slate': 'Slate',
+      'wall.credit': 'Photo: {artist} · {license} · Wikimedia Commons',
       'wall.forest': 'Forest', 'wall.custom': 'Your photo', 'wall.customChange': 'Your photo · change',
 
       'editor.new': 'New tile',
