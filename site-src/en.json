@@ -68,9 +68,18 @@
   "mSearch": "Search the web",
   "mTab": "New Tab",
   "mDone": "Done",
-  "mS1": "Theme",
-  "mS2": "Tiles per row",
-  "mS3": "Weather",
-  "mS4": "Names under tiles",
-  "mS5": "Open sites"
+  "sGrid": "Grid",
+  "sCols": "Tiles per row",
+  "sWidth": "Grid width",
+  "sNarrow": "Narrow",
+  "sNormal": "Normal",
+  "sWide": "Wide",
+  "sLabels": "Names under tiles",
+  "sOpen": "Open sites",
+  "sSame": "In this tab",
+  "sNew": "In a new one",
+  "sLook": "Appearance",
+  "sTheme": "Theme",
+  "sAuto": "Auto",
+  "sWeather": "Show weather"
 }
