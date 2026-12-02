@@ -159,7 +159,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 
 /* ---------- Мобільні ---------- */
 /* Текстові сторінки (Приватність) */
-.doc { max-width: calc(var(--text-width) + 2 * var(--gutter)) !important; padding-top: 72px !important; padding-bottom: 120px !important; }
+.doc { padding-top: 72px !important; padding-bottom: 120px !important; } /* та сама ширина, що й шапка й інші розділи */
+.doc .lead { max-width: none; margin-left: 0; margin-right: 0; }
 .doc h1 { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: 1.2; letter-spacing: -1px; margin: 0 0 16px; }
 .doc .lead { margin: 0 0 48px; }
 .doc h2 { font-size: 24px; line-height: 32px; margin: 48px 0 12px; }
