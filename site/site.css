@@ -57,9 +57,9 @@ p, li, td { text-wrap: pretty; }
 .links { display: flex; gap: 24px; }
 .links a { color: var(--secondary-text); font-size: 16px; }
 .links a:hover { color: var(--text); }
-.social { margin-left: auto; display: flex; gap: 16px; }
-.social a { color: var(--secondary-text); display: flex; }
-.social a:hover { color: var(--text); }
+.nav-end { margin-left: auto; display: flex; gap: 16px; }
+.nav-end a { color: var(--secondary-text); display: flex; }
+.nav-end a:hover { color: var(--text); }
 
 /* ---------- Секції ---------- */
 main section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 144px var(--gutter) 0; }
@@ -183,7 +183,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 .center-chips { justify-content: center; margin-top: 24px; }
 .lang-switch { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--secondary-text); padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--separator); text-decoration: none; }
 .lang-switch:hover { color: var(--text); }
-.social { align-items: center; }
+.nav-end { align-items: center; }
 
 @media (max-width: 860px) {
   .links { display: none; }
