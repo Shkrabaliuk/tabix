@@ -384,6 +384,7 @@ function applySettings() {
   document.body.classList.toggle('no-city', !settings.showCity);
   TabixWeather.update(settings);
   $('#controls').dataset.corner = settings.corner;
+  $('#menu-handle').dataset.corner = settings.corner;
   // фон
   const w = settings.wallpaper;
   const has = w !== 'none' && (w !== 'custom' || isDataImage(customWallpaper)) && (w !== 'potd' || !!photo);
@@ -573,6 +574,22 @@ function setMenu(open) {
   appMenu.classList.toggle('open', open);
   appBtn.setAttribute('aria-expanded', open);
 }
+// Меню висувається з-за краю: наведення на стрілку показує, відведення мишею ховає через мить
+const handle = $('#menu-handle'), controls = $('#controls');
+let hideTimer = null;
+function showControls(on) {
+  clearTimeout(hideTimer);
+  document.body.classList.toggle('menu-shown', on);
+}
+const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => { if (!appMenu.classList.contains('open')) showControls(false); }, 700); };
+handle.addEventListener('pointerenter', () => showControls(true));
+handle.addEventListener('click', () => { showControls(true); appBtn.focus(); });
+controls.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+controls.addEventListener('focusin', () => showControls(true));
+controls.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget)) hideSoon(); });
+controls.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideSoon(); });
+document.addEventListener('pointerdown', (e) => { if (!controls.contains(e.target) && e.target !== handle && !handle.contains(e.target)) showControls(false); });
+
 // наведення — лише для миші; на дотик меню відкривається й закривається натисканням
 appMenu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setMenu(true); });
 appMenu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') menuCloseTimer = setTimeout(() => setMenu(false), 180); });

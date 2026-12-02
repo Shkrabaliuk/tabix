@@ -251,6 +251,28 @@ body.has-wall #edit-hint { color: rgba(255, 255, 255, .85); }
 #controls { align-items: center; }
 #controls[data-corner$="l"] { flex-direction: row-reverse; }
 
+/* Меню ховається за бічним краєм екрана; біля краю лишається стрілка.
+   Наведення на стрілку (або фокус з клавіатури) висуває меню; у режимі редагування воно видно завжди. */
+#controls { transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .3s ease; }
+body:not(.menu-shown):not(.editing) #controls:not(:focus-within)[data-corner$="r"] { transform: translateX(calc(100% + 32px)); opacity: 0; }
+body:not(.menu-shown):not(.editing) #controls:not(:focus-within)[data-corner$="l"] { transform: translateX(calc(-100% - 32px)); opacity: 0; }
+#menu-handle {
+  position: fixed; z-index: 4; width: 22px; height: 56px; padding: 0; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: var(--muted);
+  background: var(--glass); box-shadow: 0 0 0 1px var(--glass-ring), 0 4px 14px rgba(0, 0, 0, .08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  transition: opacity .25s ease, transform .45s cubic-bezier(.16, 1, .3, 1), color .2s;
+}
+#menu-handle:hover { color: var(--text); }
+#menu-handle[data-corner$="r"] { right: 0; border-radius: 12px 0 0 12px; }
+#menu-handle[data-corner$="l"] { left: 0; border-radius: 0 12px 12px 0; }
+#menu-handle[data-corner$="l"] .mi { transform: scaleX(-1); }
+#menu-handle[data-corner^="b"] { bottom: 24px; }
+#menu-handle[data-corner^="t"] { top: 24px; }
+body.menu-shown #menu-handle, body.editing #menu-handle { opacity: 0; pointer-events: none; }
+body.has-wall #menu-handle { color: rgba(255, 255, 255, .8); }
+@media (prefers-reduced-motion: reduce) { #controls, #menu-handle { transition: none; } }
+
 .btn-link { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
 
 /* ---------- Діалоги ---------- */
@@ -413,6 +435,8 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
   #controls[data-corner="bl"] { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   #controls[data-corner="tr"] { right: 16px; top: calc(16px + env(safe-area-inset-top)); }
   #controls[data-corner="tl"] { left: 16px; top: calc(16px + env(safe-area-inset-top)); }
+  #menu-handle[data-corner^="b"] { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #menu-handle[data-corner^="t"] { top: calc(16px + env(safe-area-inset-top)); }
   .page { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   .menu button { height: 48px; font-size: 16px; }
 

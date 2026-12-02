@@ -14,6 +14,15 @@ def check(cond, msg):
     print(('  ok   ' if cond else '  FAIL ') + msg)
     if not cond: fails.append(msg)
 
+async def hover_handle(page):
+    b = await page.eval_on_selector('#menu-handle', "e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }")
+    await page.mouse.move(b[0] - 300, b[1]); await page.mouse.move(b[0], b[1], steps=5)
+
+async def reveal(page):
+    # меню сховане за краєм: висуваємо його наведенням на стрілку, якщо воно ще не видно
+    if not await page.evaluate("document.body.classList.contains('menu-shown')"):
+        await hover_handle(page); await asyncio.sleep(.5)
+
 async def exercise(page, label):
     errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))
@@ -49,6 +58,9 @@ async def exercise(page, label):
     check(await page.evaluate("""(() => { const c = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + r.height / 2; };
       const p = c('#weather'); return ['#w-icon', '#w-temp', '#w-city'].every((s) => Math.abs(c(s) - p) < 1); })()"""), 'погода: значок, температура й місто по центру плашки')
     check(await page.evaluate("!window.TabixFirebase"), 'Firebase не вантажиться без входу')
+    check(await page.evaluate("getComputedStyle(document.querySelector('#controls')).opacity") == '0', 'меню Tabix сховане за краєм')
+    await hover_handle(page); await asyncio.sleep(.6)
+    check(await page.evaluate("getComputedStyle(document.querySelector('#controls')).opacity") == '1', 'стрілка біля краю висуває меню')
     await page.click('#app-btn'); await asyncio.sleep(.2)
     check(await page.evaluate("document.querySelector('#appmenu').classList.contains('open')"), 'меню Tabix відкривається')
     await page.click('#m-edit'); await asyncio.sleep(.2)
@@ -94,7 +106,7 @@ async def exercise(page, label):
     await page.fill('#e-gsearch', 'нова пошта'); await asyncio.sleep(.2)
     await page.click('.gitem >> nth=0'); await page.click('#editor .primary'); await asyncio.sleep(.6)
     check(await page.evaluate("document.querySelectorAll('.cell').length") == len(SITES) + 1, 'плитку додано з галереї')
-    await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
+    await reveal(page); await page.click('#app-btn'); await page.click('#m-settings'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('#settings').open"), 'налаштування відкриваються')
     gaps = []
     for g in ['compact', 'normal', 'wide']:
@@ -160,7 +172,7 @@ async def offline(ctx, page):
         data: { temperature_2m: 7, apparent_temperature: 5, weather_code: 3, is_day: 1 } } }); })()""")
     await page.reload(); await asyncio.sleep(1.5)
     check(await page.evaluate("document.querySelector('#w-temp').textContent") == '7°', 'офлайн: остання відома погода (годину тому)')
-    await page.click('#app-btn'); await asyncio.sleep(.3)
+    await reveal(page); await page.click('#app-btn'); await asyncio.sleep(.3)
     check(await page.evaluate("document.querySelector('.appmenu').classList.contains('open')"), 'офлайн: меню працює')
     await page.keyboard.press('Escape'); await asyncio.sleep(.2)
     await page.screenshot(path=str(ROOT / '.shots' / 'offline.png'))
