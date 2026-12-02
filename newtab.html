@@ -89,6 +89,7 @@
           </div>
         </div>
       </section>
+        <p class="about-note"><span data-i18n="settings.weatherCredit">Дані про погоду:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p>
     </form>
   </dialog>
 
@@ -109,16 +110,15 @@
         <h3 data-i18n="settings.weather">Погода</h3>
         <div class="group">
           <label class="row"><span data-i18n="settings.showWeather">Показувати погоду</span><input id="s-weather" type="checkbox" class="switch"></label>
-          <div class="row city-row">
+          <div class="row city-row weather-only">
             <span data-i18n="settings.city">Місто</span>
             <div class="city-box">
               <input id="s-city" type="text" placeholder="Почніть вводити назву" autocomplete="off" aria-label="Місто для погоди" data-i18n-attr="placeholder:settings.cityPlaceholder; aria-label:settings.cityLabel">
               <ul id="s-city-list" class="city-list" hidden></ul>
             </div>
           </div>
-          <label class="row"><span data-i18n="settings.cityName">Назва міста поруч із температурою</span><input id="s-city-name" type="checkbox" class="switch"></label>
+          <label class="row weather-only"><span data-i18n="settings.cityName">Назва міста поруч із температурою</span><input id="s-city-name" type="checkbox" class="switch"></label>
         </div>
-        <p class="credit"><span data-i18n="settings.weatherCredit">Дані про погоду:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</p>
       </section>
 
       <section>

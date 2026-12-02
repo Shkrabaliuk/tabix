@@ -75,7 +75,8 @@ function render() {
     a.addEventListener('click', (e) => {
       if (!editing) return;
       e.preventDefault();
-      if (Date.now() - lastDragEnd > 250) openEditor(b.id);
+      // мишею й пальцем плитку відкриває endDrag (клік без зсуву); тут лише Enter з клавіатури
+      if (e.detail === 0 && Date.now() - lastDragEnd > 250) openEditor(b.id);
     });
 
     const del = document.createElement('button');
@@ -135,7 +136,9 @@ function endDrag(commit) {
   drag = null;
   if (d.ghost) d.ghost.remove();
   d.cell.classList.remove('placeholder');
-  if (!d.moved) return;
+  // натискання без перетягування: відкриваємо плитку для правки. Click сюди не дійде,
+  // бо після setPointerCapture браузер віддає його комірці, а не посиланню всередині
+  if (!d.moved) { if (commit && editing) openEditor(d.id); return; }
   lastDragEnd = Date.now();
   if (commit) {
     const order = [...grid.querySelectorAll('.cell')].map((c) => c.dataset.id);
@@ -481,6 +484,8 @@ function syncSettingsUi() {
   buildSeg($('#s-theme'), CHOICES.theme, 'theme');
   buildSeg($('#s-lang'), CHOICES.lang, 'lang');
   $('#s-weather').checked = settings.weather;
+  // погоду вимкнено — ховаємо все, що її стосується
+  for (const r of document.querySelectorAll('.weather-only')) r.hidden = !settings.weather;
   $('#s-city-name').checked = settings.showCity;
   if (document.activeElement !== $('#s-city')) $('#s-city').value = settings.city ? settings.city.name : '';
   buildSeg($('#s-width'), CHOICES.width, 'width');
@@ -565,7 +570,7 @@ settingsDlg.addEventListener('click', (e) => { if (e.target === settingsDlg) set
 TabixWeather.bindCitySearch($('#s-city'), $('#s-city-list'), () => settings.city, (city) => {
   settings.city = city; saveSettings(); applySettings();
 });
-$('#s-weather').addEventListener('change', (e) => { settings.weather = e.target.checked; saveSettings(); applySettings(); });
+$('#s-weather').addEventListener('change', (e) => { settings.weather = e.target.checked; saveSettings(); applySettings(); syncSettingsUi(); });
 $('#s-city-name').addEventListener('change', (e) => { settings.showCity = e.target.checked; saveSettings(); applySettings(); });
 
 /* =========================================================

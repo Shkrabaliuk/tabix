@@ -161,6 +161,7 @@ body[data-gap="wide"] { --gap-k: 1.5; }
 
 body:not(.editing) .tile:hover .icon,
 .tile:focus-visible .icon { transform: scale(1.07); box-shadow: 0 18px 40px rgba(0, 0, 0, .22); }
+.tile:focus-visible { outline: none; } /* кільце фокуса малює сама плитка, друга рамка браузера зайва */
 .tile:focus-visible .icon { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 .label { font-size: var(--label); font-weight: 500; color: var(--text-2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -464,3 +465,6 @@ body.has-wall #controls, body.has-wall #menu-handle { background: rgba(24, 24, 2
 @supports not selector(::-webkit-scrollbar) {
   .sheet, .ggrid, .city-list { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
 }
+.weather-only[hidden] { display: none; }
+.about-note { margin: 0 4px; font-size: 13px; color: var(--muted); }
+.about-note a { color: var(--accent-text); }
