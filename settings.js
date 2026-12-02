@@ -76,7 +76,7 @@ function normalize(s) {
   out.wallpaper = RENAMED_WALLPAPERS[out.wallpaper] || out.wallpaper;
   if (!Object.prototype.hasOwnProperty.call(WALLPAPERS, out.wallpaper)) out.wallpaper = DEFAULTS.wallpaper;
   delete out.weatherLink; // прибрано в 0.7.0 (ADR 0010)
-  delete out.signature;   // підпис автора прибрано в 0.9.0
+  delete out.signature;   // підпис автора прибрано в 0.8.9
   return out;
 }
 

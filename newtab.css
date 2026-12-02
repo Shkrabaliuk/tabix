@@ -235,7 +235,7 @@ body.has-wall .tool:hover, body.has-wall .tool.on { color: #fff; background: rgb
 body:not(.menu-shown):not(.editing) #controls:not(:focus-within)[data-corner$="r"] { transform: translateX(calc(100% + 32px)); opacity: 0; }
 body:not(.menu-shown):not(.editing) #controls:not(:focus-within)[data-corner$="l"] { transform: translateX(calc(-100% - 32px)); opacity: 0; }
 #menu-handle {
-  position: fixed; z-index: 4; width: 22px; height: 56px; padding: 0; border: 0; cursor: pointer;
+  position: fixed; z-index: 4; width: 24px; height: 56px; padding: 0; border: 0; cursor: pointer;
   display: flex; align-items: center; justify-content: center; color: var(--muted);
   background: var(--glass); box-shadow: 0 0 0 1px var(--glass-ring), 0 4px 14px rgba(0, 0, 0, .08);
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);

@@ -20,7 +20,7 @@ function context() {
   const ctx = { console, URL, setTimeout, clearTimeout, localStorage: ls, addEventListener() {}, document: { querySelector: () => null } };
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ['platform.js', 'i18n.js', 'util.js', 'presets.js', 'storage.js', 'settings.js']) {
+  for (const f of ['platform.js', 'i18n.js', 'util.js', 'presets.js', 'storage.js', 'settings.js', 'wallpaper.js']) {
     vm.runInContext(fs.readFileSync(ROOT + f, 'utf8'), ctx, { filename: f });
   }
   return ctx;
@@ -46,6 +46,22 @@ test('isNewerVersion порівнює числа, а не рядки', () => {
   assert.equal(run(c, "isNewerVersion('0.9', '0.9.0')"), false);
   assert.equal(run(c, "isNewerVersion('0.8.9', '0.9.0')"), false);
   assert.equal(run(c, "isNewerVersion('1.0.0', '0.99.99')"), true);
+});
+
+test('шпалери: колір, текстура, зображення; без картинки шпалер немає', () => {
+  const c = context();
+  const st = (id, a) => JSON.parse(run(c, `JSON.stringify(TabixWallpaper.style(${JSON.stringify(id)}, ${JSON.stringify(a || {})}))`));
+  assert.equal(st('none').has, false);
+  assert.deepEqual([st('graphite').has, st('graphite').kind, st('graphite').adjustable], [true, 'color', false]);
+  assert.equal(st('grid').kind, 'texture');
+  assert.equal(st('potd').has, false, 'фото дня ще не завантажилось');
+  const p = st('potd', { photo: { url: 'https://www.bing.com/th?id=OHR.X_1920x1080.jpg' } });
+  assert.ok(p.has && p.adjustable && p.background.includes('cover'));
+  assert.equal(st('texture').has, false, 'своєї текстури ще немає');
+  const t = st('texture', { texture: 'data:image/png;base64,QUJD' });
+  assert.ok(t.has && t.background.includes('repeat') && !t.adjustable);
+  assert.equal(st('custom', { custom: 'javascript:alert(1)' }).has, false, 'лише data-URL картинок');
+  assert.equal(JSON.parse(run(c, `JSON.stringify(TabixWallpaper.thumb('custom', {}))`)).icon, 'upload');
 });
 
 test('isDataImage пропускає лише base64-картинки', () => {
