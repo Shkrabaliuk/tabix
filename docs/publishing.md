@@ -19,7 +19,7 @@
 | Магазин | Подано | ID | Статус |
 |---|---|---|---|
 | Chrome Web Store | 03.12.2026, версія 1.0.0 | `pjifdnifhfhiipfcajbpahmlncbncalc` | На перевірці |
-| Microsoft Edge Add-ons | 03.12.2026, версія 1.0.0 | `kfcibabjpjkilojbimfcceicgdjcgphl` (Store ID `0RDCKCDF6KTS`) | На перевірці |
+| Microsoft Edge Add-ons | 03.12.2026, версія 1.0.0 | `kfcibabjpjkilojbimfcceicgdjcgphl` (Store ID `0RDCKCDF6KTS`) | Опубліковано 03.12.2026: https://microsoftedge.microsoft.com/addons/detail/kfcibabjpjkilojbimfcceicgdjcgphl |
 
 ## 1. Підготовка (один раз)
 

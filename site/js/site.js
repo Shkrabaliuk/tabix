@@ -4,6 +4,12 @@
     document.querySelectorAll('.chip[data-look]').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
     if (mock) mock.dataset.look = c.dataset.look;
   }));
+  // у Microsoft Edge головна кнопка встановлює з Edge Add-ons
+  const get = document.getElementById('get');
+  if (get && /\bEdg\//.test(navigator.userAgent)) {
+    get.href = get.dataset.edge;
+    get.querySelector('span').textContent = get.dataset.edgeText;
+  }
   // клавіші додавання сайту: на Mac — Option + Shift + D
   const keys = document.getElementById('add-keys');
   const isMac = /mac|iphone|ipad/i.test(`${navigator.userAgentData?.platform || ''} ${navigator.platform || ''}`);
