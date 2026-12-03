@@ -84,11 +84,11 @@
       <h2>{{t.addH}}</h2>
       <p>{{t.addP}}</p>
     </div>
-    <div class="card keys">
-      <div class="kbd-row" id="add-keys"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd></div>
-      <p class="cap">{{t.addCap}}</p>
-      <p class="note" id="add-note">{{t.addNote}}</p>
-    </div>
+    <ul class="card ways">
+      <li><span class="way-ico"><img src="/icon.png?v={{version}}" alt="" width="22" height="22"></span><div><b>{{t.addWay1}}</b><span>{{t.addWay1s}}</span></div></li>
+      <li><span class="way-ico">{{mi:right-click:22}}</span><div><b>{{t.addWay2}}</b><span>{{t.addWay2s}}</span></div></li>
+      <li><span class="way-ico">{{mi:keyboard:22}}</span><div><b class="way-keys" data-mac="⌥ ⇧ D"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd></b><span>{{t.addWay3s}}</span></div></li>
+    </ul>
   </section>
 
   <!-- Встановлення: коротко, деталі на окремій сторінці -->

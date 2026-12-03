@@ -120,7 +120,16 @@ kbd { font: inherit; padding: 0 5px; border-radius: 5px; box-shadow: 0 0 0 1px v
   font-family: var(--serif); font-size: clamp(20px, 5vw, 32px);
   box-shadow: 0 0 0 1px var(--separator), 0 2px 0 var(--separator), 0 8px 20px -8px var(--shadow);
 }
-.keys .cap { margin-top: 20px; }
+.ways { list-style: none; margin: 0; padding: 8px 28px; display: flex; flex-direction: column; text-align: left; }
+.ways li { display: flex; align-items: center; gap: 16px; padding: 18px 0; }
+.ways li + li { border-top: 1px solid var(--separator); }
+.way-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--background); color: var(--text); box-shadow: inset 0 0 0 1px var(--separator); }
+.way-ico img { border-radius: 5px; }
+.ways div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ways b { font-weight: 600; color: var(--text); font-size: 17px; }
+.ways div > span { font-size: 15px; color: var(--secondary-text); }
+.way-keys { display: flex; gap: 6px; }
+.way-keys kbd { font-size: 14px; font-weight: 600; padding: 2px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--separator), 0 1px 0 var(--separator); background: var(--background); }
 .keys .note { margin-top: 8px; }
 
 /* ---------- Встановлення ---------- */
@@ -135,13 +144,12 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 /* ---------- Футер ---------- */
 .foot { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 32px; font-size: 14px; color: var(--secondary-text); }
 .foot-in { display: flex; justify-content: space-between; gap: 48px; padding: 48px 0 40px; border-top: 1px solid var(--separator); }
-.foot-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--text); }
-.foot-logo img { border-radius: 8px; }
-.foot-brand p { margin: 12px 0 0; }
-.foot-contact { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 9px 16px; border-radius: 999px; font-weight: 500; color: var(--text); box-shadow: inset 0 0 0 1px var(--separator); }
-@media (hover: hover) { .foot-contact:hover { background: var(--alternate-background); } }
-.foot-cols { display: flex; gap: 80px; }
-.col { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
+.foot-contact { max-width: 340px; }
+.foot-contact h2 { font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: 0; margin: 0 0 6px; color: var(--text); }
+.foot-contact p { margin: 0 0 18px; line-height: 1.55; }
+.foot-contact .btn { font-size: 15px; }
+.foot-cols { display: flex; gap: 56px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
 .col h2 { font-size: 14px; line-height: 1.6; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; color: var(--text); }
 .col a, .foot-bar a { color: var(--secondary-text); }
 .foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--separator); font-size: 13px; }
@@ -188,9 +196,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
   .steps li { flex-direction: row; gap: 16px; align-items: center; }
   .steps .t { text-align: left; }
   .steps .num { font-size: 40px; width: 40px; }
-  .foot-in { flex-direction: column; gap: 32px; }
-  .foot-cols { gap: 32px; }
-  .col { min-width: 0; flex: 1; }
+  .foot-in { flex-direction: column; gap: 36px; }
+  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
   .foot-bar { flex-direction: column; }
 }
 
@@ -372,8 +379,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 a, button, [role="button"], input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (pointer: coarse) {
   /* зона дотику щонайменше 44 px без зміни вигляду */
-  .brand, .lang-switch, .nav-end a, .links a, .col a, .foot-bar a, .foot-logo, .foot-contact, .btn, .chip, .doc a { position: relative; }
-  .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .foot-bar a::after, .foot-logo::after, .btn::after, .chip::after, .doc a::after {
+  .brand, .lang-switch, .nav-end a, .links a, .col a, .foot-bar a, .btn, .chip, .doc a { position: relative; }
+  .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .foot-bar a::after, .btn::after, .chip::after, .doc a::after {
     content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; min-width: 44px; min-height: 44px; }
   /* текстові посилання й так широкі: добираємо лише висоту, щоб зона не виходила за край екрана */
   .links a::after, .col a::after, .foot-bar a::after, .doc a::after { min-width: 0; }
