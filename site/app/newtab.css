@@ -443,8 +443,8 @@ body.editing .cell { touch-action: none; user-select: none; -webkit-user-select:
   body.editing .cell, body.editing .cell:nth-child(2n) { animation: none; }
   body.editing .cell .icon { outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; }
   .icon, .switch, .switch::after, .field { transition: none; }
-  body:not(.editing) .tile:hover .icon, .tile:focus-visible .icon { transform: none; }
-  .gitem:hover .icon.mini, .drag-ghost .icon { transform: none; }
+  .tile:focus-visible .icon, .drag-ghost .icon { transform: none; }
+  @media (hover: hover) { body:not(.editing) .tile:hover .icon, .gitem:hover .icon.mini { transform: none; } }
   dialog[open] { animation: fade .12s linear; }
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

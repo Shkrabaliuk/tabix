@@ -378,5 +378,13 @@ a, button, [role="button"], input, select, textarea, summary, label { touch-acti
 }
 /* макет редагування в темній темі сайту теж темний */
 @media (prefers-color-scheme: dark) {
+  .m-sheet { background: #1c1c1e; color: #f5f5f7; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -20px rgba(0,0,0,.6); }
+  .m-cap { color: #98989d; }
+  .m-group { background: #2c2c2e; }
+  .m-row + .m-row { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .m-seg { background: rgba(255,255,255,.08); }
+  .m-seg i { color: #c7c7cc; }
+  .m-seg i.on { background: #636366; color: #fff; }
+  .m-sw { background: #48484a; }
   .mock-edit { --m-tile: #2c2c2e; --m-mark: #e5e5ea; --m-bg: #111113; --m-text: #f5f5f7; --m-muted: #98989d; --m-label: #c7c7cc; --m-glass: rgba(44,44,46,.72); --m-ring: rgba(255,255,255,.08); --m-dash: #48484a; }
 }
