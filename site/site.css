@@ -133,16 +133,19 @@ kbd { font: inherit; padding: 0 5px; border-radius: 5px; box-shadow: 0 0 0 1px v
 code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; background: var(--alternate-background); padding: 2px 6px; border-radius: 6px; color: var(--text); }
 
 /* ---------- Футер ---------- */
-.foot { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 48px; font-size: 14px; color: var(--secondary-text); }
-.foot-in { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-top: 48px; border-top: 1px solid var(--separator); }
-.about p { max-width: 300px; }
-.about .sign { margin-top: 16px; }
-.about .sign a { color: var(--text); font-weight: 500; }
-.col { display: flex; flex-direction: column; gap: 10px; }
-.col h2 { font-size: 14px; line-height: 23.8px; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; color: var(--text); }
-.col a { color: var(--secondary-text); }
-@media (hover: hover) { .col a:hover, .about .sign a:hover { color: var(--text); text-decoration: underline; } }
-.copy { margin-top: 32px; }
+.foot { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) 32px; font-size: 14px; color: var(--secondary-text); }
+.foot-in { display: flex; justify-content: space-between; gap: 48px; padding: 48px 0 40px; border-top: 1px solid var(--separator); }
+.foot-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--text); }
+.foot-logo img { border-radius: 8px; }
+.foot-brand p { margin: 12px 0 0; }
+.foot-cols { display: flex; gap: 80px; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
+.col h2 { font-size: 14px; line-height: 1.6; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; color: var(--text); }
+.col a, .foot-bar a { color: var(--secondary-text); }
+.foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--separator); font-size: 13px; }
+.foot-bar p { margin: 0; }
+.foot-bar .sign a { color: var(--text); font-weight: 500; }
+@media (hover: hover) { .col a:hover, .foot-bar a:hover { color: var(--text); text-decoration: underline; } }
 
 /* ---------- Мобільні ---------- */
 /* Текстові сторінки (Приватність) */
@@ -183,8 +186,10 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
   .steps li { flex-direction: row; gap: 16px; align-items: center; }
   .steps .t { text-align: left; }
   .steps .num { font-size: 40px; width: 40px; }
-  .foot-in { grid-template-columns: 1fr 1fr; }
-  .about { grid-column: 1 / -1; }
+  .foot-in { flex-direction: column; gap: 32px; }
+  .foot-cols { gap: 32px; }
+  .col { min-width: 0; flex: 1; }
+  .foot-bar { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -365,11 +370,11 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 a, button, [role="button"], input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (pointer: coarse) {
   /* зона дотику щонайменше 44 px без зміни вигляду */
-  .brand, .lang-switch, .nav-end a, .links a, .col a, .btn, .chip, .doc a { position: relative; }
-  .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .btn::after, .chip::after, .doc a::after {
+  .brand, .lang-switch, .nav-end a, .links a, .col a, .foot-bar a, .foot-logo, .btn, .chip, .doc a { position: relative; }
+  .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .foot-bar a::after, .foot-logo::after, .btn::after, .chip::after, .doc a::after {
     content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; min-width: 44px; min-height: 44px; }
   /* текстові посилання й так широкі: добираємо лише висоту, щоб зона не виходила за край екрана */
-  .links a::after, .col a::after, .doc a::after { min-width: 0; }
+  .links a::after, .col a::after, .foot-bar a::after, .doc a::after { min-width: 0; }
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select { font-size: max(16px, 1em); }
 }
 /* вузькі екрани: таблиці й довгі адреси переносяться, а не розпирають сторінку */
