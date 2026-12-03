@@ -138,6 +138,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 .foot-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--text); }
 .foot-logo img { border-radius: 8px; }
 .foot-brand p { margin: 12px 0 0; }
+.foot-contact { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 9px 16px; border-radius: 999px; font-weight: 500; color: var(--text); box-shadow: inset 0 0 0 1px var(--separator); }
+@media (hover: hover) { .foot-contact:hover { background: var(--alternate-background); } }
 .foot-cols { display: flex; gap: 80px; }
 .col { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
 .col h2 { font-size: 14px; line-height: 1.6; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; color: var(--text); }
@@ -370,7 +372,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 a, button, [role="button"], input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (pointer: coarse) {
   /* зона дотику щонайменше 44 px без зміни вигляду */
-  .brand, .lang-switch, .nav-end a, .links a, .col a, .foot-bar a, .foot-logo, .btn, .chip, .doc a { position: relative; }
+  .brand, .lang-switch, .nav-end a, .links a, .col a, .foot-bar a, .foot-logo, .foot-contact, .btn, .chip, .doc a { position: relative; }
   .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .foot-bar a::after, .foot-logo::after, .btn::after, .chip::after, .doc a::after {
     content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; min-width: 44px; min-height: 44px; }
   /* текстові посилання й так широкі: добираємо лише висоту, щоб зона не виходила за край екрана */
