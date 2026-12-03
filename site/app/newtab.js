@@ -379,6 +379,7 @@ function applySettings() {
   // тема
   const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  try { localStorage.setItem('tabix-theme', dark ? 'dark' : 'light'); } catch { /* приватний режим */ }
   // сітка
   grid.style.setProperty('--cols', settings.columns);
   document.documentElement.style.setProperty('--w', settings.width);

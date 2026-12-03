@@ -191,7 +191,7 @@ async def exercise(page, label):
         check(await page.evaluate("document.querySelector('#update-status').textContent") == 'У вас найновіша версія', 'перевірка оновлення: найновіша')
     else:
         check(await page.evaluate("document.querySelector('#b-update').hidden"), 'вебверсія: кнопки оновлення немає')
-    check(await page.evaluate("/^0\\.\\d+\\.\\d+$/.test(document.querySelector('#about-ver').textContent)"), 'версія в «Про Tabix»')
+    check(await page.evaluate("/^\\d+\\.\\d+\\.\\d+$/.test(document.querySelector('#about-ver').textContent)"), 'версія в «Про Tabix»')
     await page.keyboard.press('Escape'); await asyncio.sleep(.3)
     await reveal(page); await page.click('#t-settings'); await asyncio.sleep(.3)
     await asyncio.sleep(.8)

@@ -33,7 +33,7 @@
   }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--background); color: var(--text); -webkit-font-smoothing: antialiased; }
 a { color: var(--highlight); text-decoration: none; text-underline-offset: 3px; }
 ::selection { background: color-mix(in srgb, var(--highlight) 28%, transparent); }
@@ -56,10 +56,10 @@ p, li, td { text-wrap: pretty; }
 .brand img { border-radius: 7px; }
 .links { display: flex; gap: 24px; }
 .links a { color: var(--secondary-text); font-size: 16px; }
-.links a:hover { color: var(--text); }
+@media (hover: hover) { .links a:hover { color: var(--text); } }
 .nav-end { margin-left: auto; display: flex; gap: 16px; }
 .nav-end a { color: var(--secondary-text); display: flex; }
-.nav-end a:hover { color: var(--text); }
+@media (hover: hover) { .nav-end a:hover { color: var(--text); } }
 
 /* ---------- Секції ---------- */
 main section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin: 0 auto; padding: 144px var(--gutter) 0; }
@@ -80,7 +80,7 @@ p { margin: 0; }
 }
 .btn.primary { background: var(--button); color: var(--highlighted-text); }
 .btn.secondary { background: var(--alternate-background); color: var(--text); }
-.btn:hover { filter: brightness(1.06); }
+@media (hover: hover) { .btn:hover { filter: brightness(1.06); } }
 .meta { margin-top: 16px; font-size: 14px; color: var(--secondary-text); }
 
 /* ---------- Дві колонки ---------- */
@@ -102,7 +102,7 @@ p { margin: 0; }
   border: 1px solid rgba(100,100,110,.1); background: transparent; color: var(--secondary-text);
   font: inherit; font-size: 14px; cursor: pointer;
 }
-.chip:hover { color: var(--text); }
+@media (hover: hover) { .chip:hover { color: var(--text); } }
 .chip.on { background: var(--text); color: var(--background); border-color: transparent; }
 .chip .dot { width: 16px; height: 16px; border-radius: 5px; }
 
@@ -141,7 +141,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 .col { display: flex; flex-direction: column; gap: 10px; }
 .col h2 { font-size: 14px; line-height: 23.8px; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; color: var(--text); }
 .col a { color: var(--secondary-text); }
-.col a:hover, .about .sign a:hover { color: var(--text); text-decoration: underline; }
+@media (hover: hover) { .col a:hover, .about .sign a:hover { color: var(--text); text-decoration: underline; } }
 .copy { margin-top: 32px; }
 
 /* ---------- Мобільні ---------- */
@@ -169,7 +169,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
 
 .center-chips { justify-content: center; margin-top: 24px; }
 .lang-switch { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--secondary-text); padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--separator); text-decoration: none; }
-.lang-switch:hover { color: var(--text); }
+@media (hover: hover) { .lang-switch:hover { color: var(--text); } }
 .nav-end { align-items: center; }
 
 @media (max-width: 860px) {
@@ -355,8 +355,28 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; 
   background: rgba(60,60,67,.88); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .mock-edit .m-icon { box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(0,0,0,.08); }
 .m-minus svg { width: 2.8cqi; height: 2.8cqi; }
-.m-done { position: absolute; right: 3.4cqi; top: 3.4cqi; padding: 1.3cqi 3cqi; border-radius: 99px; background: var(--highlight); color: #fff; font-size: 2cqi; font-weight: 600; }
+.m-done { position: absolute; right: 3.4cqi; top: 3.4cqi; padding: 1.3cqi 3cqi; border-radius: 99px; background: #0071e3; color: #fff; font-size: 2cqi; font-weight: 600; }
 @media (prefers-color-scheme: dark) {
   .mock { --m-ui: #232327; }
   .m-dots i { background: #44454c; }
+}
+
+/* ---------- Телефони й дотик (Hairline /fix-mobile) ---------- */
+a, button, [role="button"], input, select, textarea, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  /* зона дотику щонайменше 44 px без зміни вигляду */
+  .brand, .lang-switch, .nav-end a, .links a, .col a, .btn, .chip, .doc a { position: relative; }
+  .brand::after, .lang-switch::after, .nav-end a::after, .links a::after, .col a::after, .btn::after, .chip::after, .doc a::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; min-width: 44px; min-height: 44px; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select { font-size: max(16px, 1em); }
+}
+/* вузькі екрани: таблиці й довгі адреси переносяться, а не розпирають сторінку */
+@media (max-width: 480px) {
+  .doc th, .doc td, .doc b { overflow-wrap: anywhere; }
+  .doc code { white-space: normal; overflow-wrap: anywhere; }
+  .doc th, .doc td { padding-right: 10px; }
+}
+/* макет редагування в темній темі сайту теж темний */
+@media (prefers-color-scheme: dark) {
+  .mock-edit { --m-tile: #2c2c2e; --m-mark: #e5e5ea; --m-bg: #111113; --m-text: #f5f5f7; --m-muted: #98989d; --m-label: #c7c7cc; --m-glass: rgba(44,44,46,.72); --m-ring: rgba(255,255,255,.08); --m-dash: #48484a; }
 }

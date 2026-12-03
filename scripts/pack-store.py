@@ -19,7 +19,7 @@ dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 
 # Що потрібно розширенню під час роботи; усе інше (сайт, тести, документи) лишається поза архівом
-FILES = ['newtab.html', 'newtab.css', 'background.js', 'platform.js', 'material.js', 'i18n.js', 'util.js',
+FILES = ['newtab.html', 'newtab.css', 'theme-boot.js', 'background.js', 'platform.js', 'material.js', 'i18n.js', 'util.js',
          'presets.js', 'storage.js', 'settings.js', 'wallpaper.js', 'icons.js', 'weather.js', 'potd.js', 'cloud.js', 'newtab.js',
          'vendor/firebase.js', 'vendor/firebase.LICENSES.txt']
 DIRS = ['_locales', 'presets/svg', 'wallpapers']
