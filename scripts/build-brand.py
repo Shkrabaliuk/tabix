@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Знак tydo: SVG-файли (знак, логотип із написом у кривих) та PNG-іконки всіх розмірів.
 Геометрія затверджена в конструкторі: зсув 35 %, заокруглення плиток 17, перетину 11,
-товщина стрілки 6, розмір стрілки 61 %, відступ до напису 20 (одиниці — плитка 64).
+товщина стрілки 6,5, розмір стрілки 61 %, відступ до напису 20 (одиниці — плитка 64).
+Стрілка кольору світлої плитки — ніби вирізана з темного перетину (варіант 2).
 Запуск: python3 scripts/build-brand.py [палітра]   → brand/"""
 import subprocess, sys, pathlib
 from fontTools.ttLib import TTFont
@@ -20,10 +21,10 @@ PALETTES = {  # світла плитка, основна плитка, пере
     'concept': ('#62b0f2', '#2a74d6', '#0f3d80'),   # як у концепті
     'royal':   ('#6f93f5', '#2f5bea', '#1a2f8f'),   # синій нинішньої іконки Tabix
 }
-T, OFF, RX, RI, AW, AS, GAP = 64, 64 * .35, 17, 11, 6.0, .61, 20
+T, OFF, RX, RI, AW, AS, GAP = 64, 64 * .35, 17, 11, 6.5, .61, 20
 
 def mark(pal, stroke=AW, x0=0.0, y0=0.0, uid='m'):
-    a, b, c = pal[:3]; arrow_ink = pal[3] if len(pal) > 3 else '#fff'
+    a, b, c = pal[:3]; arrow_ink = pal[3] if len(pal) > 3 else a  # стрілка «вирізана»: крізь неї видно світлу плитку
     ow = T - OFF; cx, cy = OFF + ow / 2, T / 2; h = min(ow, T) * AS / 2
     arrow = f'M{cx-h:.2f} {cy+h:.2f} L{cx+h:.2f} {cy-h:.2f} M{cx-h*.35:.2f} {cy-h:.2f} H{cx+h:.2f} V{cy+h*.35:.2f}'
     return (f'<g transform="translate({x0} {y0})"><defs><clipPath id="{uid}a"><rect width="{T}" height="{T}" rx="{RX}"/></clipPath>'
