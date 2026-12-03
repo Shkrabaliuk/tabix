@@ -4,6 +4,14 @@
     document.querySelectorAll('.chip[data-look]').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
     if (mock) mock.dataset.look = c.dataset.look;
   }));
+  // клавіші додавання сайту: на Mac — Option + Shift + D
+  const keys = document.getElementById('add-keys');
+  const isMac = /mac|iphone|ipad/i.test(`${navigator.userAgentData?.platform || ''} ${navigator.platform || ''}`);
+  if (keys && isMac) {
+    keys.innerHTML = keys.dataset.mac.split('|').map((k) => `<kbd>${k}</kbd>`).join('<span>+</span>');
+    const note = document.getElementById('add-note');
+    if (note) note.textContent = note.dataset.mac;
+  }
   // лінія під навбаром під час прокрутки
   const nav = document.querySelector('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });

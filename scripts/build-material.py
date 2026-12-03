@@ -11,7 +11,7 @@ NAMES = {
   'close': 'close', 'remove': 'remove', 'upload': 'upload', 'star': 'star-fill', 'heart': 'favorite-fill',
   'share': 'share', 'refresh': 'refresh', 'photo': 'image', 'chev-left': 'chevron_left', 'chev-right': 'chevron_right', 'info': 'info', 'globe': 'language', 'news': 'article', 'mail': 'mail',
   # сайт
-  'download': 'download', 'person': 'person', 'sync': 'sync', 'lock': 'lock', 'right-click': 'right_click', 'keyboard': 'keyboard',
+  'download': 'download', 'person': 'person', 'sync': 'sync', 'lock': 'lock',
   # погода
   'clear': 'sunny', 'clear-night': 'bedtime', 'partly': 'partly_cloudy_day', 'partly-night': 'partly_cloudy_night',
   'cloudy': 'cloud', 'fog': 'foggy', 'drizzle': 'rainy_light', 'rain': 'rainy', 'sleet': 'weather_mix',

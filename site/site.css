@@ -120,16 +120,7 @@ kbd { font: inherit; padding: 0 5px; border-radius: 5px; box-shadow: 0 0 0 1px v
   font-family: var(--serif); font-size: clamp(20px, 5vw, 32px);
   box-shadow: 0 0 0 1px var(--separator), 0 2px 0 var(--separator), 0 8px 20px -8px var(--shadow);
 }
-.ways { list-style: none; margin: 0; padding: 8px 28px; display: flex; flex-direction: column; text-align: left; }
-.ways li { display: flex; align-items: center; gap: 16px; padding: 18px 0; }
-.ways li + li { border-top: 1px solid var(--separator); }
-.way-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--background); color: var(--text); box-shadow: inset 0 0 0 1px var(--separator); }
-.way-ico img { border-radius: 5px; }
-.ways div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ways b { font-weight: 600; color: var(--text); font-size: 17px; }
-.ways div > span { font-size: 15px; color: var(--secondary-text); }
-.way-keys { display: flex; gap: 6px; }
-.way-keys kbd { font-size: 14px; font-weight: 600; padding: 2px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--separator), 0 1px 0 var(--separator); background: var(--background); }
+.keys .cap { margin-top: 20px; }
 .keys .note { margin-top: 8px; }
 
 /* ---------- Встановлення ---------- */
