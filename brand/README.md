@@ -4,5 +4,5 @@
 Геометрія (плитка 64): зсув 35 %, заокруглення плиток 17, перетину 11, стрілка 6 / 61 %, відступ до напису 20.
 Назва бренду — **tydo**; `tydo.page` лише як адреса сайту.
 
-Файли збирає `python3 scripts/build-brand.py <палітра>` (палітри: accent, concept, royal).
+Файли збирає `python3 scripts/build-brand.py <палітра>` (палітри: accent — основна; gray, graphite, mist — сірі; concept, royal — відкинуті).
 Напис — Poppins Bold (OFL), переведений у криві. Кирилиці в Poppins немає: шрифт лише для логотипа.

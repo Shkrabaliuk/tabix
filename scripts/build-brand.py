@@ -12,22 +12,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'brand'
 FONTS = pathlib.Path('/tmp/fonts')  # Poppins (OFL) з github.com/google/fonts
 
-PALETTES = {  # світла плитка, основна плитка, перетин
-    'accent':  ('#4aa3ff', '#0071e3', '#003f8a'),   # синій із розширення (--accent)
+PALETTES = {  # світла плитка, основна плитка, перетин[, стрілка]
+    'accent':  ('#4aa3ff', '#0071e3', '#003f8a'),   # синій із розширення (--accent) — основна
+    'gray':    ('#c9ced6', '#8d95a1', '#2c3139'),   # сірий: для одноколірного друку й тла
+    'graphite':('#6b7280', '#3f4550', '#15181d'),   # графіт: темніший сірий
+    'mist':    ('#eef0f3', '#d5d9df', '#ffffff', '#15181d'),  # світлий для темного тла: біла смуга, темна стрілка
     'concept': ('#62b0f2', '#2a74d6', '#0f3d80'),   # як у концепті
     'royal':   ('#6f93f5', '#2f5bea', '#1a2f8f'),   # синій нинішньої іконки Tabix
 }
 T, OFF, RX, RI, AW, AS, GAP = 64, 64 * .35, 17, 11, 6.0, .61, 20
 
 def mark(pal, stroke=AW, x0=0.0, y0=0.0, uid='m'):
-    a, b, c = pal
+    a, b, c = pal[:3]; arrow_ink = pal[3] if len(pal) > 3 else '#fff'
     ow = T - OFF; cx, cy = OFF + ow / 2, T / 2; h = min(ow, T) * AS / 2
     arrow = f'M{cx-h:.2f} {cy+h:.2f} L{cx+h:.2f} {cy-h:.2f} M{cx-h*.35:.2f} {cy-h:.2f} H{cx+h:.2f} V{cy+h*.35:.2f}'
     return (f'<g transform="translate({x0} {y0})"><defs><clipPath id="{uid}a"><rect width="{T}" height="{T}" rx="{RX}"/></clipPath>'
             f'<clipPath id="{uid}b"><rect x="{OFF}" width="{T}" height="{T}" rx="{RX}"/></clipPath></defs>'
             f'<rect width="{T}" height="{T}" rx="{RX}" fill="{a}"/><rect x="{OFF}" width="{T}" height="{T}" rx="{RX}" fill="{b}"/>'
             f'<g clip-path="url(#{uid}a)"><g clip-path="url(#{uid}b)"><rect x="{OFF}" width="{ow}" height="{T}" rx="{RI}" fill="{c}"/></g></g>'
-            f'<path d="{arrow}" stroke="#fff" stroke-width="{stroke}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
+            f'<path d="{arrow}" stroke="{arrow_ink}" stroke-width="{stroke}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
 
 def text_path(text, weight, size, x, baseline):
     """Напис кривими: виглядає однаково без встановленого шрифту."""
