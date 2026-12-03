@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tabix.web.app/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/install</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/install"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/install"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/install</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/install"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/install"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/docs</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/docs"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/docs</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/docs"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/news</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/news"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/news"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/news</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/news"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/news"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/contact</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/contact"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/contact</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/contact"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/privacy</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/privacy"/>
+  </url>
+  <url>
+    <loc>https://tabix.web.app/en/privacy</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tabix.web.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabix.web.app/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabix.web.app/en/privacy"/>
+  </url>
+</urlset>
