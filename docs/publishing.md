@@ -14,6 +14,13 @@
 
 **Порядок:** спершу Chrome Web Store (найбільше користувачів, з нього ставлять ще кілька браузерів), одночасно Edge. Firefox і Safari потім, окремими задачами.
 
+## Стан подачі
+
+| Магазин | Подано | ID | Статус |
+|---|---|---|---|
+| Chrome Web Store | 03.12.2026, версія 1.0.0 | `pjifdnifhfhiipfcajbpahmlncbncalc` | На перевірці |
+| Microsoft Edge Add-ons | 03.12.2026, версія 1.0.0 | `kfcibabjpjkilojbimfcceicgdjcgphl` (Store ID `0RDCKCDF6KTS`) | На перевірці |
+
 ## 1. Підготовка (один раз)
 
 1. **Приватний ключ розширення.** Файл `tabix-key.pem` визначає ID `pjifdnifhfhiipfcajbpahmlncbncalc`, від якого залежать вхід через сайт і Chrome Sync. Збережіть його в менеджері паролів як вкладення. У репозиторій його не кладемо.
@@ -79,7 +86,7 @@
 
 1. **ID в Edge.** Візьміть ID розширення зі сторінки в Edge Add-ons або з `edge://extensions`. Додайте його в `site/js/auth.js` у список:
    ```js
-   const TABIX_EXTENSION_IDS = ['pjifdnifhfhiipfcajbpahmlncbncalc', '<ID з Edge>'];
+   const TABIX_EXTENSION_IDS = ['pjifdnifhfhiipfcajbpahmlncbncalc', 'kfcibabjpjkilojbimfcceicgdjcgphl'];
    ```
    Маніфест розширення міняти не треба. Потім викладіть сайт: `firebase deploy --only hosting`.
 2. **Сайт.** На сторінці «Встановлення» поставте першими кнопки «Встановити з Chrome Web Store» і «Встановити з Edge Add-ons». Ручне встановлення з архіву залиште нижче як запасний варіант.

@@ -10,7 +10,8 @@ const app = FB.initializeApp({
 const auth = FB.getAuth(app);
 // Облікові дані передаються лише в розширення Tabix (ID сталий, див. ADR 0003),
 // а не в будь-яке розширення, чий ID підставили в адресу.
-const TABIX_EXTENSION_IDS = ['pjifdnifhfhiipfcajbpahmlncbncalc'];
+// Chrome Web Store (той самий ID, що й у ручній версії) і Microsoft Edge Add-ons
+const TABIX_EXTENSION_IDS = ['pjifdnifhfhiipfcajbpahmlncbncalc', 'kfcibabjpjkilojbimfcceicgdjcgphl'];
 const requested = new URLSearchParams(location.search).get('ext');
 const extId = TABIX_EXTENSION_IDS.includes(requested) ? requested : null;
 const $ = (s) => document.querySelector(s);
